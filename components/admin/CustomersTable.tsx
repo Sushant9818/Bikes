@@ -13,6 +13,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { AlertCircle, Trash2, Eye } from 'lucide-react'
+import { formatNPR } from '@/lib/currency'
 
 interface Customer {
   id: number
@@ -65,7 +66,7 @@ export function CustomersTable() {
       }),
       columnHelper.accessor('totalSpent', {
         header: 'Total Spent',
-        cell: (info) => `₹${info.getValue().toLocaleString()}`,
+        cell: (info) => formatNPR(info.getValue()),
       }),
       columnHelper.accessor('lastOrderDate', {
         header: 'Last Order',

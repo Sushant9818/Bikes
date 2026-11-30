@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { AlertCircle, Clock, PlayCircle, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { Appointment, AppointmentService } from '@prisma/client'
+import { formatNPR } from '@/lib/currency'
 
 interface AppointmentDetailProps {
   appointment: Appointment & {
@@ -129,7 +130,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Estimated Cost</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
-                  {appointment.estimatedCost ? `₹${appointment.estimatedCost.toLocaleString()}` : '—'}
+                  {appointment.estimatedCost ? formatNPR(appointment.estimatedCost) : '—'}
                 </p>
               </div>
               <div>

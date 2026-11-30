@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/select'
 import { AlertCircle, Trash2, Eye } from 'lucide-react'
 import type { Order } from '@prisma/client'
+import { formatNPR } from '@/lib/currency'
 
 export function OrdersTable() {
   const router = useRouter()
@@ -62,7 +63,7 @@ export function OrdersTable() {
       }),
       columnHelper.accessor('totalAmount', {
         header: 'Amount',
-        cell: (info) => `₹${info.getValue().toLocaleString()}`,
+        cell: (info) => formatNPR(info.getValue()),
       }),
       columnHelper.accessor('status', {
         header: 'Status',

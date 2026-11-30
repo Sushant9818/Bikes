@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/select'
 import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
 import CouponModal, { type CouponData } from '@/components/admin/CouponModal'
+import { formatNPR } from '@/lib/currency'
 
 const PAGE_SIZE = 10
 const EXPIRING_SOON_DAYS = 7
@@ -72,7 +73,7 @@ function getCouponStatus(coupon: CouponData): CouponStatus {
 
 function formatDiscount(coupon: CouponData): string {
   if (coupon.discountFixed && coupon.discountFixed > 0) {
-    return `₹${coupon.discountFixed.toLocaleString()}`
+    return formatNPR(coupon.discountFixed)
   }
   return `${coupon.discountPercent}%`
 }
@@ -260,7 +261,7 @@ export default function CouponsPage() {
                           {formatDiscount(coupon)}
                         </td>
                         <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
-                          {coupon.minAmount ? `₹${coupon.minAmount.toLocaleString()}` : '—'}
+                          {coupon.minAmount ? formatNPR(coupon.minAmount) : '—'}
                         </td>
                         <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
                           {coupon.usesCount ?? 0} / {coupon.maxUses ?? '∞'}
