@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useCart } from '@/components/cart/CartContext';
+import { useCart } from '@/cart/CartContext';
 import { ShoppingCart, Check, AlertCircle } from 'lucide-react';
 
 interface AddToCartProps {
