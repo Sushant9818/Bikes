@@ -153,9 +153,9 @@ export default function CheckoutPage() {
         address: formData.address,
         pickupLocation: `Store ${pickupLocation}`,
         pickupTimeSlot: pickupTimeSlot,
-        items: items.map((item) => ({ partId: item.partId, quantity: item.quantity })),
+        totalAmount: finalTotal,
+        items: items.map((item) => ({ partId: item.partId, partName: item.partName, price: item.price, quantity: item.quantity })),
         couponCode: couponCode ?? undefined,
-        discountAmount: discountAmount ?? undefined,
         paymentMethod: method,
       }
 
