@@ -47,7 +47,17 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
   const [error, setError] = useState('')
   const [isUpdating, setIsUpdating] = useState(false)
   const [paidAmount, setPaidAmount] = useState<number | ''>(appointment.paidAmount || '')
+  const [paymentMethod, setPaymentMethod] = useState<string>('CASH')
   const [showPaymentForm, setShowPaymentForm] = useState(false)
+
+  const paymentMethods = [
+    { value: 'CASH', label: 'Cash' },
+    { value: 'CARD', label: 'Card' },
+    { value: 'UPI', label: 'UPI' },
+    { value: 'BANK_TRANSFER', label: 'Bank Transfer' },
+    { value: 'CHEQUE', label: 'Cheque' },
+    { value: 'OTHER', label: 'Other' },
+  ]
 
   // Only show workflow UI for appointments in the workflow
   const isInWorkflow = workflowSteps.includes(appointment.status as typeof workflowSteps[number])
@@ -95,6 +105,11 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
       return
     }
 
+    if (!paymentMethod) {
+      setError('Please select payment method')
+      return
+    }
+
     setIsUpdating(true)
     setError('')
 
@@ -106,6 +121,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
           status: 'PAID',
           paidAmount: Number(paidAmount),
           paidDate: new Date().toISOString(),
+          paymentNotes: `Payment via ${paymentMethod}`,
         }),
       })
 
@@ -284,6 +300,11 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                         Paid on {new Date(appointment.paidDate).toLocaleDateString()}
                       </p>
                     )}
+                    {appointment.serviceNotes && (
+                      <p className="text-xs text-green-700 dark:text-green-300 mt-1">
+                        Method: {appointment.serviceNotes.replace('Payment via ', '')}
+                      </p>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -299,7 +320,23 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                     <div className="space-y-3 p-4 bg-gray-50 dark:bg-zinc-800 rounded-lg">
                       <div>
                         <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                          Amount Paid (Rs)
+                          Payment Method *
+                        </label>
+                        <select
+                          value={paymentMethod}
+                          onChange={(e) => setPaymentMethod(e.target.value)}
+                          className="mt-1 w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
+                        >
+                          {paymentMethods.map((method) => (
+                            <option key={method.value} value={method.value}>
+                              {method.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                          Amount Paid (Rs) *
                         </label>
                         <input
                           type="number"
@@ -321,6 +358,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                           onClick={() => {
                             setShowPaymentForm(false)
                             setPaidAmount(appointment.paidAmount || '')
+                            setPaymentMethod('CASH')
                           }}
                           variant="outline"
                           disabled={isUpdating}

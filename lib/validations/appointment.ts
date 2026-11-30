@@ -25,6 +25,7 @@ export const appointmentUpdateSchema = z.object({
   finalCost: z.number().optional().nullable(),
   paidAmount: z.number().optional().nullable(),
   paidDate: z.string().datetime().optional().nullable(),
+  paymentMethod: z.enum(['CASH', 'CARD', 'UPI', 'BANK_TRANSFER', 'CHEQUE', 'OTHER']).optional(),
   repairNotes: z.string().optional().nullable(),
   serviceNotes: z.string().optional().nullable(),
   paymentNotes: z.string().optional().nullable(),
