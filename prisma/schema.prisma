@@ -40,6 +40,7 @@ enum AppointmentStatus {
   REJECTED
   IN_PROGRESS
   COMPLETED
+  PAID
   CANCELLED
 }
 
@@ -313,8 +314,11 @@ model Appointment {
   status             AppointmentStatus    @default(PENDING)
   estimatedCost      Float?               @map("estimated_cost")
   finalCost          Float?               @map("final_cost")
+  paidAmount         Float?               @map("paid_amount")
+  paidDate           DateTime?            @map("paid_date")
   repairNotes        String?              @map("repair_notes")
   serviceNotes       String?              @map("service_notes")
+  paymentNotes       String?              @map("payment_notes")
   mechanicName       String?              @map("mechanic_name")
   createdAt          DateTime             @default(now()) @map("created_at")
   updatedAt          DateTime             @updatedAt @map("updated_at")

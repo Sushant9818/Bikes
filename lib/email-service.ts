@@ -30,6 +30,14 @@ interface AppointmentReminderData {
   services: string[]
 }
 
+interface AppointmentNotificationData {
+  customerEmail: string
+  customerName: string
+  appointmentId: number
+  bikeModel: string
+  message: string
+}
+
 export async function sendOrderConfirmation(data: OrderEmailData) {
   try {
     if (!resend) {
@@ -163,5 +171,34 @@ export async function sendOrderStatusUpdate(
     })
   } catch (error) {
     console.error('Failed to send order status update email:', error)
+  }
+}
+
+export async function sendAppointmentNotification(data: AppointmentNotificationData) {
+  try {
+    if (!resend) {
+      console.log('Resend API key not configured, skipping email')
+      return
+    }
+
+    await resend.emails.send({
+      from: 'Suzuki Bike <noreply@suzuki-bike.com>',
+      to: data.customerEmail,
+      subject: `Your ${data.bikeModel} Service is Complete!`,
+      html: `
+        <h1>Service Complete - Ready to Ride! 🎉</h1>
+        <p>Hi ${data.customerName},</p>
+        <p>${data.message}</p>
+
+        <h2>Appointment Details</h2>
+        <p><strong>Appointment ID:</strong> #${data.appointmentId}</p>
+        <p><strong>Bike Model:</strong> ${data.bikeModel}</p>
+
+        <p>Visit our service center to pick up your bike. If you have any questions, feel free to contact us.</p>
+        <p>Thank you for choosing Suzuki Bike service center!</p>
+      `,
+    })
+  } catch (error) {
+    console.error('Failed to send appointment notification email:', error)
   }
 }
