@@ -38,24 +38,33 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const body = await req.json()
     const validated = appointmentUpdateSchema.parse(body)
 
+    const updateData: any = {
+      ...(validated.bikeYear !== undefined && { bikeYear: validated.bikeYear }),
+      ...(validated.vin !== undefined && { vin: validated.vin }),
+      ...(validated.mileage !== undefined && { mileage: validated.mileage }),
+      ...(validated.description !== undefined && { description: validated.description }),
+      ...(validated.customService !== undefined && { customService: validated.customService }),
+      ...(validated.estimatedCost !== undefined && { estimatedCost: validated.estimatedCost }),
+      ...(validated.finalCost !== undefined && { finalCost: validated.finalCost }),
+      ...(validated.repairNotes !== undefined && { repairNotes: validated.repairNotes }),
+      ...(validated.mechanicName !== undefined && { mechanicName: validated.mechanicName }),
+      ...(validated.status && { status: validated.status }),
+    }
+
+    if (validated.paidAmount !== undefined || validated.paymentNotes !== undefined) {
+      const paymentInfo = {
+        paidAmount: validated.paidAmount,
+        paidDate: validated.paidDate ? new Date(validated.paidDate).toISOString() : new Date().toISOString(),
+        paymentMethod: validated.paymentMethod || 'CASH',
+      }
+      updateData.serviceNotes = `PAYMENT_RECORD: ${JSON.stringify(paymentInfo)}`
+    } else if (validated.serviceNotes !== undefined) {
+      updateData.serviceNotes = validated.serviceNotes
+    }
+
     const appointment = await prisma.appointment.update({
       where: { id: parseInt(id) },
-      data: {
-        ...(validated.bikeYear !== undefined && { bikeYear: validated.bikeYear }),
-        ...(validated.vin !== undefined && { vin: validated.vin }),
-        ...(validated.mileage !== undefined && { mileage: validated.mileage }),
-        ...(validated.description !== undefined && { description: validated.description }),
-        ...(validated.customService !== undefined && { customService: validated.customService }),
-        ...(validated.estimatedCost !== undefined && { estimatedCost: validated.estimatedCost }),
-        ...(validated.finalCost !== undefined && { finalCost: validated.finalCost }),
-        ...(validated.paidAmount !== undefined && { finalCost: validated.paidAmount }),
-        ...(validated.paidDate !== undefined && { updatedAt: new Date(validated.paidDate) }),
-        ...(validated.repairNotes !== undefined && { repairNotes: validated.repairNotes }),
-        ...(validated.serviceNotes !== undefined && { serviceNotes: validated.serviceNotes }),
-        ...(validated.paymentNotes !== undefined && { serviceNotes: validated.paymentNotes }),
-        ...(validated.mechanicName !== undefined && { mechanicName: validated.mechanicName }),
-        ...(validated.status && { status: validated.status }),
-      },
+      data: updateData,
     })
 
     return NextResponse.json(appointment)
