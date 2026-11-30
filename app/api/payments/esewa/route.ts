@@ -2,6 +2,27 @@ import { auth } from '@clerk/nextjs/server'
 import { prisma } from '@/lib/prisma'
 import { sendOrderConfirmation } from '@/lib/email-service'
 
+function getEstimatedPickupTime(slotId: string): Date {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = now.getMonth()
+  const date = now.getDate()
+
+  if (slotId === 'today-3-5pm') {
+    return new Date(year, month, date, 15, 0)
+  }
+  if (slotId === 'today-5-7pm') {
+    return new Date(year, month, date, 17, 0)
+  }
+  if (slotId === 'tomorrow-10-12pm') {
+    return new Date(year, month, date + 1, 10, 0)
+  }
+  if (slotId === 'tomorrow-2-4pm') {
+    return new Date(year, month, date + 1, 14, 0)
+  }
+  return now
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json()
@@ -14,6 +35,8 @@ export async function POST(req: Request) {
       )
     }
 
+    const estimatedPickupTime = getEstimatedPickupTime(pickupTimeSlot || '')
+
     const order = await prisma.order.create({
       data: {
         customerName,
@@ -23,7 +46,7 @@ export async function POST(req: Request) {
         totalAmount,
         status: 'PENDING',
         pickupLocation: pickupLocation || null,
-        pickupTimeSlot: pickupTimeSlot || null,
+        estimatedPickupTime,
         items: {
           create: items.map((item: any) => ({
             partId: item.partId,

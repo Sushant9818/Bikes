@@ -1,0 +1,4 @@
+f56ee16 feat: add store and time slot selector components
+ components/checkout/StoreSelector.tsx    | 67 ++++++++++++++++++++++++++++++++
+ components/checkout/TimeSlotSelector.tsx | 63 ++++++++++++++++++++++++++++++
+ 2 files changed, 130 insertions(+)
