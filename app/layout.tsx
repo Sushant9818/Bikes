@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { ClerkProvider } from '@clerk/nextjs'
 import { CartProvider } from '@/cart/CartContext'
 import { RecentlyViewedProvider } from '@/components/RecentlyViewedProvider'
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <ClerkProvider>
       <html lang="en" suppressHydrationWarning>
         <head>
-          <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+          <Script id="theme-init" strategy="beforeInteractive">{THEME_INIT_SCRIPT}</Script>
         </head>
         <body className="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
           <ThemeProvider>
