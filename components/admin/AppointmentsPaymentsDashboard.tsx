@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AlertCircle, Check, X } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -23,7 +23,7 @@ interface PaymentRecord {
   createdAt: string
 }
 
-export default function AppointmentsPaymentsDashboard() {
+export function AppointmentsPaymentsDashboard() {
   const [appointments, setAppointments] = useState<PaymentRecord[]>([])
   const [filteredAppointments, setFilteredAppointments] = useState<PaymentRecord[]>([])
   const [loading, setLoading] = useState(true)
@@ -58,16 +58,17 @@ export default function AppointmentsPaymentsDashboard() {
     let filtered = appointments.filter((apt) => {
       const matchesSearch = apt.clientUsername.toLowerCase().includes(search.toLowerCase()) ||
         apt.bikeModel.toLowerCase().includes(search.toLowerCase())
+      const hasPayment = !!parsePaymentInfo(apt.serviceNotes)
 
       if (statusFilter === 'all') return matchesSearch
       if (statusFilter === 'paid') {
-        return matchesSearch && apt.status === 'PAID'
+        return matchesSearch && hasPayment
       }
       if (statusFilter === 'completed') {
         return matchesSearch && apt.status === 'COMPLETED'
       }
       if (statusFilter === 'unpaid') {
-        return matchesSearch && (apt.status === 'COMPLETED' && apt.status !== 'PAID')
+        return matchesSearch && apt.status === 'COMPLETED' && !hasPayment
       }
       return matchesSearch
     })
@@ -94,7 +95,7 @@ export default function AppointmentsPaymentsDashboard() {
   }
 
   const getPaidCount = () => {
-    return filteredAppointments.filter((apt) => apt.status === 'PAID').length
+    return filteredAppointments.filter((apt) => !!parsePaymentInfo(apt.serviceNotes)).length
   }
 
   if (loading) {
@@ -107,13 +108,6 @@ export default function AppointmentsPaymentsDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Appointment Payments</h1>
-          <p className="text-zinc-600 dark:text-zinc-400">Track payment records</p>
-        </div>
-      </div>
-
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
@@ -206,7 +200,7 @@ export default function AppointmentsPaymentsDashboard() {
             ) : (
               filteredAppointments.map((apt) => {
                 const payment = parsePaymentInfo(apt.serviceNotes)
-                const isPaid = apt.status === 'PAID'
+                const isPaid = !!payment
                 return (
                   <tr key={apt.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
                     <td className="px-6 py-4 text-sm font-medium text-zinc-900 dark:text-zinc-100">
