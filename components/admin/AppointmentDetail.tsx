@@ -54,6 +54,8 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
     { value: 'CASH', label: 'Cash' },
     { value: 'CARD', label: 'Card' },
     { value: 'UPI', label: 'UPI' },
+    { value: 'ESEWA', label: 'Esewa' },
+    { value: 'KHALTI', label: 'Khalti' },
     { value: 'BANK_TRANSFER', label: 'Bank Transfer' },
     { value: 'CHEQUE', label: 'Cheque' },
     { value: 'OTHER', label: 'Other' },
