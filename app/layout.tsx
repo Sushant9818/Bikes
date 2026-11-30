@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
-import { CartProvider } from '@/components/cart/CartContext'
+import { CartProvider } from '@/cart/CartContext'
 import { RecentlyViewedProvider } from '@/components/RecentlyViewedProvider'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { AdminRedirect } from '@/components/AdminRedirect'
