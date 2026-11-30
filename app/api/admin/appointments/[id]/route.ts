@@ -36,7 +36,17 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
     const { id } = await params
     const body = await req.json()
-    const validated = appointmentUpdateSchema.parse(body)
+
+    let validated
+    try {
+      validated = appointmentUpdateSchema.parse(body)
+    } catch (validationError) {
+      console.error('Appointment validation error:', validationError)
+      return NextResponse.json(
+        { message: 'Invalid appointment data', error: validationError },
+        { status: 400 }
+      )
+    }
 
     const updateData: any = {
       ...(validated.bikeYear !== undefined && { bikeYear: validated.bikeYear }),

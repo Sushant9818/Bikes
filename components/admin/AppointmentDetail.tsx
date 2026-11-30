@@ -123,6 +123,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
           status: 'PAID',
           paidAmount: Number(paidAmount),
           paidDate: new Date().toISOString(),
+          paymentMethod: paymentMethod,
           paymentNotes: `Payment via ${paymentMethod}`,
         }),
       })
