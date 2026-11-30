@@ -5,12 +5,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useUser, useClerk } from '@clerk/nextjs'
-import { Menu, X, User as UserIcon, LogOut, Search } from 'lucide-react'
+import { Menu, X, User as UserIcon, LogOut, Search, ShoppingCart } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import ThemeToggle from '@/components/ThemeToggle'
+import { useCart } from '@/cart/CartContext'
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -29,6 +30,7 @@ export default function Navbar() {
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const { totalItems } = useCart()
 
   const role = (user?.publicMetadata?.role as string | undefined) ?? 'CLIENT'
 
@@ -86,6 +88,15 @@ export default function Navbar() {
                 />
               </div>
             </form>
+
+            <Link href="/cart" className="relative p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors">
+              <ShoppingCart className="w-5 h-5" />
+              {totalItems > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#E60012] text-white text-xs">
+                  {totalItems}
+                </Badge>
+              )}
+            </Link>
 
             {isSignedIn ? (
               <DropdownMenu>
