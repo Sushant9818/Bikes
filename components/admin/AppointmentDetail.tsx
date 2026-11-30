@@ -146,6 +146,20 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
     setError('')
   }
 
+  const parsePaymentInfo = () => {
+    if (!appointment.serviceNotes || !appointment.serviceNotes.startsWith('PAYMENT_RECORD:')) {
+      return null
+    }
+    try {
+      const json = appointment.serviceNotes.replace('PAYMENT_RECORD: ', '')
+      return JSON.parse(json)
+    } catch {
+      return null
+    }
+  }
+
+  const paymentInfo = parsePaymentInfo()
+
   return (
     <div className="space-y-6">
       {error && (
@@ -290,21 +304,21 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
             <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6">
               <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Payment</h3>
 
-              {appointment.status === 'PAID' ? (
+              {appointment.status === 'PAID' && paymentInfo ? (
                 <div className="space-y-3">
                   <div className="p-4 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-lg">
                     <p className="text-sm text-green-800 dark:text-green-200 font-medium">✓ Payment Received</p>
                     <p className="text-lg font-bold text-green-900 dark:text-green-100 mt-2">
-                      {appointment.paidAmount ? formatNPR(appointment.paidAmount) : 'Amount pending'}
+                      {paymentInfo.paidAmount ? formatNPR(paymentInfo.paidAmount) : 'Amount pending'}
                     </p>
-                    {appointment.paidDate && (
+                    {paymentInfo.paidDate && (
                       <p className="text-xs text-green-700 dark:text-green-300 mt-1">
-                        Paid on {new Date(appointment.paidDate).toLocaleDateString()}
+                        Paid on {new Date(paymentInfo.paidDate).toLocaleDateString()}
                       </p>
                     )}
-                    {appointment.serviceNotes && (
+                    {paymentInfo.paymentMethod && (
                       <p className="text-xs text-green-700 dark:text-green-300 mt-1">
-                        Method: {appointment.serviceNotes.replace('Payment via ', '')}
+                        Method: {paymentInfo.paymentMethod}
                       </p>
                     )}
                   </div>
