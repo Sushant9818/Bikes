@@ -1,0 +1,79 @@
+=== COMMITS ===
+ec3e2ca feat: add pick-up fields to Order model (pickupLocation, estimatedPickupTime, pickupCode, actualPickupTime)
+
+=== STAT ===
+ prisma/migrations/add_pickup_fields/migration.sql | 12 ++++++++++++
+ prisma/schema.prisma                              |  6 ++++++
+ 2 files changed, 18 insertions(+)
+
+=== DIFF ===
+diff --git a/prisma/migrations/add_pickup_fields/migration.sql b/prisma/migrations/add_pickup_fields/migration.sql
+new file mode 100644
+index 0000000..725529e
+--- /dev/null
++++ b/prisma/migrations/add_pickup_fields/migration.sql
+@@ -0,0 +1,12 @@
++-- AlterEnum
++ALTER TYPE "OrderStatus" ADD VALUE 'READY_FOR_PICKUP';
++ALTER TYPE "OrderStatus" ADD VALUE 'PICKED_UP';
++
++-- AlterTable
++ALTER TABLE "orders" ADD COLUMN "pickup_location" TEXT,
++ADD COLUMN "estimated_pickup_time" TIMESTAMP(3),
++ADD COLUMN "pickup_code" TEXT,
++ADD COLUMN "actual_pickup_time" TIMESTAMP(3);
++
++-- CreateIndex
++CREATE UNIQUE INDEX "orders_pickup_code_key" ON "orders"("pickup_code");
+diff --git a/prisma/schema.prisma b/prisma/schema.prisma
+index 7763289..64d4ef8 100644
+--- a/prisma/schema.prisma
++++ b/prisma/schema.prisma
+@@ -18,20 +18,22 @@ enum VehicleType {
+ }
+ 
+ enum PartType {
+   BIKE_PART
+   SCOOTER_PART
+ }
+ 
+ enum OrderStatus {
+   PENDING
+   PAID
++  READY_FOR_PICKUP
++  PICKED_UP
+   CONFIRMED
+   SHIPPED
+   CANCELLED
+   PAYMENT_REVIEW
+   FAILED
+ }
+ 
+ enum AppointmentStatus {
+   PENDING
+   APPROVED
+@@ -197,20 +199,24 @@ model Order {
+   customerName          String      @map("customer_name")
+   phone                 String
+   email                 String?
+   address               String
+   totalAmount           Float       @map("total_amount")
+   status                OrderStatus @default(PENDING)
+   stripePaymentIntentId String?     @unique @map("stripe_payment_intent_id")
+   userId                Int?        @map("user_id")
+   user                  User?       @relation(fields: [userId], references: [id])
+   createdAt             DateTime    @default(now()) @map("created_at")
++  pickupLocation        String?     @map("pickup_location")
++  estimatedPickupTime   DateTime?   @map("estimated_pickup_time")
++  pickupCode            String?     @unique @map("pickup_code")
++  actualPickupTime      DateTime?   @map("actual_pickup_time")
+ 
+   items                 OrderItem[]
+   shipment       Shipment?
+   returns         Return[]
+ 
+   @@map("orders")
+ }
+ 
+ model OrderItem {
+   id       Int    @id @default(autoincrement())

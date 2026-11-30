@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import { handleApiError } from '@/lib/api-error'
 import { generatePickupCode } from '@/lib/pickup-code'
 import { validateCoupon } from '@/lib/coupon-validation'
+import { sendOrderConfirmation } from '@/lib/email-service'
 
 export async function GET(req: NextRequest) {
   try {
@@ -148,6 +149,21 @@ export async function POST(req: NextRequest) {
         where: { code: finalCouponCode },
         data: { usesCount: { increment: 1 } },
       })
+    }
+
+    if (email) {
+      await sendOrderConfirmation({
+        customerEmail: email,
+        customerName,
+        orderId: order.id,
+        items: items.map((item: any) => ({
+          partName: item.partName,
+          quantity: item.quantity,
+          price: item.price,
+        })),
+        totalAmount,
+        orderDate: new Date().toLocaleDateString(),
+      }).catch((err) => console.error('Failed to send order confirmation email:', err))
     }
 
     return NextResponse.json(

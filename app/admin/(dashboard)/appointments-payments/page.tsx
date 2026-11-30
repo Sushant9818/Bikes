@@ -1,0 +1,251 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { AlertCircle, Check, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { formatNPR } from '@/lib/currency'
+
+interface PaymentRecord {
+  id: number
+  clientUsername: string
+  bikeModel: string
+  status: string
+  estimatedCost: number | null
+  serviceNotes: string | null
+  createdAt: string
+}
+
+export default function AppointmentsPaymentsDashboard() {
+  const [appointments, setAppointments] = useState<PaymentRecord[]>([])
+  const [filteredAppointments, setFilteredAppointments] = useState<PaymentRecord[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
+
+  useEffect(() => {
+    fetchAppointments()
+  }, [])
+
+  useEffect(() => {
+    filterAppointments()
+  }, [appointments, search, statusFilter])
+
+  const fetchAppointments = async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch('/api/admin/appointments')
+      if (!res.ok) throw new Error('Failed to fetch appointments')
+      const data = await res.json()
+      setAppointments(data.appointments || [])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load appointments')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const filterAppointments = () => {
+    let filtered = appointments.filter((apt) => {
+      const matchesSearch = apt.clientUsername.toLowerCase().includes(search.toLowerCase()) ||
+        apt.bikeModel.toLowerCase().includes(search.toLowerCase())
+      const hasPayment = !!parsePaymentInfo(apt.serviceNotes)
+
+      if (statusFilter === 'all') return matchesSearch
+      if (statusFilter === 'paid') {
+        return matchesSearch && hasPayment
+      }
+      if (statusFilter === 'completed') {
+        return matchesSearch && apt.status === 'COMPLETED'
+      }
+      if (statusFilter === 'unpaid') {
+        return matchesSearch && apt.status === 'COMPLETED' && !hasPayment
+      }
+      return matchesSearch
+    })
+    setFilteredAppointments(filtered)
+  }
+
+  const parsePaymentInfo = (serviceNotes: string | null) => {
+    if (!serviceNotes || !serviceNotes.startsWith('PAYMENT_RECORD:')) {
+      return null
+    }
+    try {
+      const json = serviceNotes.replace('PAYMENT_RECORD: ', '')
+      return JSON.parse(json)
+    } catch {
+      return null
+    }
+  }
+
+  const getTotalPaid = () => {
+    return filteredAppointments.reduce((sum, apt) => {
+      const payment = parsePaymentInfo(apt.serviceNotes)
+      return sum + (payment?.paidAmount || 0)
+    }, 0)
+  }
+
+  const getPaidCount = () => {
+    return filteredAppointments.filter((apt) => !!parsePaymentInfo(apt.serviceNotes)).length
+  }
+
+  if (loading) {
+    return (
+      <div className="py-12 px-4 text-center">
+        <p className="text-zinc-600 dark:text-zinc-400">Loading appointments...</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Appointment Payments</h1>
+          <p className="text-zinc-600 dark:text-zinc-400">Track payment records</p>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-1">Total Appointments</p>
+          <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{appointments.length}</p>
+        </div>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-1">Paid Appointments</p>
+          <p className="text-2xl font-bold text-green-600 dark:text-green-400">{getPaidCount()}</p>
+        </div>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-1">Total Amount Received</p>
+          <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(getTotalPaid())}</p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="flex gap-4">
+        <Input
+          placeholder="Search by name or bike model..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="flex-1"
+        />
+        <Select value={statusFilter} onValueChange={setStatusFilter}>
+          <SelectTrigger className="w-40">
+            <SelectValue placeholder="Filter by status" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Status</SelectItem>
+            <SelectItem value="paid">Paid</SelectItem>
+            <SelectItem value="completed">Completed</SelectItem>
+            <SelectItem value="unpaid">Unpaid</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {error && (
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={fetchAppointments}
+            className="text-red-600 dark:text-red-400"
+          >
+            Retry
+          </Button>
+        </div>
+      )}
+
+      {/* Table */}
+      <div className="border rounded-lg overflow-hidden dark:border-zinc-800 overflow-x-auto">
+        <table className="w-full">
+          <thead className="bg-zinc-50 dark:bg-zinc-900">
+            <tr>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Client
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Bike Model
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Status
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Amount
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Paid Amount
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Payment Method
+              </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Date
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            {filteredAppointments.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                  No appointments found
+                </td>
+              </tr>
+            ) : (
+              filteredAppointments.map((apt) => {
+                const payment = parsePaymentInfo(apt.serviceNotes)
+                const isPaid = !!payment
+                return (
+                  <tr key={apt.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+                    <td className="px-6 py-4 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                      {apt.clientUsername}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
+                      {apt.bikeModel}
+                    </td>
+                    <td className="px-6 py-4 text-sm">
+                      <span className={`px-2 py-1 rounded text-xs font-medium ${
+                        isPaid
+                          ? 'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300'
+                          : 'bg-yellow-50 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300'
+                      }`}>
+                        {apt.status}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
+                      {apt.estimatedCost ? formatNPR(apt.estimatedCost) : '—'}
+                    </td>
+                    <td className="px-6 py-4 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      {payment && payment.paidAmount ? formatNPR(payment.paidAmount) : '—'}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
+                      {payment && payment.paymentMethod ? payment.paymentMethod : '—'}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">
+                      {payment && payment.paidDate
+                        ? new Date(payment.paidDate).toLocaleDateString()
+                        : new Date(apt.createdAt).toLocaleDateString()}
+                    </td>
+                  </tr>
+                )
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}

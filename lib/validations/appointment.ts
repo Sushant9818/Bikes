@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const appointmentStatusEnum = z.enum(['PENDING', 'APPROVED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'REJECTED'])
+export const appointmentStatusEnum = z.enum(['PENDING', 'APPROVED', 'IN_PROGRESS', 'COMPLETED', 'PAID', 'CANCELLED', 'REJECTED'])
 
 export const appointmentCreateSchema = z.object({
   bikeModel: z.string().min(1, 'Bike model required'),
@@ -23,8 +23,12 @@ export const appointmentUpdateSchema = z.object({
   customService: z.string().optional().nullable(),
   estimatedCost: z.number().optional().nullable(),
   finalCost: z.number().optional().nullable(),
+  paidAmount: z.number().positive().optional().nullable(),
+  paidDate: z.string().optional().nullable(),
+  paymentMethod: z.enum(['CASH', 'CARD', 'UPI', 'ESEWA', 'KHALTI', 'BANK_TRANSFER', 'CHEQUE', 'OTHER']).optional().nullable(),
   repairNotes: z.string().optional().nullable(),
   serviceNotes: z.string().optional().nullable(),
+  paymentNotes: z.string().optional().nullable(),
   mechanicName: z.string().optional().nullable(),
   status: appointmentStatusEnum.optional(),
 })

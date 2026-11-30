@@ -1,0 +1,111 @@
+'use client';
+
+import { Check, Clock } from 'lucide-react';
+
+interface PickupStatusProps {
+  status: string;
+}
+
+const STEPS = [
+  { key: 'PENDING', label: 'Pending', description: 'Order placed' },
+  { key: 'CONFIRMED', label: 'Confirmed', description: 'Order confirmed' },
+  { key: 'READY_FOR_PICKUP', label: 'Ready', description: 'Ready for pickup' },
+  { key: 'PICKED_UP', label: 'Picked Up', description: 'Collected' },
+];
+
+const STATUS_TO_STEP: Record<string, number> = {
+  PENDING: 0,
+  PAID: 1,
+  CONFIRMED: 1,
+  READY_FOR_PICKUP: 2,
+  PICKED_UP: 3,
+  SHIPPED: 3,
+  CANCELLED: -1,
+  PAYMENT_REVIEW: 0,
+  FAILED: -1,
+};
+
+export default function PickupStatus({ status }: PickupStatusProps) {
+  const currentStep = STATUS_TO_STEP[status] ?? 0;
+  const isCancelled = status === 'CANCELLED' || status === 'FAILED';
+
+  if (isCancelled) {
+    return (
+      <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Order Status</h2>
+        <div className="flex items-center justify-center py-8">
+          <div className="text-center">
+            <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-red-100 dark:bg-red-900/30 mb-3">
+              <span className="text-red-600 dark:text-red-400 text-lg font-bold">×</span>
+            </div>
+            <p className="text-lg font-semibold text-red-600 dark:text-red-400">
+              {status === 'CANCELLED' ? 'Order Cancelled' : 'Order Failed'}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Pickup Timeline</h2>
+
+      <div className="relative">
+        {/* Timeline line */}
+        <div className="absolute left-6 top-10 bottom-0 w-1 bg-gray-200 dark:bg-gray-700"></div>
+
+        {/* Steps */}
+        <div className="space-y-6">
+          {STEPS.map((step, index) => {
+            const isCompleted = index < currentStep;
+            const isCurrent = index === currentStep;
+
+            return (
+              <div key={step.key} className="relative pl-20">
+                {/* Step circle */}
+                <div
+                  className={`absolute left-0 top-1 w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
+                    isCompleted || isCurrent
+                      ? 'bg-blue-600 dark:bg-blue-700'
+                      : 'bg-gray-200 dark:bg-gray-700'
+                  }`}
+                >
+                  {isCompleted ? (
+                    <Check className="h-6 w-6 text-white" />
+                  ) : isCurrent ? (
+                    <Clock className="h-6 w-6 text-white animate-pulse" />
+                  ) : (
+                    <div className="h-2 w-2 rounded-full bg-gray-400 dark:bg-gray-500"></div>
+                  )}
+                </div>
+
+                {/* Step content */}
+                <div>
+                  <h3
+                    className={`font-semibold ${
+                      isCompleted || isCurrent
+                        ? 'text-gray-900 dark:text-white'
+                        : 'text-gray-500 dark:text-gray-400'
+                    }`}
+                  >
+                    {step.label}
+                  </h3>
+                  <p
+                    className={`text-sm ${
+                      isCompleted || isCurrent
+                        ? 'text-gray-600 dark:text-gray-400'
+                        : 'text-gray-400 dark:text-gray-500'
+                    }`}
+                  >
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

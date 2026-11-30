@@ -65,7 +65,7 @@ export default function PartCard({ part, serialNumber, onEdit, onDelete, onAddTo
                 className="border-[#E60012] text-[#E60012] hover:bg-[#E60012] hover:text-white rounded-xl"
                 onClick={() => onAddToCart(part)}
               >
-                <ShoppingCart className="w-4 h-4" />
+                <ShoppingCart className="w-4 h-4 mr-1" /> Add
               </Button>
             )}
           </div>

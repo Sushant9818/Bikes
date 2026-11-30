@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import type { Order } from '@prisma/client'
+import { formatNPR } from '@/lib/currency'
 
 interface OrderDetailProps {
   order: Order
@@ -100,7 +101,7 @@ export default function OrderDetail({ order }: OrderDetailProps) {
               </div>
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Amount</p>
-                <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">₹{order.totalAmount.toLocaleString()}</p>
+                <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{formatNPR(order.totalAmount)}</p>
               </div>
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Customer Name</p>

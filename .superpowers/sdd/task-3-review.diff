@@ -1,0 +1,79 @@
+=== COMMITS ===
+ddc547a feat: add stores and time slots API endpoints
+
+=== STAT ===
+ app/api/stores/route.ts    | 19 +++++++++++++++++++
+ app/api/timeslots/route.ts | 11 +++++++++++
+ middleware.ts              |  2 ++
+ 3 files changed, 32 insertions(+)
+
+=== DIFF ===
+diff --git a/app/api/stores/route.ts b/app/api/stores/route.ts
+new file mode 100644
+index 0000000..320241e
+--- /dev/null
++++ b/app/api/stores/route.ts
+@@ -0,0 +1,19 @@
++import { NextResponse } from 'next/server'
++
++export async function GET() {
++  const stores = [
++    {
++      id: 1,
++      name: 'Kathmandu Store',
++      address: 'Thamel, Kathmandu',
++      phone: '+977-1-4242424',
++    },
++    {
++      id: 2,
++      name: 'Pokhara Store',
++      address: 'Lakeside, Pokhara',
++      phone: '+977-61-414141',
++    },
++  ]
++  return NextResponse.json({ stores })
++}
+diff --git a/app/api/timeslots/route.ts b/app/api/timeslots/route.ts
+new file mode 100644
+index 0000000..b7ec655
+--- /dev/null
++++ b/app/api/timeslots/route.ts
+@@ -0,0 +1,11 @@
++import { NextResponse } from 'next/server'
++
++export async function GET() {
++  const timeslots = [
++    { id: 'today-3-5pm', label: 'Today 3:00 PM - 5:00 PM' },
++    { id: 'today-5-7pm', label: 'Today 5:00 PM - 7:00 PM' },
++    { id: 'tomorrow-10-12pm', label: 'Tomorrow 10:00 AM - 12:00 PM' },
++    { id: 'tomorrow-2-4pm', label: 'Tomorrow 2:00 PM - 4:00 PM' },
++  ]
++  return NextResponse.json({ timeslots })
++}
+diff --git a/middleware.ts b/middleware.ts
+index d1d422b..e934c39 100644
+--- a/middleware.ts
++++ b/middleware.ts
+@@ -4,20 +4,22 @@ import { prisma } from '@/lib/prisma'
+ 
+ const isPublicGetRoute = createRouteMatcher([
+   '/api/vehicles',
+   '/api/vehicles/(.*)',
+   '/api/parts',
+   '/api/parts/(.*)',
+   '/api/recommendations',
+   '/api/recommendations/(.*)',
+   '/api/offers',
+   '/api/offers/(.*)',
++  '/api/stores',
++  '/api/timeslots',
+   '/api/admin/dashboard', // Dev: allow dashboard data fetch without auth
+   '/api/admin/bikes',
+   '/api/admin/bikes/(.*)',
+   '/api/admin/scooters',
+   '/api/admin/scooters/(.*)',
+   '/api/admin/parts',
+   '/api/admin/parts/(.*)',
+   '/api/admin/offers', // Dev: allow offer endpoints without auth for testing
+   '/api/admin/offers/(.*)',
+ ])

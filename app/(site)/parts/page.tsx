@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 import { useState, useEffect, useMemo } from 'react'
 import { useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
-import { useCart } from '@/components/cart/CartContext'
+import { useCart } from '@/cart/CartContext'
 import PartCard from '@/components/PartCard'
 import SearchFilters from '@/components/SearchFilters'
 import CatalogFilters, { type SortOption } from '@/components/CatalogFilters'
@@ -34,7 +34,7 @@ const emptyForm: PartFormState = { type: 'BIKE_PART', partName: '', compatibleMo
 export default function PartsPage() {
   const { user, isSignedIn } = useUser()
   const isAdmin = (user?.publicMetadata?.role as string | undefined) === 'ADMIN'
-  const { addItem } = useCart()
+  const { addToCart } = useCart()
   const router = useRouter()
 
   const [parts, setParts] = useState<Part[]>([])
@@ -159,7 +159,7 @@ export default function PartsPage() {
                     !isAdmin
                       ? (part) => {
                           if (!isSignedIn) { router.push('/sign-in'); return }
-                          addItem(part.id, part.partName, part.price, 1)
+                          addToCart(part)
                         }
                       : undefined
                   }

@@ -6,6 +6,7 @@ import { AlertCircle, Check, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { CustomerUpdate } from '@/lib/validations/customer'
+import { formatNPR } from '@/lib/currency'
 
 interface CustomerDetailProps {
   id: number
@@ -225,11 +226,11 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
               </div>
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Spent</p>
-                <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">₹{stats.totalSpent.toLocaleString()}</p>
+                <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(stats.totalSpent)}</p>
               </div>
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Avg Order Value</p>
-                <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">₹{stats.avgOrderValue.toLocaleString()}</p>
+                <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(stats.avgOrderValue)}</p>
               </div>
               <div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">Last Order</p>
