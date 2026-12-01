@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, LayoutDashboard, Bike, Scooter, Wrench, Gift, Package, Users, Calendar, MessageSquare, AlertTriangle, Ticket, Clock } from 'lucide-react'
+import { Menu, X, LayoutDashboard, Bike, Scooter, Wrench, Gift, Package, Users, Calendar, MessageSquare, AlertTriangle, Ticket, Clock, CreditCard } from 'lucide-react'
 import { useMediaQuery } from '@/lib/hooks/use-media-query'
 import { cn } from '@/lib/utils'
 
@@ -19,6 +19,7 @@ const menuItems = [
   { href: '/admin/customers', label: 'Customers', icon: Users },
   { href: '/admin/appointments', label: 'Appointments', icon: Calendar },
   { href: '/admin/walk-ins', label: 'Walk-Ins', icon: Clock },
+  { href: '/admin/payment-report', label: 'Payment Report', icon: CreditCard },
   { href: '/admin/reviews', label: 'Reviews', icon: MessageSquare },
   { href: '/admin/inventory-alerts', label: 'Inventory', icon: AlertTriangle },
 ]
