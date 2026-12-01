@@ -42,6 +42,7 @@ enum AppointmentStatus {
   COMPLETED
   PAID
   CANCELLED
+  SCHEDULED
 }
 
 enum ServiceType {
@@ -302,6 +303,8 @@ model Appointment {
   userId             Int?                 @map("user_id")
   user               User?                @relation(fields: [userId], references: [id], onDelete: Cascade)
   clientUsername     String               @map("client_username")
+  phoneNumber        String?              @map("phone_number")
+  paymentMethod      String?              @map("payment_method")
   bikeModel          String               @map("bike_model")
   bikeYear           Int?                 @map("bike_year")
   registrationNumber String?              @map("registration_number")
@@ -335,6 +338,25 @@ model AppointmentService {
   service       ServiceType
 
   @@map("appointment_services")
+}
+
+model WalkIn {
+  id              Int       @id @default(autoincrement())
+  clientUsername  String    @map("client_username")
+  phoneNumber     String    @map("phone_number")
+  bikeModel       String    @map("bike_model")
+  description     String?
+  preferredDate   DateTime? @map("preferred_date") @db.Date
+  preferredTime   String?   @map("preferred_time")
+  status          String    @default("SCHEDULED")
+  paidAmount      Float?    @map("paid_amount")
+  paymentMethod   String?   @map("payment_method")
+  paidDate        DateTime? @map("paid_date")
+  serviceNotes    String?   @map("service_notes")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("walk_ins")
 }
 
 model TestDriveRequest {
