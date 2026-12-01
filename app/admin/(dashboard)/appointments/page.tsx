@@ -28,6 +28,12 @@ interface WalkInForm {
   registrationNumber?: string
   description: string
   services: string[]
+  scheduledDate?: string
+  scheduledTime?: string
+  status?: string
+  paidAmount?: number
+  paymentMethod?: string
+  paidDate?: string
 }
 
 export default function AppointmentsPage() {
@@ -48,6 +54,12 @@ export default function AppointmentsPage() {
     registrationNumber: '',
     description: '',
     services: [],
+    scheduledDate: '',
+    scheduledTime: '',
+    status: 'SCHEDULED',
+    paidAmount: 0,
+    paymentMethod: 'CASH',
+    paidDate: '',
   })
   const [walkinLoading, setWalkinLoading] = useState(false)
   const [walkinError, setWalkinError] = useState('')
@@ -411,6 +423,18 @@ export default function AppointmentsPage() {
                 value={walkinForm.registrationNumber}
                 onChange={(e) => setWalkinForm({ ...walkinForm, registrationNumber: e.target.value })}
               />
+              <Input
+                placeholder="Scheduled Date"
+                type="date"
+                value={walkinForm.scheduledDate}
+                onChange={(e) => setWalkinForm({ ...walkinForm, scheduledDate: e.target.value })}
+              />
+              <Input
+                placeholder="Scheduled Time"
+                type="time"
+                value={walkinForm.scheduledTime}
+                onChange={(e) => setWalkinForm({ ...walkinForm, scheduledTime: e.target.value })}
+              />
             </div>
 
             <div>
@@ -449,6 +473,12 @@ export default function AppointmentsPage() {
                       registrationNumber: '',
                       description: '',
                       services: [],
+                      scheduledDate: '',
+                      scheduledTime: '',
+                      status: 'SCHEDULED',
+                      paidAmount: 0,
+                      paymentMethod: 'CASH',
+                      paidDate: '',
                     })
                     setShowWalkinForm(false)
                     setWalkinLoading(false)
