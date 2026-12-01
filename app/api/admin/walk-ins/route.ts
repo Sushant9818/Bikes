@@ -4,7 +4,7 @@ import { handleApiError } from '@/lib/api-error'
 
 export async function GET(req: NextRequest) {
   try {
-    const walkIns = await prisma.appointment.findMany({
+    const walkIns = await prisma.walkIn.findMany({
       where: {
         status: { in: ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED'] },
       },
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const walkIn = await prisma.appointment.create({
+    const walkIn = await prisma.walkIn.create({
       data: {
         clientUsername: clientName,
         phoneNumber,

@@ -6,7 +6,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   try {
     const { id } = await params
 
-    const walkIn = await prisma.appointment.findUnique({
+    const walkIn = await prisma.walkIn.findUnique({
       where: { id: parseInt(id) },
     })
 
@@ -32,25 +32,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       updateData.status = status
     }
 
-    if (paidAmount !== undefined || paymentMethod !== undefined) {
-      const walkIn = await prisma.appointment.findUnique({
-        where: { id: parseInt(id) },
-      })
-
-      let emailInfo = ''
-      if (walkIn?.serviceNotes?.startsWith('EMAIL:')) {
-        emailInfo = walkIn.serviceNotes
-      }
-
-      const paymentInfo = {
-        paidAmount: paidAmount || 0,
-        paymentMethod: paymentMethod || 'CASH',
-        paidDate: paidDate || new Date().toISOString(),
-      }
-      updateData.serviceNotes = `${emailInfo}${emailInfo ? '\n' : ''}PAYMENT_RECORD: ${JSON.stringify(paymentInfo)}`
+    if (paidAmount !== undefined || paymentMethod !== undefined || paidDate !== undefined) {
+      updateData.paidAmount = paidAmount || null
+      updateData.paymentMethod = paymentMethod || null
+      updateData.paidDate = paidDate || new Date()
     }
 
-    const walkIn = await prisma.appointment.update({
+    const walkIn = await prisma.walkIn.update({
       where: { id: parseInt(id) },
       data: updateData,
     })
@@ -65,7 +53,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
   try {
     const { id } = await params
 
-    await prisma.appointment.delete({
+    await prisma.walkIn.delete({
       where: { id: parseInt(id) },
     })
 

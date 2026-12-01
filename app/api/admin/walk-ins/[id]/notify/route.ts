@@ -9,7 +9,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   try {
     const { id } = await params
 
-    const walkIn = await prisma.appointment.findUnique({
+    const walkIn = await prisma.walkIn.findUnique({
       where: { id: parseInt(id) },
     })
 
