@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { Plus, Eye, Trash2, CheckCircle, Clock, PlayCircle, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -25,13 +26,9 @@ export default function WalkInsPage() {
   const [walkIns, setWalkIns] = useState<WalkIn[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
-  const [selectedWalkin, setSelectedWalkin] = useState<WalkIn | null>(null)
   const [error, setError] = useState('')
   const [showCreateForm, setShowCreateForm] = useState(false)
   const [creating, setCreating] = useState(false)
-  const [updating, setUpdating] = useState(false)
-  const [paidAmount, setPaidAmount] = useState('')
-  const [paymentMethod, setPaymentMethod] = useState('CASH')
 
   const [formData, setFormData] = useState({
     clientName: '',
@@ -87,59 +84,6 @@ export default function WalkInsPage() {
     }
   }
 
-  const handleUpdateStatus = async (newStatus: string) => {
-    if (!selectedWalkin) return
-    setUpdating(true)
-    setError('')
-    try {
-      const res = await fetch(`/api/admin/walk-ins/${selectedWalkin.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      })
-      if (!res.ok) throw new Error('Failed to update status')
-
-      if (newStatus === 'COMPLETED') {
-        await fetch(`/api/admin/walk-ins/${selectedWalkin.id}/notify`, { method: 'POST' })
-      }
-
-      await fetchWalkIns()
-      setSelectedWalkin(null)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to update status')
-    } finally {
-      setUpdating(false)
-    }
-  }
-
-  const handleRecordPayment = async () => {
-    if (!selectedWalkin || !paidAmount) {
-      setError('Please enter paid amount')
-      return
-    }
-
-    setUpdating(true)
-    setError('')
-    try {
-      const res = await fetch(`/api/admin/walk-ins/${selectedWalkin.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          paidAmount: parseFloat(paidAmount),
-          paymentMethod,
-          paidDate: new Date().toISOString(),
-        }),
-      })
-      if (!res.ok) throw new Error('Failed to record payment')
-      await fetchWalkIns()
-      setPaidAmount('')
-      setSelectedWalkin(null)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to record payment')
-    } finally {
-      setUpdating(false)
-    }
-  }
 
   const handleDeleteWalkin = async (id: number) => {
     if (!confirm('Are you sure?')) return
@@ -252,12 +196,12 @@ export default function WalkInsPage() {
                         {paymentInfo?.paidAmount ? `Rs ${paymentInfo.paidAmount}` : '—'}
                       </td>
                       <td className="px-6 py-4 text-sm flex gap-2">
-                        <button
-                          onClick={() => setSelectedWalkin(walkin)}
+                        <Link
+                          href={`/admin/walk-ins/${walkin.id}`}
                           className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg"
                         >
                           <Eye className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
-                        </button>
+                        </Link>
                         <button
                           onClick={() => handleDeleteWalkin(walkin.id)}
                           className="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg"
@@ -294,45 +238,6 @@ export default function WalkInsPage() {
         </div>
       )}
 
-      {selectedWalkin && (
-        <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center p-4 z-50">
-          <div className="bg-white dark:bg-zinc-900 rounded-lg max-w-2xl w-full p-6 space-y-6 max-h-96 overflow-y-auto">
-            <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Walk-In Details</h2>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div><p className="text-sm text-gray-600 dark:text-gray-400">Customer</p><p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedWalkin.clientUsername}</p></div>
-              <div><p className="text-sm text-gray-600 dark:text-gray-400">Bike</p><p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedWalkin.bikeModel}</p></div>
-              <div><p className="text-sm text-gray-600 dark:text-gray-400">Phone</p><p className="text-sm text-zinc-900 dark:text-zinc-100">{selectedWalkin.phoneNumber}</p></div>
-              <div><p className="text-sm text-gray-600 dark:text-gray-400">Status</p><p className={`text-sm font-semibold flex items-center gap-1 w-fit ${statusColors[selectedWalkin.status]}`}>{statusIcons[selectedWalkin.status]} {selectedWalkin.status}</p></div>
-            </div>
-
-            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-              <h3 className="text-sm font-semibold mb-3">Status Actions</h3>
-              <div className="flex gap-2">
-                {selectedWalkin.status === 'SCHEDULED' && <Button onClick={() => handleUpdateStatus('IN_PROGRESS')} disabled={updating} size="sm" className="bg-yellow-600 hover:bg-yellow-700 text-white">In Progress</Button>}
-                {['SCHEDULED', 'IN_PROGRESS'].includes(selectedWalkin.status) && <Button onClick={() => handleUpdateStatus('COMPLETED')} disabled={updating} size="sm" className="bg-green-600 hover:bg-green-700 text-white">Completed</Button>}
-              </div>
-            </div>
-
-            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
-              <h3 className="text-sm font-semibold mb-3">Payment</h3>
-              <div className="space-y-2">
-                <Input placeholder="Amount (Rs)" type="number" value={paidAmount} onChange={(e) => setPaidAmount(e.target.value)} />
-                <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100">
-                  <option value="CASH">Cash</option>
-                  <option value="CARD">Card</option>
-                  <option value="UPI">UPI</option>
-                  <option value="ESEWA">Esewa</option>
-                  <option value="KHALTI">Khalti</option>
-                </select>
-                <Button onClick={handleRecordPayment} disabled={updating} className="w-full bg-green-600 hover:bg-green-700 text-white">{updating ? 'Recording...' : 'Record Payment'}</Button>
-              </div>
-            </div>
-
-            <Button onClick={() => setSelectedWalkin(null)} className="w-full bg-gray-600 hover:bg-gray-700 text-white">Close</Button>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
