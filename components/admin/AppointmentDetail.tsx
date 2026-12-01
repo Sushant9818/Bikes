@@ -46,20 +46,6 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
   const router = useRouter()
   const [error, setError] = useState('')
   const [isUpdating, setIsUpdating] = useState(false)
-  const [paidAmount, setPaidAmount] = useState<number | ''>(appointment.paidAmount || '')
-  const [paymentMethod, setPaymentMethod] = useState<string>('CASH')
-  const [showPaymentForm, setShowPaymentForm] = useState(false)
-
-  const paymentMethods = [
-    { value: 'CASH', label: 'Cash' },
-    { value: 'CARD', label: 'Card' },
-    { value: 'UPI', label: 'UPI' },
-    { value: 'ESEWA', label: 'Esewa' },
-    { value: 'KHALTI', label: 'Khalti' },
-    { value: 'BANK_TRANSFER', label: 'Bank Transfer' },
-    { value: 'CHEQUE', label: 'Cheque' },
-    { value: 'OTHER', label: 'Other' },
-  ]
 
   // Only show workflow UI for appointments in the workflow
   const isInWorkflow = workflowSteps.includes(appointment.status as typeof workflowSteps[number])
@@ -101,64 +87,9 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
     }
   }
 
-  const handleMarkPaid = async () => {
-    if (!paidAmount) {
-      setError('Please enter paid amount')
-      return
-    }
-
-    if (!paymentMethod) {
-      setError('Please select payment method')
-      return
-    }
-
-    setIsUpdating(true)
-    setError('')
-
-    try {
-      const response = await fetch(`/api/admin/appointments/${appointment.id}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          paidAmount: Number(paidAmount),
-          paidDate: new Date().toISOString(),
-          paymentMethod: paymentMethod,
-          paymentNotes: `Payment via ${paymentMethod}`,
-        }),
-      })
-
-      if (!response.ok) {
-        const data = await response.json()
-        throw new Error(data.message || 'Failed to mark as paid')
-      }
-
-      setShowPaymentForm(false)
-      router.refresh()
-    } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'Failed to mark as paid'
-      setError(errorMsg)
-    } finally {
-      setIsUpdating(false)
-    }
-  }
-
   const handleRetry = () => {
     setError('')
   }
-
-  const parsePaymentInfo = () => {
-    if (!appointment.serviceNotes || !appointment.serviceNotes.startsWith('PAYMENT_RECORD:')) {
-      return null
-    }
-    try {
-      const json = appointment.serviceNotes.replace('PAYMENT_RECORD: ', '')
-      return JSON.parse(json)
-    } catch {
-      return null
-    }
-  }
-
-  const paymentInfo = parsePaymentInfo()
 
   return (
     <div className="space-y-6">
@@ -297,97 +228,6 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                 )}
               </div>
             </>
-          )}
-
-          {/* Payment Section */}
-          {isCompleted && (
-            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6">
-              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Payment</h3>
-
-              {paymentInfo ? (
-                <div className="space-y-3">
-                  <div className="p-4 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 rounded-lg">
-                    <p className="text-sm text-green-800 dark:text-green-200 font-medium">✓ Payment Recorded</p>
-                    <p className="text-lg font-bold text-green-900 dark:text-green-100 mt-2">
-                      {paymentInfo.paidAmount ? formatNPR(paymentInfo.paidAmount) : 'Amount pending'}
-                    </p>
-                    {paymentInfo.paidDate && (
-                      <p className="text-xs text-green-700 dark:text-green-300 mt-1">
-                        Paid on {new Date(paymentInfo.paidDate).toLocaleDateString()}
-                      </p>
-                    )}
-                    {paymentInfo.paymentMethod && (
-                      <p className="text-xs text-green-700 dark:text-green-300 mt-1">
-                        Method: {paymentInfo.paymentMethod}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  {!showPaymentForm ? (
-                    <Button
-                      onClick={() => setShowPaymentForm(true)}
-                      className="bg-green-600 hover:bg-green-700 text-white"
-                    >
-                      Mark as Paid
-                    </Button>
-                  ) : (
-                    <div className="space-y-3 p-4 bg-gray-50 dark:bg-zinc-800 rounded-lg">
-                      <div>
-                        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                          Payment Method *
-                        </label>
-                        <select
-                          value={paymentMethod}
-                          onChange={(e) => setPaymentMethod(e.target.value)}
-                          className="mt-1 w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
-                        >
-                          {paymentMethods.map((method) => (
-                            <option key={method.value} value={method.value}>
-                              {method.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                          Amount Paid (Rs) *
-                        </label>
-                        <input
-                          type="number"
-                          value={paidAmount}
-                          onChange={(e) => setPaidAmount(e.target.value ? Number(e.target.value) : '')}
-                          placeholder="Enter amount"
-                          className="mt-1 w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
-                        />
-                      </div>
-                      <div className="flex gap-2">
-                        <Button
-                          onClick={handleMarkPaid}
-                          disabled={isUpdating}
-                          className="bg-green-600 hover:bg-green-700 text-white flex-1"
-                        >
-                          {isUpdating ? 'Saving...' : 'Confirm Payment'}
-                        </Button>
-                        <Button
-                          onClick={() => {
-                            setShowPaymentForm(false)
-                            setPaidAmount(appointment.paidAmount || '')
-                            setPaymentMethod('CASH')
-                          }}
-                          variant="outline"
-                          disabled={isUpdating}
-                          className="flex-1"
-                        >
-                          Cancel
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
           )}
 
           {/* Additional Details */}
