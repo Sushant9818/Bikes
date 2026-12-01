@@ -472,6 +472,89 @@ export default function AppointmentsPage() {
         </div>
       )}
 
+      {selectedWalkin && (
+        <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center p-4 z-50">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg max-w-2xl w-full p-6 space-y-6 max-h-96 overflow-y-auto">
+            <div className="flex justify-between items-start">
+              <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Walk-In Details</h2>
+              <button
+                onClick={() => setSelectedWalkin(null)}
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Customer Name</p>
+                  <p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedWalkin.clientName}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Bike Model</p>
+                  <p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedWalkin.bikeModel}</p>
+                </div>
+                {selectedWalkin.clientEmail && (
+                  <div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Email</p>
+                    <p className="text-sm text-zinc-900 dark:text-zinc-100">{selectedWalkin.clientEmail}</p>
+                  </div>
+                )}
+                <div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Phone</p>
+                  <p className="text-sm text-zinc-900 dark:text-zinc-100">{selectedWalkin.phoneNumber}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Status Workflow</h3>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold">1</div>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1">Scheduled</p>
+                </div>
+                <div className="flex-1 h-1 bg-gray-300 dark:bg-gray-700"></div>
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-yellow-600 text-white flex items-center justify-center text-sm font-semibold">2</div>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1">In Progress</p>
+                </div>
+                <div className="flex-1 h-1 bg-gray-300 dark:bg-gray-700"></div>
+                <div className="flex flex-col items-center">
+                  <div className="w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center text-sm font-semibold">3</div>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 mt-1">Completed</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">Payment</h3>
+              <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
+                <p className="text-sm text-green-700 dark:text-green-400 font-medium">Not Paid Yet</p>
+                <p className="text-xs text-green-600 dark:text-green-500 mt-1">Awaiting payment confirmation</p>
+              </div>
+            </div>
+
+            <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
+              {selectedWalkin.description && (
+                <div>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Issue/Service</p>
+                  <p className="text-sm text-zinc-900 dark:text-zinc-100">{selectedWalkin.description}</p>
+                </div>
+              )}
+            </div>
+
+            <Button
+              onClick={() => setSelectedWalkin(null)}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
+
       {selectedCancel && (
         <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center p-4 z-50">
           <div className="bg-white dark:bg-zinc-900 rounded-lg max-w-md w-full p-6 space-y-4">
