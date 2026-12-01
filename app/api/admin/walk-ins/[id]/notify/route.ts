@@ -17,7 +17,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       return NextResponse.json({ message: 'Walk-in not found' }, { status: 404 })
     }
 
-    const customerEmail = walkIn.clientUsername || 'customer@example.com'
+    let customerEmail = ''
+    if (walkIn.serviceNotes?.startsWith('EMAIL:')) {
+      customerEmail = walkIn.serviceNotes.replace('EMAIL: ', '')
+    }
 
     if (customerEmail && customerEmail.includes('@')) {
       await resend.emails.send({

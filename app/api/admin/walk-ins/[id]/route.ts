@@ -33,12 +33,21 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
 
     if (paidAmount !== undefined || paymentMethod !== undefined) {
+      const walkIn = await prisma.appointment.findUnique({
+        where: { id: parseInt(id) },
+      })
+
+      let emailInfo = ''
+      if (walkIn?.serviceNotes?.startsWith('EMAIL:')) {
+        emailInfo = walkIn.serviceNotes
+      }
+
       const paymentInfo = {
         paidAmount: paidAmount || 0,
         paymentMethod: paymentMethod || 'CASH',
         paidDate: paidDate || new Date().toISOString(),
       }
-      updateData.serviceNotes = `PAYMENT_RECORD: ${JSON.stringify(paymentInfo)}`
+      updateData.serviceNotes = `${emailInfo}${emailInfo ? '\n' : ''}PAYMENT_RECORD: ${JSON.stringify(paymentInfo)}`
     }
 
     const walkIn = await prisma.appointment.update({

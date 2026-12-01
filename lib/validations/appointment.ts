@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const appointmentStatusEnum = z.enum(['PENDING', 'APPROVED', 'IN_PROGRESS', 'COMPLETED', 'PAID', 'CANCELLED', 'REJECTED'])
+export const appointmentStatusEnum = z.enum(['PENDING', 'APPROVED', 'IN_PROGRESS', 'COMPLETED', 'PAID', 'CANCELLED', 'REJECTED', 'SCHEDULED'])
 
 export const appointmentCreateSchema = z.object({
   bikeModel: z.string().min(1, 'Bike model required'),

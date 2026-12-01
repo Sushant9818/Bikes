@@ -42,6 +42,7 @@ enum AppointmentStatus {
   COMPLETED
   PAID
   CANCELLED
+  SCHEDULED
 }
 
 enum ServiceType {
@@ -302,6 +303,8 @@ model Appointment {
   userId             Int?                 @map("user_id")
   user               User?                @relation(fields: [userId], references: [id], onDelete: Cascade)
   clientUsername     String               @map("client_username")
+  phoneNumber        String?              @map("phone_number")
+  paymentMethod      String?              @map("payment_method")
   bikeModel          String               @map("bike_model")
   bikeYear           Int?                 @map("bike_year")
   registrationNumber String?              @map("registration_number")

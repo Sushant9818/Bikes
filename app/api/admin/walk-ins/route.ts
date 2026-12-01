@@ -22,6 +22,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const {
       clientName,
+      email,
       phoneNumber,
       bikeModel,
       description,
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
       scheduledTime,
     } = body
 
-    if (!clientName || !phoneNumber || !bikeModel || !description) {
+    if (!clientName || !email || !phoneNumber || !bikeModel || !description) {
       return NextResponse.json(
         { message: 'Missing required fields' },
         { status: 400 }
@@ -45,6 +46,7 @@ export async function POST(req: NextRequest) {
         preferredDate: scheduledDate || new Date().toISOString(),
         preferredTime: scheduledTime || '09:00 AM',
         status: 'SCHEDULED',
+        serviceNotes: `EMAIL: ${email}`,
       },
     })
 

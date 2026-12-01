@@ -102,7 +102,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
   }
 
   const handleMarkPaid = async () => {
-    if (!paidAmount || paidAmount === '') {
+    if (!paidAmount) {
       setError('Please enter paid amount')
       return
     }
