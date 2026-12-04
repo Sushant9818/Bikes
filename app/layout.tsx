@@ -3,6 +3,7 @@ import { ClerkProvider } from '@clerk/nextjs'
 import { CartProvider } from '@/cart/CartContext'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import ServiceWorkerInitializer from '@/components/ServiceWorkerInitializer'
+import MonitoringInitializer from '@/components/MonitoringInitializer'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ThemeProvider>
             <CartProvider>
               <ServiceWorkerInitializer />
+              <MonitoringInitializer />
               {children}
             </CartProvider>
           </ThemeProvider>
