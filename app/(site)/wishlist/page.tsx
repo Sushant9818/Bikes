@@ -3,6 +3,7 @@
 export const dynamic = 'force-dynamic';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useAuth } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -163,11 +164,14 @@ export default function WishlistPage() {
                 className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
               >
                 {item.imageUrl && (
-                  <div className="aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                    <img
+                  <div className="aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative">
+                    <Image
                       src={item.imageUrl}
                       alt={item.partName}
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                      priority={false}
                     />
                   </div>
                 )}
