@@ -44,7 +44,7 @@ export function AddToCart({ partId, partName, price, inStock }: AddToCartProps) 
     return (
       <button
         disabled
-        className="w-full px-4 py-3 bg-gray-400 text-white font-semibold rounded-lg cursor-not-allowed opacity-60"
+        className="w-full px-4 py-3 bg-zinc-400 text-white font-semibold rounded-lg cursor-not-allowed opacity-60"
       >
         Out of Stock
       </button>

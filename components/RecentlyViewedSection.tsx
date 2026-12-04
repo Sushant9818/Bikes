@@ -13,11 +13,11 @@ export function RecentlyViewedSection() {
   }
 
   return (
-    <section className="py-12 bg-gray-50 dark:bg-gray-900">
+    <section className="py-12 bg-zinc-50 dark:bg-zinc-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-8">
-          <Clock className="h-6 w-6 text-gray-600 dark:text-gray-400" />
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Recently Viewed</h2>
+          <Clock className="h-6 w-6 text-zinc-600 dark:text-zinc-400" />
+          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Recently Viewed</h2>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -27,9 +27,9 @@ export function RecentlyViewedSection() {
               href={`/parts/${part.id}`}
               className="group"
             >
-              <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden hover:shadow-lg dark:hover:shadow-lg dark:shadow-gray-900 transition-shadow">
+              <div className="bg-white dark:bg-zinc-800 rounded-lg overflow-hidden hover:shadow-lg dark:hover:shadow-lg dark:shadow-gray-900 transition-shadow">
                 {part.imageUrl && (
-                  <div className="aspect-square bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                  <div className="aspect-square bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
                     <img
                       src={part.imageUrl}
                       alt={part.partName}
@@ -38,7 +38,7 @@ export function RecentlyViewedSection() {
                   </div>
                 )}
                 <div className="p-3">
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm line-clamp-2">
+                  <h3 className="font-semibold text-zinc-900 dark:text-white text-sm line-clamp-2">
                     {part.partName}
                   </h3>
                   <p className="text-blue-600 dark:text-blue-400 font-bold text-sm mt-2">

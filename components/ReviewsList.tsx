@@ -67,27 +67,27 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
   }
 
   if (loading) {
-    return <div className="text-center py-8 text-gray-600 dark:text-gray-400">Loading reviews...</div>
+    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-400">Loading reviews...</div>
   }
 
   return (
     <div>
       {/* Rating Summary */}
       {reviewCount > 0 && (
-        <div className="bg-white dark:bg-gray-900 rounded-lg p-6 border border-gray-200 dark:border-gray-800 mb-6">
+        <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800 mb-6">
           <div className="flex items-center gap-4">
             <div className="text-center">
-              <div className="text-4xl font-bold text-gray-900 dark:text-white">{averageRating.toFixed(1)}</div>
+              <div className="text-4xl font-bold text-zinc-900 dark:text-white">{averageRating.toFixed(1)}</div>
               <div className="flex gap-1 mt-2 justify-center">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
                     size={16}
-                    className={star <= Math.round(averageRating) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 dark:text-gray-600'}
+                    className={star <= Math.round(averageRating) ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'}
                   />
                 ))}
               </div>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">Based on {reviewCount} review{reviewCount !== 1 ? 's' : ''}</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">Based on {reviewCount} review{reviewCount !== 1 ? 's' : ''}</p>
             </div>
           </div>
         </div>
@@ -102,29 +102,29 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
       )}
 
       {reviews.length === 0 ? (
-        <div className="bg-white dark:bg-gray-900 rounded-lg p-8 border border-gray-200 dark:border-gray-800 text-center">
-          <p className="text-gray-600 dark:text-gray-400">No reviews yet. Be the first to review!</p>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg p-8 border border-zinc-200 dark:border-zinc-800 text-center">
+          <p className="text-zinc-600 dark:text-zinc-400">No reviews yet. Be the first to review!</p>
         </div>
       ) : (
         <div className="space-y-4">
           {reviews.map((review) => (
-            <div key={review.id} className="bg-white dark:bg-gray-900 rounded-lg p-6 border border-gray-200 dark:border-gray-800">
+            <div key={review.id} className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800">
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <div className="flex gap-2 items-center mb-2">
-                    <span className="font-medium text-gray-900 dark:text-white">{review.user.username}</span>
+                    <span className="font-medium text-zinc-900 dark:text-white">{review.user.username}</span>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <Star
                           key={star}
                           size={14}
-                          className={star <= review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 dark:text-gray-600'}
+                          className={star <= review.rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'}
                         />
                       ))}
                     </div>
                   </div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">{review.title}</h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  <h4 className="font-semibold text-zinc-900 dark:text-white">{review.title}</h4>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                     {new Date(review.createdAt).toLocaleDateString()}
                   </p>
                 </div>
@@ -140,7 +140,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
                 )}
               </div>
               {review.content && (
-                <p className="text-gray-700 dark:text-gray-300 mt-3">{review.content}</p>
+                <p className="text-zinc-700 dark:text-zinc-300 mt-3">{review.content}</p>
               )}
             </div>
           ))}

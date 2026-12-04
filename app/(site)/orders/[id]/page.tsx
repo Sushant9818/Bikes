@@ -87,7 +87,7 @@ export default function OrderDetailPage() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-zinc-950 flex items-center justify-center">
         <Loader className="h-12 w-12 text-blue-600 animate-spin" />
       </div>
     );
@@ -95,7 +95,7 @@ export default function OrderDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center h-96">
             <Loader className="h-12 w-12 text-blue-600 animate-spin" />
@@ -107,11 +107,11 @@ export default function OrderDetailPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
@@ -127,18 +127,18 @@ export default function OrderDetailPage() {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
           </Link>
           <div className="text-center py-12">
-            <Package className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 dark:text-gray-400">Order not found</p>
+            <Package className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
+            <p className="text-zinc-600 dark:text-zinc-400">Order not found</p>
           </div>
         </div>
       </div>
@@ -148,13 +148,13 @@ export default function OrderDetailPage() {
   const statusInfo = statusColors[order.status] || statusColors.PENDING;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
       <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         {/* Header with back button */}
         <div className="mb-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-4 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-4 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
@@ -162,10 +162,10 @@ export default function OrderDetailPage() {
 
           <div className="flex items-start justify-between gap-4 mb-2">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+              <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
                 Order #{order.id}
               </h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                 {new Date(order.createdAt).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -198,60 +198,60 @@ export default function OrderDetailPage() {
           )}
 
           {/* Order Details */}
-          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">
               Order Details
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 pb-6 border-b border-gray-200 dark:border-gray-800">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
               <div>
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                   Customer Name
                 </h3>
-                <p className="text-gray-900 dark:text-white">{order.customerName}</p>
+                <p className="text-zinc-900 dark:text-white">{order.customerName}</p>
               </div>
               <div>
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                   Phone Number
                 </h3>
-                <p className="text-gray-900 dark:text-white">{order.phone}</p>
+                <p className="text-zinc-900 dark:text-white">{order.phone}</p>
               </div>
               {order.email && (
                 <div>
-                  <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                     Email
                   </h3>
-                  <p className="text-gray-900 dark:text-white break-all">{order.email}</p>
+                  <p className="text-zinc-900 dark:text-white break-all">{order.email}</p>
                 </div>
               )}
               <div>
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
                   Delivery Address
                 </h3>
-                <p className="text-gray-900 dark:text-white">{order.address}</p>
+                <p className="text-zinc-900 dark:text-white">{order.address}</p>
               </div>
             </div>
 
             {/* Order Items */}
             <div>
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
+              <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-4">
                 Items
               </h3>
               <div className="space-y-3">
                 {order.items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between items-center py-3 px-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                    className="flex justify-between items-center py-3 px-3 bg-zinc-50 dark:bg-zinc-800 rounded-lg"
                   >
                     <div className="flex-1">
-                      <p className="text-gray-900 dark:text-white font-medium">
+                      <p className="text-zinc-900 dark:text-white font-medium">
                         {item.partName}
                       </p>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400">
                         Quantity: {item.quantity} × {formatNPR(item.price)}
                       </p>
                     </div>
-                    <p className="text-gray-900 dark:text-white font-semibold text-right">
+                    <p className="text-zinc-900 dark:text-white font-semibold text-right">
                       {formatNPR(item.price * item.quantity)}
                     </p>
                   </div>
@@ -261,9 +261,9 @@ export default function OrderDetailPage() {
           </div>
 
           {/* Summary */}
-          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
             <div className="flex items-center justify-between">
-              <span className="text-lg font-semibold text-gray-900 dark:text-white">
+              <span className="text-lg font-semibold text-zinc-900 dark:text-white">
                 Total Amount
               </span>
               <span className="text-2xl font-bold text-blue-600 dark:text-blue-400">

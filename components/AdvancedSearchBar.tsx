@@ -59,18 +59,18 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-4 mb-6">
+    <div className="bg-white dark:bg-zinc-800 rounded-lg shadow-sm p-4 mb-6">
       {/* Search Bar */}
       <div className="flex gap-2 mb-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" />
+          <Search className="absolute left-3 top-3 h-5 w-5 text-zinc-400" />
           <Input
             type="text"
             placeholder="Search parts by name, SKU, or brand..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-            className="pl-10 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+            className="pl-10 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
           />
         </div>
         <Button
@@ -82,7 +82,7 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
         <Button
           onClick={() => setShowFilters(!showFilters)}
           variant="outline"
-          className="dark:border-gray-600 dark:text-white dark:hover:bg-gray-700"
+          className="dark:border-zinc-600 dark:text-white dark:hover:bg-zinc-700"
         >
           <Filter className="h-4 w-4 mr-2" />
           Filters
@@ -91,16 +91,16 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-4 grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="border-t border-zinc-200 dark:border-zinc-700 pt-4 grid grid-cols-1 md:grid-cols-5 gap-4">
           {/* Part Type */}
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
               Part Type
             </label>
             <select
               value={filters.type}
               onChange={(e) => setFilters({ ...filters, type: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              className="w-full px-3 py-2 border border-zinc-300 rounded-md text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
             >
               <option value="">All Types</option>
               {partTypes.map(type => (
@@ -111,7 +111,7 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
 
           {/* Min Price */}
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
               Min Price (₹)
             </label>
             <Input
@@ -119,13 +119,13 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
               min="0"
               value={filters.minPrice}
               onChange={(e) => setFilters({ ...filters, minPrice: parseFloat(e.target.value) })}
-              className="dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              className="dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
             />
           </div>
 
           {/* Max Price */}
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
               Max Price (₹)
             </label>
             <Input
@@ -133,19 +133,19 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
               min="0"
               value={filters.maxPrice}
               onChange={(e) => setFilters({ ...filters, maxPrice: parseFloat(e.target.value) })}
-              className="dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              className="dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
             />
           </div>
 
           {/* Min Rating */}
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
               Min Rating (⭐)
             </label>
             <select
               value={filters.minRating}
               onChange={(e) => setFilters({ ...filters, minRating: parseFloat(e.target.value) })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              className="w-full px-3 py-2 border border-zinc-300 rounded-md text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
             >
               <option value="0">All Ratings</option>
               <option value="1">1+ Stars</option>
@@ -158,13 +158,13 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
 
           {/* Sort */}
           <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
               Sort By
             </label>
             <select
               value={filters.sort}
               onChange={(e) => setFilters({ ...filters, sort: e.target.value })}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              className="w-full px-3 py-2 border border-zinc-300 rounded-md text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white"
             >
               <option value="latest">Latest</option>
               <option value="price-low">Price: Low to High</option>
@@ -179,7 +179,7 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
             <Button
               onClick={handleReset}
               variant="ghost"
-              className="w-full dark:text-white dark:hover:bg-gray-700"
+              className="w-full dark:text-white dark:hover:bg-zinc-700"
             >
               <X className="h-4 w-4 mr-2" />
               Reset Filters

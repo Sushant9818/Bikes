@@ -34,13 +34,13 @@ export default function StoreSelector({ value, onChange }: StoreSelectorProps) {
     fetchStores()
   }, [])
 
-  if (loading) return <div className="text-gray-600 dark:text-gray-400">Loading stores...</div>
+  if (loading) return <div className="text-zinc-600 dark:text-zinc-400">Loading stores...</div>
 
   const selectedStore = stores.find((s) => String(s.id) === value)
 
   return (
     <div className="space-y-3">
-      <label className="block text-sm font-medium text-gray-900 dark:text-gray-100">
+      <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
         Pick-up Location
       </label>
       <Select value={value} onValueChange={onChange}>
@@ -56,8 +56,8 @@ export default function StoreSelector({ value, onChange }: StoreSelectorProps) {
         </SelectContent>
       </Select>
       {selectedStore && (
-        <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-900 rounded text-sm text-gray-600 dark:text-gray-400">
-          <p className="font-medium text-gray-700 dark:text-gray-300">{selectedStore.name}</p>
+        <div className="mt-3 p-3 bg-zinc-50 dark:bg-zinc-900 rounded text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="font-medium text-zinc-700 dark:text-zinc-300">{selectedStore.name}</p>
           <p>{selectedStore.address}</p>
           <p>{selectedStore.phone}</p>
         </div>

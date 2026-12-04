@@ -68,7 +68,7 @@ export default function ProfilePage() {
 
   if (!isLoaded || loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-zinc-950 flex items-center justify-center">
         <Loader className="h-12 w-12 text-blue-600 animate-spin" />
       </div>
     )
@@ -79,7 +79,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
       <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -88,8 +88,8 @@ export default function ProfilePage() {
               <User className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{user?.username}</h1>
-              <p className="text-gray-600 dark:text-gray-400">{user?.primaryEmailAddress?.emailAddress}</p>
+              <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">{user?.username}</h1>
+              <p className="text-zinc-600 dark:text-zinc-400">{user?.primaryEmailAddress?.emailAddress}</p>
             </div>
           </div>
           <button
@@ -131,57 +131,57 @@ export default function ProfilePage() {
         )}
 
         {/* Quick Links */}
-        <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-8 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Quick Links</h2>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8 mb-8">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">Quick Links</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Link
               href="/orders"
-              className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
             >
-              <p className="font-semibold text-gray-900 dark:text-white">Order History</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">View your past and current orders</p>
+              <p className="font-semibold text-zinc-900 dark:text-white">Order History</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">View your past and current orders</p>
             </Link>
             <Link
               href="/my-appointments"
-              className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-green-500 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
+              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-green-500 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
             >
-              <p className="font-semibold text-gray-900 dark:text-white">My Appointments</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">View and manage service appointments</p>
+              <p className="font-semibold text-zinc-900 dark:text-white">My Appointments</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">View and manage service appointments</p>
             </Link>
             <Link
               href="/wishlist"
-              className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
+              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
             >
-              <p className="font-semibold text-gray-900 dark:text-white">Wishlist</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">View your saved items</p>
+              <p className="font-semibold text-zinc-900 dark:text-white">Wishlist</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">View your saved items</p>
             </Link>
             <Link
               href="/cart"
-              className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
+              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
             >
-              <p className="font-semibold text-gray-900 dark:text-white">Shopping Cart</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400">Continue shopping</p>
+              <p className="font-semibold text-zinc-900 dark:text-white">Shopping Cart</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">Continue shopping</p>
             </Link>
           </div>
         </div>
 
         {/* Profile Info */}
-        <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-8">
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Account Information</h2>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8">
+          <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">Account Information</h2>
           {profile && (
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Username</label>
-                <p className="text-gray-900 dark:text-white mt-1">{profile.username}</p>
+                <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Username</label>
+                <p className="text-zinc-900 dark:text-white mt-1">{profile.username}</p>
               </div>
               <div>
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
-                <p className="text-gray-900 dark:text-white mt-1">{profile.email}</p>
+                <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Email</label>
+                <p className="text-zinc-900 dark:text-white mt-1">{profile.email}</p>
               </div>
               {profile.phoneNumber && (
                 <div>
-                  <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
-                  <p className="text-gray-900 dark:text-white mt-1">{profile.phoneNumber}</p>
+                  <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Phone</label>
+                  <p className="text-zinc-900 dark:text-white mt-1">{profile.phoneNumber}</p>
                 </div>
               )}
             </div>

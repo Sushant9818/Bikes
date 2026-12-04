@@ -31,8 +31,8 @@ export default function PickupStatus({ status }: PickupStatusProps) {
 
   if (isCancelled) {
     return (
-      <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Order Status</h2>
+      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+        <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Order Status</h2>
         <div className="flex items-center justify-center py-8">
           <div className="text-center">
             <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-red-100 dark:bg-red-900/30 mb-3">
@@ -48,12 +48,12 @@ export default function PickupStatus({ status }: PickupStatusProps) {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Pickup Timeline</h2>
+    <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+      <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-6">Pickup Timeline</h2>
 
       <div className="relative">
         {/* Timeline line */}
-        <div className="absolute left-6 top-10 bottom-0 w-1 bg-gray-200 dark:bg-gray-700"></div>
+        <div className="absolute left-6 top-10 bottom-0 w-1 bg-zinc-200 dark:bg-zinc-700"></div>
 
         {/* Steps */}
         <div className="space-y-6">
@@ -68,7 +68,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   className={`absolute left-0 top-1 w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
                     isCompleted || isCurrent
                       ? 'bg-blue-600 dark:bg-blue-700'
-                      : 'bg-gray-200 dark:bg-gray-700'
+                      : 'bg-zinc-200 dark:bg-zinc-700'
                   }`}
                 >
                   {isCompleted ? (
@@ -76,7 +76,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   ) : isCurrent ? (
                     <Clock className="h-6 w-6 text-white animate-pulse" />
                   ) : (
-                    <div className="h-2 w-2 rounded-full bg-gray-400 dark:bg-gray-500"></div>
+                    <div className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-500"></div>
                   )}
                 </div>
 
@@ -85,8 +85,8 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   <h3
                     className={`font-semibold ${
                       isCompleted || isCurrent
-                        ? 'text-gray-900 dark:text-white'
-                        : 'text-gray-500 dark:text-gray-400'
+                        ? 'text-zinc-900 dark:text-white'
+                        : 'text-zinc-500 dark:text-zinc-400'
                     }`}
                   >
                     {step.label}
@@ -94,8 +94,8 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   <p
                     className={`text-sm ${
                       isCompleted || isCurrent
-                        ? 'text-gray-600 dark:text-gray-400'
-                        : 'text-gray-400 dark:text-gray-500'
+                        ? 'text-zinc-600 dark:text-zinc-400'
+                        : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   >
                     {step.description}

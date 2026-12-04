@@ -73,7 +73,7 @@ export default function InventoryAlerts() {
   }
 
   if (loading) {
-    return <div className="text-center py-8 text-gray-600 dark:text-gray-400">Loading inventory alerts...</div>
+    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-400">Loading inventory alerts...</div>
   }
 
   return (
@@ -107,23 +107,23 @@ export default function InventoryAlerts() {
       )}
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <thead className="bg-zinc-50 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700">
               <tr>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Part Name</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">SKU</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Current</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Min Required</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Status</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Quick Update</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Part Name</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">SKU</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Current</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Min Required</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Status</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Quick Update</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
               {parts.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-gray-600 dark:text-gray-400">
+                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-600 dark:text-zinc-400">
                     All parts are well stocked!
                   </td>
                 </tr>
@@ -144,14 +144,14 @@ export default function InventoryAlerts() {
                             : 'bg-yellow-50 dark:bg-yellow-900/10 hover:bg-yellow-100 dark:hover:bg-yellow-900/20'
                       }
                     >
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-white">
+                      <td className="px-6 py-4 text-sm font-medium text-zinc-900 dark:text-white">
                         {part.partName}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{part.sku}</td>
-                      <td className="px-6 py-4 text-sm font-semibold text-gray-900 dark:text-white">
+                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">{part.sku}</td>
+                      <td className="px-6 py-4 text-sm font-semibold text-zinc-900 dark:text-white">
                         {part.quantity}
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
+                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">
                         {part.minStock}
                       </td>
                       <td className="px-6 py-4 text-sm">
@@ -180,7 +180,7 @@ export default function InventoryAlerts() {
                             onChange={(e) => setUpdateValues({ ...updateValues, [part.id]: e.target.value })}
                             placeholder="New qty"
                             min="0"
-                            className="w-20 px-2 py-1 border border-gray-300 dark:border-gray-700 rounded dark:bg-gray-800 dark:text-white text-sm"
+                            className="w-20 px-2 py-1 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
                           />
                           <button
                             onClick={() => handleQuickUpdate(part.id)}

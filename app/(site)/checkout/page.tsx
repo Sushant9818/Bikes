@@ -294,7 +294,7 @@ export default function CheckoutPage() {
                   <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-1" /></div>
 
                   <div className="mb-6 p-4 border border-zinc-200 rounded-lg dark:border-zinc-700">
-                    <h3 className="font-semibold mb-4 text-zinc-900 dark:text-gray-100">Pick-up Details</h3>
+                    <h3 className="font-semibold mb-4 text-zinc-900 dark:text-zinc-100">Pick-up Details</h3>
                     <StoreSelector value={pickupLocation} onChange={setPickupLocation} />
                     <div className="mt-4">
                       <TimeSlotSelector value={pickupTimeSlot} onChange={setPickupTimeSlot} />

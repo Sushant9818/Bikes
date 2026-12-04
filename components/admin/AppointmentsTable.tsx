@@ -175,15 +175,15 @@ export function AppointmentsTable() {
         </Select>
       </div>
 
-      <div className="border rounded-lg overflow-hidden dark:border-gray-800">
+      <div className="border rounded-lg overflow-hidden dark:border-zinc-800">
         <table className="w-full">
-          <thead className="bg-gray-50 dark:bg-gray-900">
+          <thead className="bg-zinc-50 dark:bg-zinc-900">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="px-6 py-3 text-left text-sm font-semibold text-gray-900 dark:text-gray-100"
+                    className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100"
                   >
                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                   </th>
@@ -193,7 +193,7 @@ export function AppointmentsTable() {
           </thead>
           <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="hover:bg-gray-50 dark:hover:bg-gray-900/50">
+              <tr key={row.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/50">
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id} className="px-6 py-4 text-sm">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -206,7 +206,7 @@ export function AppointmentsTable() {
       </div>
 
       <div className="flex justify-between items-center">
-        <div className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-zinc-600 dark:text-zinc-400">
           Page {page} of {Math.ceil((data?.total || 0) / pageSize)}
         </div>
         <div className="flex gap-2">

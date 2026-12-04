@@ -86,7 +86,7 @@ export default function WishlistPage() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-zinc-950 flex items-center justify-center">
         <Loader className="h-12 w-12 text-blue-600 animate-spin" />
       </div>
     );
@@ -94,7 +94,7 @@ export default function WishlistPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center h-96">
             <Loader className="h-12 w-12 text-blue-600 animate-spin" />
@@ -106,7 +106,7 @@ export default function WishlistPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-400 mb-6">
             <AlertCircle className="h-5 w-5 flex-shrink-0" />
@@ -124,15 +124,15 @@ export default function WishlistPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <h1 className="text-3xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <Heart className="h-8 w-8" fill="currentColor" />
               My Wishlist
             </h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-1">
               {items.length === 0 ? 'No items yet' : `${items.length} item${items.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -145,9 +145,9 @@ export default function WishlistPage() {
         </div>
 
         {items.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-12 text-center">
-            <Heart className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 dark:text-gray-400 text-lg mb-6">No items in wishlist</p>
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-12 text-center">
+            <Heart className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
+            <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-6">No items in wishlist</p>
             <Link
               href="/parts"
               className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition-colors"
@@ -160,10 +160,10 @@ export default function WishlistPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
+                className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
               >
                 {item.imageUrl && (
-                  <div className="aspect-square bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                  <div className="aspect-square bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
                     <img
                       src={item.imageUrl}
                       alt={item.partName}
@@ -173,7 +173,7 @@ export default function WishlistPage() {
                 )}
                 <div className="p-4 space-y-4">
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white line-clamp-2">
+                    <h3 className="font-semibold text-zinc-900 dark:text-white line-clamp-2">
                       {item.partName}
                     </h3>
                     <p className="text-lg font-bold text-blue-600 dark:text-blue-400 mt-2">

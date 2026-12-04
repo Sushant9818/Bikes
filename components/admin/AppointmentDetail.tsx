@@ -31,7 +31,7 @@ const statusColors: Record<string, string> = {
   APPROVED: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
   IN_PROGRESS: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
   COMPLETED: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
-  PENDING: 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300',
+  PENDING: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-900/30 dark:text-zinc-300',
   REJECTED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
   CANCELLED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
 }
@@ -176,7 +176,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                             className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold flex-shrink-0 ${
                               isCompleted || isCurrent
                                 ? stepColors[step]
-                                : 'bg-gray-300 dark:bg-gray-700'
+                                : 'bg-zinc-300 dark:bg-zinc-700'
                             } ${
                               isCurrent
                                 ? 'ring-2 ring-offset-2 ring-zinc-400 dark:ring-zinc-600'
@@ -201,7 +201,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                           {index < workflowSteps.length - 1 && (
                             <div
                               className={`h-1 flex-shrink-0 ${
-                                isCompleted ? 'bg-green-600 dark:bg-green-500' : 'bg-gray-300 dark:bg-gray-700'
+                                isCompleted ? 'bg-green-600 dark:bg-green-500' : 'bg-zinc-300 dark:bg-zinc-700'
                               }`}
                               style={{ width: '24px' }}
                             />
