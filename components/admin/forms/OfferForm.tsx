@@ -157,7 +157,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
             {...register('title')}
             disabled={submitting}
           />
-          {errors.title && <p className="text-red-500 text-sm mt-1">{errors.title.message}</p>}
+          {errors.title && <p className="text-red-500 text-sm mt-2">{errors.title.message}</p>}
         </div>
 
         <div>
@@ -175,7 +175,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
             />
             <span className="text-zinc-900 dark:text-zinc-100">%</span>
           </div>
-          {errors.discountPercent && <p className="text-red-500 text-sm mt-1">{errors.discountPercent.message}</p>}
+          {errors.discountPercent && <p className="text-red-500 text-sm mt-2">{errors.discountPercent.message}</p>}
         </div>
 
         <div>
@@ -189,7 +189,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
             {...register('imageUrl')}
             disabled={submitting}
           />
-          {errors.imageUrl && <p className="text-red-500 text-sm mt-1">{errors.imageUrl.message}</p>}
+          {errors.imageUrl && <p className="text-red-500 text-sm mt-2">{errors.imageUrl.message}</p>}
         </div>
 
         <div>
@@ -202,7 +202,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
             {...register('startDate')}
             disabled={submitting}
           />
-          {errors.startDate && <p className="text-red-500 text-sm mt-1">{errors.startDate.message}</p>}
+          {errors.startDate && <p className="text-red-500 text-sm mt-2">{errors.startDate.message}</p>}
         </div>
 
         <div>
@@ -215,7 +215,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
             {...register('endDate')}
             disabled={submitting}
           />
-          {errors.endDate && <p className="text-red-500 text-sm mt-1">{errors.endDate.message}</p>}
+          {errors.endDate && <p className="text-red-500 text-sm mt-2">{errors.endDate.message}</p>}
         </div>
       </div>
 
@@ -230,7 +230,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
           {...register('description')}
           disabled={submitting}
         />
-        {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>}
+        {errors.description && <p className="text-red-500 text-sm mt-2">{errors.description.message}</p>}
       </div>
 
       <div className="flex gap-3 pt-6">

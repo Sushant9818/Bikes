@@ -288,10 +288,10 @@ export default function CheckoutPage() {
                 <form onSubmit={onFormSubmit} className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-6 dark:bg-zinc-900 dark:border-zinc-800">
                   <h2 className="text-xl font-bold text-zinc-900 mb-4 dark:text-zinc-100">Shipping Information</h2>
                   {error && <p id="form-error" className="text-red-600 text-sm">{error}</p>}
-                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" aria-describedby={error ? "form-error" : undefined} value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" aria-describedby={error ? "form-error" : undefined} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="email">Email</Label><Input id="email" aria-describedby={error ? "form-error" : undefined} type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-1" /></div>
-                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-1" /></div>
+                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" aria-describedby={error ? "form-error" : undefined} value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-2" /></div>
+                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" aria-describedby={error ? "form-error" : undefined} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-2" /></div>
+                  <div><Label htmlFor="email">Email</Label><Input id="email" aria-describedby={error ? "form-error" : undefined} type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-2" /></div>
+                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-2" /></div>
 
                   <div className="mb-6 p-4 border border-zinc-200 rounded-lg dark:border-zinc-700">
                     <h3 className="font-semibold mb-4 text-zinc-900 dark:text-zinc-100">Pick-up Details</h3>

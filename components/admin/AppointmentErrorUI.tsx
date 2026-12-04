@@ -36,7 +36,7 @@ export default function AppointmentErrorUI({ error, appointmentId }: Appointment
         <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
         <div className="flex-1">
           <p className="font-medium text-red-900 dark:text-red-200">Error</p>
-          <p className="mt-1 text-sm text-red-700 dark:text-red-400">{error}</p>
+          <p className="mt-2 text-sm text-red-700 dark:text-red-400">{error}</p>
         </div>
         <Button
           variant="outline"

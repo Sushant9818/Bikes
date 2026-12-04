@@ -189,7 +189,7 @@ export default function UsersPage() {
                     value={user.role}
                     onChange={(e) => updateUserRole(user.id, e.target.value)}
                     disabled={updating === user.id}
-                    className="px-3 py-1 border border-zinc-300 rounded text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white disabled:opacity-50"
+                    className="px-3 py-2 border border-zinc-300 rounded text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white disabled:opacity-50"
                   >
                     <option value="USER">User</option>
                     <option value="ADMIN">Admin</option>
@@ -201,7 +201,7 @@ export default function UsersPage() {
                     value={user.status}
                     onChange={(e) => updateUserStatus(user.id, e.target.value)}
                     disabled={updating === user.id}
-                    className="px-3 py-1 border border-zinc-300 rounded text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white disabled:opacity-50"
+                    className="px-3 py-2 border border-zinc-300 rounded text-sm dark:bg-zinc-700 dark:border-zinc-600 dark:text-white disabled:opacity-50"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="INACTIVE">Inactive</option>

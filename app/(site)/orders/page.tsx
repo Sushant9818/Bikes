@@ -114,7 +114,7 @@ export default function OrdersPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Order History</h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
               {orders.length === 0 ? 'No orders yet' : `${orders.length} order${orders.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -154,7 +154,7 @@ export default function OrdersPage() {
                           <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
                             Order #{order.id}
                           </h3>
-                          <div className={`px-3 py-1 rounded-full text-sm font-medium ${statusInfo.bg} ${statusInfo.text}`}>
+                          <div className={`px-3 py-2 rounded-full text-sm font-medium ${statusInfo.bg} ${statusInfo.text}`}>
                             {statusInfo.label}
                           </div>
                         </div>

@@ -168,7 +168,7 @@ export default function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div ref={mobileMenuRef} className="lg:hidden py-4 border-t border-zinc-200 flex flex-col gap-1 dark:border-zinc-800">
+          <div ref={mobileMenuRef} className="lg:hidden py-4 border-t border-zinc-200 flex flex-col gap-2 dark:border-zinc-800">
             {navItems.map(({ href, label, highlight }) => (
               <Link
                 key={href}

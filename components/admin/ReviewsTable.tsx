@@ -88,7 +88,7 @@ export default function ReviewsTable() {
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Average Rating</p>
             <div className="flex items-center gap-3">
               <p className="text-3xl font-bold text-zinc-900 dark:text-white">{stats.averageRating.toFixed(1)}</p>
-              <div className="flex gap-1">
+              <div className="flex gap-2">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
@@ -157,7 +157,7 @@ export default function ReviewsTable() {
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white">
                       <div>
                         <p className="font-medium">{review.title}</p>
-                        {review.content && <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-1">{review.content}</p>}
+                        {review.content && <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2">{review.content}</p>}
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white">
@@ -167,7 +167,7 @@ export default function ReviewsTable() {
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm">
-                      <div className="flex gap-1">
+                      <div className="flex gap-2">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}

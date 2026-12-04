@@ -17,18 +17,18 @@ export default function CatalogFilters({ minPrice, maxPrice, sort, onMinPriceCha
     <div className="flex flex-wrap items-end gap-3">
       <div>
         <Label className="text-xs text-zinc-500">Min price</Label>
-        <Input type="number" min={0} placeholder="Rs 0" value={minPrice} onChange={(e) => onMinPriceChange(e.target.value)} className="mt-1 w-28 rounded-xl" />
+        <Input type="number" min={0} placeholder="Rs 0" value={minPrice} onChange={(e) => onMinPriceChange(e.target.value)} className="mt-2 w-28 rounded-xl" />
       </div>
       <div>
         <Label className="text-xs text-zinc-500">Max price</Label>
-        <Input type="number" min={0} placeholder="Any" value={maxPrice} onChange={(e) => onMaxPriceChange(e.target.value)} className="mt-1 w-28 rounded-xl" />
+        <Input type="number" min={0} placeholder="Any" value={maxPrice} onChange={(e) => onMaxPriceChange(e.target.value)} className="mt-2 w-28 rounded-xl" />
       </div>
       <div>
         <Label className="text-xs text-zinc-500">Sort by</Label>
         <select
           value={sort}
           onChange={(e) => onSortChange(e.target.value as SortOption)}
-          className="mt-1 h-11 px-3 border border-zinc-200 rounded-xl text-sm"
+          className="mt-2 h-11 px-3 border border-zinc-200 rounded-xl text-sm"
         >
           <option value="">Default</option>
           <option value="price_asc">Price: Low to High</option>

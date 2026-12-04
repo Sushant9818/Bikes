@@ -39,7 +39,7 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
   return (
     <article className="group relative flex flex-col h-full bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-md hover:shadow-xl hover:border-[#C70010]/30 hover:-translate-y-1 transition-all duration-300 dark:bg-zinc-900 dark:border-zinc-800">
       {serialNumber != null && (
-        <span className="absolute top-3 right-3 z-20 min-w-[2rem] text-center bg-[#C70010] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg">
+        <span className="absolute top-3 right-3 z-20 min-w-[2rem] text-center bg-[#C70010] text-white text-xs font-bold px-2.5 py-2 rounded-full shadow-lg">
           #{serialNumber}
         </span>
       )}
@@ -57,7 +57,7 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
       <div className="flex flex-col flex-1 p-5">
         <Badge className={`w-fit mb-2 border-0 ${badgeBgColor}`}>{getTypeLabel()}</Badge>
         <Link href={getDetailLink()}>
-          <h3 className="font-bold text-lg text-zinc-900 leading-tight mb-1 hover:text-[#C70010] transition-colors dark:text-zinc-100">{getName()}</h3>
+          <h3 className="font-bold text-lg text-zinc-900 leading-tight mb-2 hover:text-[#C70010] transition-colors dark:text-zinc-100">{getName()}</h3>
         </Link>
         <p className="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1 dark:text-zinc-400">{getDescription()}</p>
         <div className="flex items-center justify-between gap-2 mb-3">

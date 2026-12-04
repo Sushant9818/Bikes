@@ -78,7 +78,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
           <div className="flex items-center gap-4">
             <div className="text-center">
               <div className="text-4xl font-bold text-zinc-900 dark:text-white">{averageRating.toFixed(1)}</div>
-              <div className="flex gap-1 mt-2 justify-center">
+              <div className="flex gap-2 mt-2 justify-center">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
@@ -113,7 +113,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
                 <div>
                   <div className="flex gap-2 items-center mb-2">
                     <span className="font-medium text-zinc-900 dark:text-white">{review.user.username}</span>
-                    <div className="flex gap-1">
+                    <div className="flex gap-2">
                       {[1, 2, 3, 4, 5].map((star) => (
                         <Star
                           key={star}
@@ -124,7 +124,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
                     </div>
                   </div>
                   <h4 className="font-semibold text-zinc-900 dark:text-white">{review.title}</h4>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
                     {new Date(review.createdAt).toLocaleDateString()}
                   </p>
                 </div>

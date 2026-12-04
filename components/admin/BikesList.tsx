@@ -89,7 +89,7 @@ export default function BikesList({ bikes }: BikesListProps) {
                   </td>
                   <td className="px-6 py-4 text-sm text-zinc-900 dark:text-zinc-100">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      className={`px-3 py-2 rounded-full text-xs font-medium ${
                         bike.quantity > 10
                           ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
                           : bike.quantity > 0
@@ -102,7 +102,7 @@ export default function BikesList({ bikes }: BikesListProps) {
                   </td>
                   <td className="px-6 py-4 text-sm">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      className={`px-3 py-2 rounded-full text-xs font-medium ${
                         bike.status === 'ACTIVE'
                           ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
                           : 'bg-zinc-100 dark:bg-zinc-900/30 text-zinc-700 dark:text-zinc-300'

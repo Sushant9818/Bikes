@@ -132,7 +132,7 @@ export default function OrderDetail({ order }: OrderDetailProps) {
 
             {!isEditing ? (
               <div className="flex items-center gap-4">
-                <span className={`px-3 py-1 rounded text-sm font-medium ${statusColors[order.status]}`}>
+                <span className={`px-3 py-2 rounded text-sm font-medium ${statusColors[order.status]}`}>
                   {order.status}
                 </span>
                 <Button

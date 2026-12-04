@@ -108,7 +108,7 @@ export default function PartsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{typeFilter === 'BIKE_PART' ? 'Suzuki Bike Parts' : 'Suzuki Scooter Parts'}</h1>
-              <p className="text-zinc-600 text-sm mt-1 dark:text-zinc-400">{displayList.length} part(s)</p>
+              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-400">{displayList.length} part(s)</p>
             </div>
             {isAdmin && (
               <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
@@ -173,16 +173,16 @@ export default function PartsPage() {
       <AddEditModal open={modalOpen} onOpenChange={setModalOpen} title={editing ? 'Edit Part' : 'Add Part'} onSubmit={onSubmit} loading={saving} submitLabel={editing ? 'Update' : 'Add'}>
         <div>
           <Label>Category</Label>
-          <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as 'BIKE_PART' | 'SCOOTER_PART' })} className="w-full h-11 px-3 border border-zinc-200 rounded-xl mt-1">
+          <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as 'BIKE_PART' | 'SCOOTER_PART' })} className="w-full h-11 px-3 border border-zinc-200 rounded-xl mt-2">
             <option value="BIKE_PART">Bike Part</option>
             <option value="SCOOTER_PART">Scooter Part</option>
           </select>
         </div>
-        <div><Label>Part Name *</Label><Input value={form.partName} onChange={(e) => setForm({ ...form, partName: e.target.value })} className="mt-1" required /></div>
-        <div><Label>Compatible Model</Label><Input value={form.compatibleModel} onChange={(e) => setForm({ ...form, compatibleModel: e.target.value })} className="mt-1" /></div>
-        <div><Label>Price (Rs)</Label><Input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="mt-1" /></div>
-        <div><Label>Quantity</Label><Input type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })} className="mt-1" /></div>
-        <div><Label>Image URL</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} className="mt-1" /></div>
+        <div><Label>Part Name *</Label><Input value={form.partName} onChange={(e) => setForm({ ...form, partName: e.target.value })} className="mt-2" required /></div>
+        <div><Label>Compatible Model</Label><Input value={form.compatibleModel} onChange={(e) => setForm({ ...form, compatibleModel: e.target.value })} className="mt-2" /></div>
+        <div><Label>Price (Rs)</Label><Input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="mt-2" /></div>
+        <div><Label>Quantity</Label><Input type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })} className="mt-2" /></div>
+        <div><Label>Image URL</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} className="mt-2" /></div>
       </AddEditModal>
 
       <ConfirmDeleteDialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)} title="Delete Part" itemName={deleteTarget?.partName} onConfirm={handleDelete} loading={deleting} />

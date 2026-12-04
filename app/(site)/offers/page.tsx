@@ -103,7 +103,7 @@ export default function OffersPage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Special Offers</h1>
-              <p className="text-zinc-500 text-sm mt-1 dark:text-zinc-400">Exclusive deals and discounts from Suzuki Nepal</p>
+              <p className="text-zinc-500 text-sm mt-2 dark:text-zinc-400">Exclusive deals and discounts from Suzuki Nepal</p>
             </div>
             {isAdmin && (
               <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl shadow-md">
@@ -145,14 +145,14 @@ export default function OffersPage() {
       </div>
 
       <AddEditModal open={modalOpen} onOpenChange={setModalOpen} title={editing ? 'Edit Offer' : 'Add Offer'} onSubmit={onSubmit} loading={saving} submitLabel={editing ? 'Update' : 'Add'}>
-        <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1" required /></div>
-        <div><Label>Description</Label><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y min-h-[80px] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
-        <div><Label>Discount % (optional)</Label><Input type="number" value={form.discountPercent} onChange={(e) => setForm({ ...form, discountPercent: e.target.value })} className="mt-1" /></div>
+        <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-2" required /></div>
+        <div><Label>Description</Label><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} className="w-full mt-2 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y min-h-[80px] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
+        <div><Label>Discount % (optional)</Label><Input type="number" value={form.discountPercent} onChange={(e) => setForm({ ...form, discountPercent: e.target.value })} className="mt-2" /></div>
         <div className="grid grid-cols-2 gap-3">
-          <div><Label>Start Date</Label><Input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="mt-1" /></div>
-          <div><Label>End Date</Label><Input type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} className="mt-1" /></div>
+          <div><Label>Start Date</Label><Input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} className="mt-2" /></div>
+          <div><Label>End Date</Label><Input type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} className="mt-2" /></div>
         </div>
-        <div><Label>Image URL (optional)</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} className="mt-1" /></div>
+        <div><Label>Image URL (optional)</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} className="mt-2" /></div>
       </AddEditModal>
 
       <ConfirmDeleteDialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)} title="Delete Offer" itemName={deleteTarget?.title} onConfirm={handleDelete} loading={deleting} />

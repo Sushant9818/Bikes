@@ -225,7 +225,7 @@ export default function PartsPage() {
         <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
           <div className="text-red-600 dark:text-red-400 text-lg mt-0.5">⚠</div>
           <div className="flex-1">
-            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-1">Error Loading Parts</h3>
+            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-2">Error Loading Parts</h3>
             <p className="text-sm text-red-800 dark:text-red-300">{error}</p>
           </div>
           <button

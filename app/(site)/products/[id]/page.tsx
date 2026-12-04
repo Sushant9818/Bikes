@@ -42,10 +42,10 @@ export default function ProductDetailPage() {
           </div>
           <div>
             <Badge className="mb-3 bg-[#C70010]/10 text-[#C70010] border-0 text-xs uppercase">Suzuki {typeLabel}</Badge>
-            <h1 className="text-4xl font-bold text-zinc-900 mb-1 dark:text-zinc-100">{vehicle.modelName}</h1>
-            <p className="text-zinc-400 text-sm mb-5 dark:text-zinc-500">Suzuki{vehicle.year ? ` · ${vehicle.year}` : ''}</p>
+            <h1 className="text-4xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{vehicle.modelName}</h1>
+            <p className="text-zinc-400 text-sm mb-6 dark:text-zinc-500">Suzuki{vehicle.year ? ` · ${vehicle.year}` : ''}</p>
             <p className="text-4xl font-extrabold text-[#C70010] mb-6">{formatNPR(vehicle.price)}</p>
-            <span className={`inline-flex items-center gap-1.5 text-sm font-medium px-3 py-1.5 rounded-full mb-6 ${isLowStock ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-700'}`}>
+            <span className={`inline-flex items-center gap-2.5 text-sm font-medium px-3 py-2.5 rounded-full mb-6 ${isLowStock ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-700'}`}>
               {isLowStock ? `Only ${vehicle.quantity} left` : `${vehicle.quantity} in stock`}
             </span>
             <p className="text-zinc-600 mb-8 dark:text-zinc-400">{vehicleDescription(vehicle)}</p>

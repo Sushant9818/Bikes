@@ -110,11 +110,11 @@ export default function CartPage() {
                       <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
                         {item.partName}
                       </h3>
-                      <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+                      <p className="text-zinc-600 dark:text-zinc-400 mt-2">
                         {formatNPR(item.price)} each
                       </p>
                       {isAtMax && (
-                        <div className="flex items-center gap-1 mt-2 text-sm text-orange-600 dark:text-orange-400">
+                        <div className="flex items-center gap-2 mt-2 text-sm text-orange-600 dark:text-orange-400">
                           <AlertCircle className="h-4 w-4" />
                           <span>Max stock reached ({maxQty} available)</span>
                         </div>

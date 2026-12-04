@@ -147,7 +147,7 @@ export default function InventoryPage() {
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white font-medium">{part.partName}</td>
                     <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">{part.sku}</td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                      <span className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-medium ${
                         isOutOfStock
                           ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
                           : isLow
@@ -166,12 +166,12 @@ export default function InventoryPage() {
                           value={newQuantity[part.id] || ''}
                           onChange={(e) => setNewQuantity({ ...newQuantity, [part.id]: e.target.value })}
                           placeholder="New qty"
-                          className="w-24 px-2 py-1 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
+                          className="w-24 px-2 py-2 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
                         />
                         <button
                           onClick={() => handleUpdateQuantity(part.id)}
                           disabled={updatingId === part.id}
-                          className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                          className="px-3 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
                         >
                           {updatingId === part.id ? '...' : 'Update'}
                         </button>

@@ -115,7 +115,7 @@ export default function SignUpPage() {
               autoComplete="one-time-code"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="mt-1"
+              className="mt-2"
               placeholder="123456"
               required
             />
@@ -139,7 +139,7 @@ export default function SignUpPage() {
             autoComplete="name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="John Doe"
             required
           />
@@ -152,7 +152,7 @@ export default function SignUpPage() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="john@example.com"
             required
           />
@@ -165,7 +165,7 @@ export default function SignUpPage() {
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="+977 98XXXXXXXX"
             required
           />
@@ -178,7 +178,7 @@ export default function SignUpPage() {
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="••••••••"
             minLength={8}
             required
@@ -192,7 +192,7 @@ export default function SignUpPage() {
             autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="••••••••"
             required
           />

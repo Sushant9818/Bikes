@@ -74,7 +74,7 @@ export default function SignInPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1"
+                className="mt-2"
                 placeholder="you@example.com"
                 required
               />
@@ -87,7 +87,7 @@ export default function SignInPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1"
+                className="mt-2"
                 placeholder="••••••••"
                 required
               />

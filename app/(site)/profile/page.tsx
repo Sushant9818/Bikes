@@ -172,16 +172,16 @@ export default function ProfilePage() {
             <div className="space-y-4">
               <div>
                 <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Username</label>
-                <p className="text-zinc-900 dark:text-white mt-1">{profile.username}</p>
+                <p className="text-zinc-900 dark:text-white mt-2">{profile.username}</p>
               </div>
               <div>
                 <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Email</label>
-                <p className="text-zinc-900 dark:text-white mt-1">{profile.email}</p>
+                <p className="text-zinc-900 dark:text-white mt-2">{profile.email}</p>
               </div>
               {profile.phoneNumber && (
                 <div>
                   <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Phone</label>
-                  <p className="text-zinc-900 dark:text-white mt-1">{profile.phoneNumber}</p>
+                  <p className="text-zinc-900 dark:text-white mt-2">{profile.phoneNumber}</p>
                 </div>
               )}
             </div>

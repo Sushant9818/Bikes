@@ -147,7 +147,7 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
                   <Input
                     value={formData.name}
                     onChange={(e) => handleInputChange('name', e.target.value)}
-                    className="mt-1"
+                    className="mt-2"
                     placeholder="Enter full name"
                   />
                 </div>
@@ -157,7 +157,7 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
                     type="email"
                     value={formData.email}
                     onChange={(e) => handleInputChange('email', e.target.value)}
-                    className="mt-1"
+                    className="mt-2"
                     placeholder="Enter email"
                   />
                 </div>
@@ -166,7 +166,7 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
                   <Input
                     value={formData.phone}
                     onChange={(e) => handleInputChange('phone', e.target.value)}
-                    className="mt-1"
+                    className="mt-2"
                     placeholder="Enter phone"
                   />
                 </div>

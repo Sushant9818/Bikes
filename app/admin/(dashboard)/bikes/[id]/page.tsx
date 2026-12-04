@@ -54,7 +54,7 @@ export default async function EditBikePage({ params }: Params) {
 
         <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg p-6 text-red-700 dark:text-red-300">
           <p className="font-medium">Error</p>
-          <p className="mt-1 text-sm">{error}</p>
+          <p className="mt-2 text-sm">{error}</p>
         </div>
       </div>
     )

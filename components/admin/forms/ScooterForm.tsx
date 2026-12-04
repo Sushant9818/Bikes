@@ -71,10 +71,10 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
             <Input
               id="modelName"
               {...register('modelName')}
-              className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+              className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
               placeholder="e.g., Access 125"
             />
-            {errors.modelName && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.modelName.message}</p>}
+            {errors.modelName && <p className="text-red-600 dark:text-red-400 text-sm mt-2">{errors.modelName.message}</p>}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -84,9 +84,9 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
                 id="price"
                 type="number"
                 {...register('price', { valueAsNumber: true })}
-                className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+                className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
               />
-              {errors.price && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.price.message}</p>}
+              {errors.price && <p className="text-red-600 dark:text-red-400 text-sm mt-2">{errors.price.message}</p>}
             </div>
             <div>
               <Label htmlFor="discountPrice" className="dark:text-zinc-200">Discount Price (Rs.)</Label>
@@ -94,7 +94,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
                 id="discountPrice"
                 type="number"
                 {...register('discountPrice', { valueAsNumber: true })}
-                className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+                className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
               />
             </div>
           </div>
@@ -105,7 +105,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
               id="quantity"
               type="number"
               {...register('quantity', { valueAsNumber: true })}
-              className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+              className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
             />
           </div>
 
@@ -114,7 +114,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
             <select
               id="status"
               {...register('status')}
-              className="mt-1 w-full px-3 py-2 border border-zinc-200 rounded-md bg-white dark:bg-zinc-900 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100"
+              className="mt-2 w-full px-3 py-2 border border-zinc-200 rounded-md bg-white dark:bg-zinc-900 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100"
             >
               <option value="ACTIVE">Active</option>
               <option value="INACTIVE">Inactive</option>
@@ -149,7 +149,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
             {colors.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-2">
                 {colors.map((color, idx) => (
-                  <div key={idx} className="flex items-center gap-2 bg-zinc-200 dark:bg-zinc-800 px-3 py-1 rounded">
+                  <div key={idx} className="flex items-center gap-2 bg-zinc-200 dark:bg-zinc-800 px-3 py-2 rounded">
                     <span className="dark:text-zinc-100">{color}</span>
                     <button type="button" onClick={() => removeColor(idx)} className="text-red-600">
                       ×
@@ -169,7 +169,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
               <Input
                 id={field}
                 {...register(`specs.${field}` as any)}
-                className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+                className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
                 placeholder={`e.g., 125cc (for ${field})`}
               />
             </div>
@@ -191,7 +191,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
             <Input
               id="seoTitle"
               {...register('seoTitle')}
-              className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+              className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
               maxLength={120}
               placeholder="e.g., Buy Suzuki Access 125 Online in Nepal"
             />
@@ -201,7 +201,7 @@ export function ScooterForm({ initialData, isLoading = false, onSubmit }: Scoote
             <Textarea
               id="seoDescription"
               {...register('seoDescription')}
-              className="mt-1 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
+              className="mt-2 dark:bg-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
               maxLength={160}
               placeholder="e.g., Fuel-efficient automatic scooter..."
               rows={3}

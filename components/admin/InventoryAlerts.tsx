@@ -156,17 +156,17 @@ export default function InventoryAlerts() {
                       </td>
                       <td className="px-6 py-4 text-sm">
                         {isOutOfStock ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-red-200 dark:bg-red-900/40 text-red-800 dark:text-red-200">
+                          <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium bg-red-200 dark:bg-red-900/40 text-red-800 dark:text-red-200">
                             <AlertTriangle className="w-3 h-3" />
                             Out of Stock
                           </span>
                         ) : isCritical ? (
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-orange-200 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200">
+                          <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium bg-orange-200 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200">
                             <AlertCircle className="w-3 h-3" />
                             Critical ({percentage.toFixed(0)}%)
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-yellow-200 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200">
+                          <span className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-medium bg-yellow-200 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200">
                             <AlertCircle className="w-3 h-3" />
                             Low ({percentage.toFixed(0)}%)
                           </span>
@@ -180,7 +180,7 @@ export default function InventoryAlerts() {
                             onChange={(e) => setUpdateValues({ ...updateValues, [part.id]: e.target.value })}
                             placeholder="New qty"
                             min="0"
-                            className="w-20 px-2 py-1 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
+                            className="w-20 px-2 py-2 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
                           />
                           <button
                             onClick={() => handleQuickUpdate(part.id)}

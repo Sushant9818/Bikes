@@ -101,13 +101,13 @@ export default function BookServicePage() {
 
           <form onSubmit={onSubmit} className="space-y-8">
             <section className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
-              <h2 className="text-base font-semibold text-zinc-900 mb-5 dark:text-zinc-100">Bike Information</h2>
+              <h2 className="text-base font-semibold text-zinc-900 mb-6 dark:text-zinc-100">Bike Information</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="sm:col-span-2"><Label>Bike Model *</Label><Input value={form.bikeModel} onChange={(e) => setForm({ ...form, bikeModel: e.target.value })} placeholder="e.g. Gixxer SF 250" className="mt-1 rounded-xl" required /></div>
-                <div><Label>Bike Year</Label><Input type="number" value={form.bikeYear} onChange={(e) => setForm({ ...form, bikeYear: e.target.value })} className="mt-1 rounded-xl" /></div>
-                <div><Label>Current Mileage (km)</Label><Input type="number" value={form.mileage} onChange={(e) => setForm({ ...form, mileage: e.target.value })} className="mt-1 rounded-xl" /></div>
-                <div><Label>Registration Number</Label><Input value={form.registrationNumber} onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })} className="mt-1 rounded-xl" /></div>
-                <div><Label>VIN (optional)</Label><Input value={form.vin} onChange={(e) => setForm({ ...form, vin: e.target.value })} className="mt-1 rounded-xl" /></div>
+                <div className="sm:col-span-2"><Label>Bike Model *</Label><Input value={form.bikeModel} onChange={(e) => setForm({ ...form, bikeModel: e.target.value })} placeholder="e.g. Gixxer SF 250" className="mt-2 rounded-xl" required /></div>
+                <div><Label>Bike Year</Label><Input type="number" value={form.bikeYear} onChange={(e) => setForm({ ...form, bikeYear: e.target.value })} className="mt-2 rounded-xl" /></div>
+                <div><Label>Current Mileage (km)</Label><Input type="number" value={form.mileage} onChange={(e) => setForm({ ...form, mileage: e.target.value })} className="mt-2 rounded-xl" /></div>
+                <div><Label>Registration Number</Label><Input value={form.registrationNumber} onChange={(e) => setForm({ ...form, registrationNumber: e.target.value })} className="mt-2 rounded-xl" /></div>
+                <div><Label>VIN (optional)</Label><Input value={form.vin} onChange={(e) => setForm({ ...form, vin: e.target.value })} className="mt-2 rounded-xl" /></div>
               </div>
             </section>
 
@@ -130,17 +130,17 @@ export default function BookServicePage() {
                 })}
               </div>
               {showCustom && (
-                <div className="mt-4"><Label>Describe the other service</Label><Input value={form.customService} onChange={(e) => setForm({ ...form, customService: e.target.value })} className="mt-1 rounded-xl" /></div>
+                <div className="mt-4"><Label>Describe the other service</Label><Input value={form.customService} onChange={(e) => setForm({ ...form, customService: e.target.value })} className="mt-2 rounded-xl" /></div>
               )}
             </section>
 
             <section className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
-              <h2 className="text-base font-semibold text-zinc-900 mb-5 dark:text-zinc-100">Schedule</h2>
+              <h2 className="text-base font-semibold text-zinc-900 mb-6 dark:text-zinc-100">Schedule</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div><Label>Preferred Date *</Label><Input type="date" min={today} value={form.preferredDate} onChange={(e) => setForm({ ...form, preferredDate: e.target.value })} className="mt-1 rounded-xl" required /></div>
+                <div><Label>Preferred Date *</Label><Input type="date" min={today} value={form.preferredDate} onChange={(e) => setForm({ ...form, preferredDate: e.target.value })} className="mt-2 rounded-xl" required /></div>
                 <div>
                   <Label>Preferred Time *</Label>
-                  <select value={form.preferredTime} onChange={(e) => setForm({ ...form, preferredTime: e.target.value })} className="w-full mt-1 h-10 px-3 border border-zinc-200 rounded-xl text-sm bg-white dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100" required>
+                  <select value={form.preferredTime} onChange={(e) => setForm({ ...form, preferredTime: e.target.value })} className="w-full mt-2 h-10 px-3 border border-zinc-200 rounded-xl text-sm bg-white dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100" required>
                     <option value="">Select a time slot</option>
                     {TIME_SLOTS.map((t) => <option key={t} value={t}>{t}</option>)}
                   </select>

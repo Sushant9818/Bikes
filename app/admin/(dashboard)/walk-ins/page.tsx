@@ -187,7 +187,7 @@ export default function WalkInsPage() {
                       <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">{walkin.phoneNumber}</td>
                       <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">{walkin.bikeModel}</td>
                       <td className="px-6 py-4 text-sm">
-                        <span className={`px-2 py-1 rounded text-xs font-medium flex items-center gap-1 w-fit ${statusColors[walkin.status]}`}>
+                        <span className={`px-2 py-2 rounded text-xs font-medium flex items-center gap-2 w-fit ${statusColors[walkin.status]}`}>
                           {statusIcons[walkin.status]}
                           {walkin.status}
                         </span>

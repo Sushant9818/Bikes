@@ -13,7 +13,7 @@ import Footer from '@/components/Footer'
 
 function StatusBadge({ status }: { status: string }) {
   const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400' }
-  return <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${cfg.color}`}>{cfg.label}</span>
+  return <span className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-semibold ${cfg.color}`}>{cfg.label}</span>
 }
 
 const STATUSES = ['PENDING', 'APPROVED', 'REJECTED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']
@@ -77,42 +77,42 @@ export default function AppointmentDetailPage() {
             <StatusBadge status={appt.status} />
           </div>
 
-          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-5 dark:bg-zinc-900 dark:border-zinc-800">
+          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-6 dark:bg-zinc-900 dark:border-zinc-800">
             <h2 className="font-semibold text-zinc-900 mb-4 dark:text-zinc-100">Bike Details</h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">Model: {appt.bikeModel}</p>
             {appt.bikeYear && <p className="text-sm text-zinc-700 dark:text-zinc-300">Year: {appt.bikeYear}</p>}
           </div>
 
-          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-5 dark:bg-zinc-900 dark:border-zinc-800">
+          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-6 dark:bg-zinc-900 dark:border-zinc-800">
             <h2 className="font-semibold text-zinc-900 mb-4 dark:text-zinc-100">Services Requested</h2>
             <div className="flex flex-wrap gap-2">
-              {appt.services.map((s) => <span key={s} className="bg-[#C70010]/10 text-[#C70010] text-sm font-medium px-3 py-1 rounded-full">{getServiceLabel(s)}</span>)}
+              {appt.services.map((s) => <span key={s} className="bg-[#C70010]/10 text-[#C70010] text-sm font-medium px-3 py-2 rounded-full">{getServiceLabel(s)}</span>)}
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-5 dark:bg-zinc-900 dark:border-zinc-800">
+          <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-6 dark:bg-zinc-900 dark:border-zinc-800">
             <h2 className="font-semibold text-zinc-900 mb-4 dark:text-zinc-100">Schedule</h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">Date: {appt.preferredDate.toString().slice(0, 10)}</p>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">Time: {appt.preferredTime}</p>
           </div>
 
           {isAdmin && (
-            <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-5 dark:bg-zinc-900 dark:border-zinc-800">
-              <h2 className="font-semibold text-zinc-900 mb-5 dark:text-zinc-100">Update Appointment (Admin)</h2>
+            <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-6 dark:bg-zinc-900 dark:border-zinc-800">
+              <h2 className="font-semibold text-zinc-900 mb-6 dark:text-zinc-100">Update Appointment (Admin)</h2>
               <form onSubmit={handleStatusUpdate} className="space-y-4">
                 <div>
                   <Label>Status</Label>
-                  <select value={statusForm.status} onChange={(e) => setStatusForm((p) => ({ ...p, status: e.target.value }))} className="w-full mt-1 h-10 px-3 border border-zinc-200 rounded-xl text-sm bg-white dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
+                  <select value={statusForm.status} onChange={(e) => setStatusForm((p) => ({ ...p, status: e.target.value }))} className="w-full mt-2 h-10 px-3 border border-zinc-200 rounded-xl text-sm bg-white dark:bg-zinc-900 dark:border-zinc-800 dark:text-zinc-100">
                     {STATUSES.map((s) => <option key={s} value={s}>{STATUS_CONFIG[s]?.label ?? s}</option>)}
                   </select>
                 </div>
-                <div><Label>Assign Mechanic</Label><Input value={statusForm.mechanicName} onChange={(e) => setStatusForm((p) => ({ ...p, mechanicName: e.target.value }))} className="mt-1 rounded-xl" /></div>
+                <div><Label>Assign Mechanic</Label><Input value={statusForm.mechanicName} onChange={(e) => setStatusForm((p) => ({ ...p, mechanicName: e.target.value }))} className="mt-2 rounded-xl" /></div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div><Label>Estimated Cost (Rs)</Label><Input type="number" value={statusForm.estimatedCost} onChange={(e) => setStatusForm((p) => ({ ...p, estimatedCost: e.target.value }))} className="mt-1 rounded-xl" /></div>
-                  <div><Label>Final Cost (Rs)</Label><Input type="number" value={statusForm.finalCost} onChange={(e) => setStatusForm((p) => ({ ...p, finalCost: e.target.value }))} className="mt-1 rounded-xl" /></div>
+                  <div><Label>Estimated Cost (Rs)</Label><Input type="number" value={statusForm.estimatedCost} onChange={(e) => setStatusForm((p) => ({ ...p, estimatedCost: e.target.value }))} className="mt-2 rounded-xl" /></div>
+                  <div><Label>Final Cost (Rs)</Label><Input type="number" value={statusForm.finalCost} onChange={(e) => setStatusForm((p) => ({ ...p, finalCost: e.target.value }))} className="mt-2 rounded-xl" /></div>
                 </div>
-                <div><Label>Service Notes</Label><textarea value={statusForm.serviceNotes} onChange={(e) => setStatusForm((p) => ({ ...p, serviceNotes: e.target.value }))} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
-                <div><Label>Repair Notes</Label><textarea value={statusForm.repairNotes} onChange={(e) => setStatusForm((p) => ({ ...p, repairNotes: e.target.value }))} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
+                <div><Label>Service Notes</Label><textarea value={statusForm.serviceNotes} onChange={(e) => setStatusForm((p) => ({ ...p, serviceNotes: e.target.value }))} rows={3} className="w-full mt-2 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
+                <div><Label>Repair Notes</Label><textarea value={statusForm.repairNotes} onChange={(e) => setStatusForm((p) => ({ ...p, repairNotes: e.target.value }))} rows={3} className="w-full mt-2 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
                 <Button type="submit" disabled={saving} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">{saving ? 'Saving...' : 'Save Changes'}</Button>
               </form>
             </div>

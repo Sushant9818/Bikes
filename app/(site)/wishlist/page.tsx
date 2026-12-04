@@ -132,7 +132,7 @@ export default function WishlistPage() {
               <Heart className="h-8 w-8" fill="currentColor" />
               My Wishlist
             </h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
               {items.length === 0 ? 'No items yet' : `${items.length} item${items.length !== 1 ? 's' : ''}`}
             </p>
           </div>

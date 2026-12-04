@@ -165,7 +165,7 @@ export default function OrderDetailPage() {
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
                 Order #{order.id}
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
                 {new Date(order.createdAt).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -205,27 +205,27 @@ export default function OrderDetailPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
               <div>
-                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                   Customer Name
                 </h3>
                 <p className="text-zinc-900 dark:text-white">{order.customerName}</p>
               </div>
               <div>
-                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                   Phone Number
                 </h3>
                 <p className="text-zinc-900 dark:text-white">{order.phone}</p>
               </div>
               {order.email && (
                 <div>
-                  <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                  <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                     Email
                   </h3>
                   <p className="text-zinc-900 dark:text-white break-all">{order.email}</p>
                 </div>
               )}
               <div>
-                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">
+                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
                   Delivery Address
                 </h3>
                 <p className="text-zinc-900 dark:text-white">{order.address}</p>

@@ -72,7 +72,7 @@ export function OffersTable() {
         id: 'status',
         header: 'Status',
         cell: (info) => (
-          <span className={`px-2 py-1 rounded text-xs font-medium ${
+          <span className={`px-2 py-2 rounded text-xs font-medium ${
             info.getValue() === 'ACTIVE' ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' :
             info.getValue() === 'UPCOMING' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' :
             'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200'
@@ -125,7 +125,7 @@ export function OffersTable() {
       <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
         <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
         <div className="flex-1">
-          <h3 className="font-semibold text-red-900 dark:text-red-200 mb-1">Error Loading Offers</h3>
+          <h3 className="font-semibold text-red-900 dark:text-red-200 mb-2">Error Loading Offers</h3>
           <p className="text-sm text-red-800 dark:text-red-300">Failed to load offers. Please try again.</p>
         </div>
         <button
