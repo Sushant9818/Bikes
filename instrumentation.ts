@@ -7,10 +7,6 @@ export async function register() {
       environment: process.env.NODE_ENV || "development",
       enabled: process.env.NODE_ENV === "production",
       tracesSampleRate: 0.1,
-      integrations: [
-        new Sentry.Integrations.OnUncaughtException(),
-        new Sentry.Integrations.OnUnhandledRejection(),
-      ],
     });
   }
 

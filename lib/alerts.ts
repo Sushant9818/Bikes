@@ -13,26 +13,31 @@ export const ALERT_THRESHOLDS = {
     critical: 0.05,
     high: 0.02,
     medium: 0.01,
+    low: 0.005,
   },
   lcp: {
     critical: 4000,
     high: 2500,
     medium: 2000,
+    low: 1500,
   },
   cls: {
     critical: 0.25,
     high: 0.1,
     medium: 0.05,
+    low: 0.02,
   },
   api_latency_p95: {
     critical: 3000,
     high: 2000,
     medium: 1000,
+    low: 500,
   },
   conversion_drop: {
     critical: 0.3,
     high: 0.2,
     medium: 0.1,
+    low: 0.05,
   },
 }
 
@@ -58,35 +63,10 @@ export async function sendAlert(config: AlertConfig) {
         message,
         context,
         url,
-        timestamp: new Date().toISOString(),
       }),
-    }).catch(console.error)
+    })
+  } else {
+    // Client-side: could integrate with Sentry or other service
+    console.log(`[${severity.toUpperCase()}] ${title}: ${message}`, context)
   }
-
-  // Client-side: send to analytics
-  const event = {
-    name: `alert_${severity}`,
-    timestamp: Date.now(),
-    url: window.location.href,
-    properties: {
-      title,
-      message,
-      context,
-    },
-  }
-
-  if (navigator.sendBeacon) {
-    navigator.sendBeacon('/api/analytics', JSON.stringify(event))
-  }
-}
-
-export function formatAlertMessage(config: AlertConfig): string {
-  const severity_emoji = {
-    critical: '🚨',
-    high: '⚠️',
-    medium: '⚡',
-    low: 'ℹ️',
-  }
-
-  return `${severity_emoji[config.severity]} ${config.title}\n${config.message}`
 }
