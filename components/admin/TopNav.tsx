@@ -64,7 +64,7 @@ export default function TopNav({ onMenuToggle, isMobileMenuOpen }: TopNavProps) 
                     size="sm"
                     className="gap-2 rounded-lg h-10 px-3"
                   >
-                    <div className="w-7 h-7 rounded-full bg-[#E60012] flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-[#C70010] flex items-center justify-center shrink-0">
                       <UserIcon className="w-4 h-4 text-white" />
                     </div>
                     <span className="hidden sm:inline text-sm font-medium max-w-32 truncate">
@@ -106,7 +106,7 @@ export default function TopNav({ onMenuToggle, isMobileMenuOpen }: TopNavProps) 
               <Button
                 asChild
                 size="sm"
-                className="bg-[#E60012] hover:bg-[#C5000F] text-white rounded-lg"
+                className="bg-[#C70010] hover:bg-[#C5000F] text-white rounded-lg"
               >
                 <a href="/sign-in">Sign In</a>
               </Button>

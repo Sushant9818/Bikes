@@ -98,7 +98,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-[#E60012]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#C70010]" />
       </div>
     )
   }
@@ -117,7 +117,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
             <Tabs.Trigger
               key={tab}
               value={tab}
-              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#E60012] data-[state=active]:text-[#E60012] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
+              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#C70010] data-[state=active]:text-[#C70010] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
             >
               {tab}
             </Tabs.Trigger>
@@ -417,7 +417,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="flex-1 px-4 py-2 bg-[#E60012] text-white rounded-lg hover:bg-red-700 disabled:opacity-50 flex items-center justify-center gap-2"
+          className="flex-1 px-4 py-2 bg-[#C70010] text-white rounded-lg hover:bg-red-700 disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {bike ? 'Update Bike' : 'Create Bike'}

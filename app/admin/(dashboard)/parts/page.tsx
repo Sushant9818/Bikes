@@ -151,11 +151,11 @@ export default function PartsPage() {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-3">
-            <Wrench className="w-8 h-8 text-[#E60012]" />
+            <Wrench className="w-8 h-8 text-[#C70010]" />
             Parts Management
           </h1>
           <Link href={`/admin/parts/new${filterType ? `?category=${filterType}` : ''}`}>
-            <Button className="bg-[#E60012] hover:bg-[#E60012]/90 text-white">
+            <Button className="bg-[#C70010] hover:bg-[#C70010]/90 text-white">
               <Plus className="w-4 h-4 mr-2" />
               Add Part
             </Button>
@@ -171,7 +171,7 @@ export default function PartsPage() {
             }}
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === ''
-                ? 'text-[#E60012] border-b-2 border-[#E60012]'
+                ? 'text-[#C70010] border-b-2 border-[#C70010]'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
@@ -184,7 +184,7 @@ export default function PartsPage() {
             }}
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === 'BIKE_PART'
-                ? 'text-[#E60012] border-b-2 border-[#E60012]'
+                ? 'text-[#C70010] border-b-2 border-[#C70010]'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
@@ -197,7 +197,7 @@ export default function PartsPage() {
             }}
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === 'SCOOTER_PART'
-                ? 'text-[#E60012] border-b-2 border-[#E60012]'
+                ? 'text-[#C70010] border-b-2 border-[#C70010]'
                 : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >

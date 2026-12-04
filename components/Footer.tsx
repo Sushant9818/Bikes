@@ -21,15 +21,15 @@ export default function Footer() {
             <h3 className="font-bold text-lg mb-4">Contact Us</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#E60012] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-[#C70010] shrink-0 mt-0.5" />
                 <div><p className="text-zinc-300">Phone</p><p className="text-white">+977-1-XXXXXXX</p></div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#E60012] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-[#C70010] shrink-0 mt-0.5" />
                 <div><p className="text-zinc-300">Email</p><p className="text-white">info@suzukimotorcycle.com.np</p></div>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#E60012] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-[#C70010] shrink-0 mt-0.5" />
                 <div><p className="text-zinc-300">Address</p><p className="text-white">Balkumari, Lalitpur, Nepal</p></div>
               </li>
             </ul>

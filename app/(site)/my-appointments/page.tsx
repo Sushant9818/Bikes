@@ -56,7 +56,7 @@ function RescheduleModal({ appt, onClose, onSuccess }: { appt: AppointmentDto; o
             </select>
           </div>
           <div className="flex gap-3 pt-1">
-            <Button type="submit" disabled={saving} className="flex-1 bg-[#E60012] hover:bg-[#C5000F] rounded-xl">{saving ? 'Saving...' : 'Confirm Reschedule'}</Button>
+            <Button type="submit" disabled={saving} className="flex-1 bg-[#C70010] hover:bg-[#C5000F] rounded-xl">{saving ? 'Saving...' : 'Confirm Reschedule'}</Button>
             <Button type="button" variant="outline" className="rounded-xl" onClick={onClose} disabled={saving}>Cancel</Button>
           </div>
         </form>
@@ -101,7 +101,7 @@ export default function MyAppointmentsPage() {
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">My Service Appointments</h1>
-            <Button onClick={() => router.push('/book-service')} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl"><Plus className="w-4 h-4 mr-2" /> Book Service</Button>
+            <Button onClick={() => router.push('/book-service')} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl"><Plus className="w-4 h-4 mr-2" /> Book Service</Button>
           </div>
 
           {loading ? (

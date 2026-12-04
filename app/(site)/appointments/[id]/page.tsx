@@ -86,7 +86,7 @@ export default function AppointmentDetailPage() {
           <div className="bg-white rounded-2xl border border-zinc-200 shadow-sm p-6 mb-5 dark:bg-zinc-900 dark:border-zinc-800">
             <h2 className="font-semibold text-zinc-900 mb-4 dark:text-zinc-100">Services Requested</h2>
             <div className="flex flex-wrap gap-2">
-              {appt.services.map((s) => <span key={s} className="bg-[#E60012]/10 text-[#E60012] text-sm font-medium px-3 py-1 rounded-full">{getServiceLabel(s)}</span>)}
+              {appt.services.map((s) => <span key={s} className="bg-[#C70010]/10 text-[#C70010] text-sm font-medium px-3 py-1 rounded-full">{getServiceLabel(s)}</span>)}
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export default function AppointmentDetailPage() {
                 </div>
                 <div><Label>Service Notes</Label><textarea value={statusForm.serviceNotes} onChange={(e) => setStatusForm((p) => ({ ...p, serviceNotes: e.target.value }))} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
                 <div><Label>Repair Notes</Label><textarea value={statusForm.repairNotes} onChange={(e) => setStatusForm((p) => ({ ...p, repairNotes: e.target.value }))} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
-                <Button type="submit" disabled={saving} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl">{saving ? 'Saving...' : 'Save Changes'}</Button>
+                <Button type="submit" disabled={saving} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">{saving ? 'Saving...' : 'Save Changes'}</Button>
               </form>
             </div>
           )}

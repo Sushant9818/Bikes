@@ -28,7 +28,7 @@ export default function HeroSection() {
           Explore Suzuki Motorcycles & Scooters. Updated stock, best parts, and offers.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-          <Button asChild size="lg" className="bg-[#E60012] hover:bg-[#C5000F] text-white font-semibold px-8 py-6 rounded-xl">
+          <Button asChild size="lg" className="bg-[#C70010] hover:bg-[#C5000F] text-white font-semibold px-8 py-6 rounded-xl">
             <Link href="/contact"><MessageSquare className="w-5 h-5 mr-2" />Enquiry</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-zinc-900 font-semibold px-8 py-6 rounded-xl">
@@ -40,15 +40,15 @@ export default function HeroSection() {
         </div>
         <div className="flex flex-wrap justify-center gap-6 sm:gap-10 text-sm text-zinc-300">
           <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#E60012]" />
+            <span className="w-2 h-2 rounded-full bg-[#C70010]" />
             Genuine Parts
           </span>
           <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#E60012]" />
+            <span className="w-2 h-2 rounded-full bg-[#C70010]" />
             Fast Service
           </span>
           <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#E60012]" />
+            <span className="w-2 h-2 rounded-full bg-[#C70010]" />
             Updated Inventory
           </span>
         </div>

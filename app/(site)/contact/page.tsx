@@ -40,17 +40,17 @@ export default function ContactPage() {
           <h1 className="text-3xl font-bold text-zinc-900 mb-8 dark:text-zinc-100">Contact Us</h1>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-1 space-y-6">
-              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Phone className="w-6 h-6 text-[#E60012] mb-3" /><h3 className="font-semibold text-zinc-900 mb-1 dark:text-zinc-100">Phone</h3><p className="text-zinc-600 dark:text-zinc-400">+977-1-XXXXXXX</p></div>
-              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Mail className="w-6 h-6 text-[#E60012] mb-3" /><h3 className="font-semibold text-zinc-900 mb-1 dark:text-zinc-100">Email</h3><p className="text-zinc-600 dark:text-zinc-400">info@suzukimotorcycle.com.np</p></div>
+              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Phone className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-1 dark:text-zinc-100">Phone</h3><p className="text-zinc-600 dark:text-zinc-400">+977-1-XXXXXXX</p></div>
+              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Mail className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-1 dark:text-zinc-100">Email</h3><p className="text-zinc-600 dark:text-zinc-400">info@suzukimotorcycle.com.np</p></div>
               <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
-                <MapPin className="w-6 h-6 text-[#E60012] mb-3" />
+                <MapPin className="w-6 h-6 text-[#C70010] mb-3" />
                 <h3 className="font-semibold text-zinc-900 mb-1 dark:text-zinc-100">Address</h3>
                 <p className="text-zinc-600 dark:text-zinc-400">Balkumari, Lalitpur, Nepal</p>
                 <a
                   href="https://www.openstreetmap.org/?mlat=27.6697&mlon=85.3261#map=16/27.6697/85.3261"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#E60012] text-sm mt-2 inline-block hover:underline"
+                  className="text-[#C70010] text-sm mt-2 inline-block hover:underline"
                 >
                   Open in maps →
                 </a>
@@ -69,7 +69,7 @@ export default function ContactPage() {
                   <div><Label htmlFor="phone">Phone Number</Label><Input id="phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1" /></div>
                   <div><Label htmlFor="subject">Subject *</Label><Input id="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} required className="mt-1" /></div>
                   <div><Label htmlFor="message">Message *</Label><Textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={6} required className="mt-1" /></div>
-                  <Button type="submit" disabled={submitting} className="w-full bg-[#E60012] hover:bg-[#C5000F]">{submitting ? 'Sending...' : 'Send Message'}</Button>
+                  <Button type="submit" disabled={submitting} className="w-full bg-[#C70010] hover:bg-[#C5000F]">{submitting ? 'Sending...' : 'Send Message'}</Button>
                 </form>
               )}
             </div>
@@ -77,7 +77,7 @@ export default function ContactPage() {
 
           <div className="mt-10">
             <div className="flex items-center gap-2 mb-4">
-              <MapPin className="w-5 h-5 text-[#E60012]" />
+              <MapPin className="w-5 h-5 text-[#C70010]" />
               <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">Find Us</h2>
             </div>
             <div className="rounded-2xl overflow-hidden border border-zinc-200 shadow-sm dark:border-zinc-800">

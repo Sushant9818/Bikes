@@ -106,7 +106,7 @@ export default function OffersPage() {
               <p className="text-zinc-500 text-sm mt-1 dark:text-zinc-400">Exclusive deals and discounts from Suzuki Nepal</p>
             </div>
             {isAdmin && (
-              <Button onClick={openAdd} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl shadow-md">
+              <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl shadow-md">
                 <Plus className="w-4 h-4 mr-2" /> Add Offer
               </Button>
             )}
@@ -123,10 +123,10 @@ export default function OffersPage() {
             <div className="space-y-5">
               {offers.map((offer) => (
                 <div key={offer.id} className="bg-white rounded-2xl border border-zinc-200 shadow-sm overflow-hidden dark:bg-zinc-900 dark:border-zinc-800">
-                  <div className="h-1 bg-[#E60012]" />
+                  <div className="h-1 bg-[#C70010]" />
                   <div className="p-6 flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      <Badge className="mb-3 bg-[#E60012] text-white">{offerBadgeLabel(offer)}</Badge>
+                      <Badge className="mb-3 bg-[#C70010] text-white">{offerBadgeLabel(offer)}</Badge>
                       <h2 className="text-xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{offer.title}</h2>
                       {offer.description && <p className="text-zinc-600 text-sm leading-relaxed dark:text-zinc-400">{offer.description}</p>}
                     </div>

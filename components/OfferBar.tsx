@@ -40,7 +40,7 @@ export default function OfferBar() {
   if (loading || !offer) return null
 
   return (
-    <div className="bg-gradient-to-r from-[#E60012] to-red-700 text-white py-3 px-4">
+    <div className="bg-gradient-to-r from-[#C70010] to-red-700 text-white py-3 px-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div className="flex-1 text-center">
           <p className="text-sm md:text-base font-semibold">

@@ -49,7 +49,7 @@ export default function MyOrdersPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge variant={order.status === 'PAID' ? 'default' : order.status === 'PENDING' ? 'secondary' : 'destructive'}>{order.status}</Badge>
-                      <p className="font-bold text-[#E60012]">{formatNPR(order.totalAmount)}</p>
+                      <p className="font-bold text-[#C70010]">{formatNPR(order.totalAmount)}</p>
                       <p className="text-sm text-zinc-500 dark:text-zinc-400">{order.items.length} item(s)</p>
                     </div>
                   </div>

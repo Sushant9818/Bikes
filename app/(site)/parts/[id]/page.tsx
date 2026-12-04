@@ -52,13 +52,13 @@ export default function PartDetailPage() {
               <Badge variant="secondary" className="mb-3">{part.type.replace('_', ' ')}</Badge>
               <h1 className="text-3xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{part.partName}</h1>
               <p className="text-zinc-600 mb-4 dark:text-zinc-400">{partDescription(part)}</p>
-              <p className="text-3xl font-bold text-[#E60012] mb-4">{formatNPR(part.price)}</p>
+              <p className="text-3xl font-bold text-[#C70010] mb-4">{formatNPR(part.price)}</p>
               <Badge variant={isLowStock ? 'destructive' : 'success'} className="mb-6">
                 Stock: {part.quantity ?? 0} {isLowStock && '(Low Stock)'}
               </Badge>
               <div className="flex flex-wrap gap-3">
                 <Button
-                  className="bg-[#E60012] hover:bg-[#C5000F]"
+                  className="bg-[#C70010] hover:bg-[#C5000F]"
                   onClick={() => {
                     if (!isSignedIn) { router.push('/sign-in'); return }
                     addToCart(part)

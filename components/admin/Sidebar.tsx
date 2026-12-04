@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, LayoutDashboard, Bike, Scooter, Wrench, Gift, Package, Users, Calendar, MessageSquare, AlertTriangle, Ticket, Clock, CreditCard } from 'lucide-react'
+import { Menu, X, LayoutDashboard, Bike, Scooter, Wrench, Gift, Package, Users, UserCheck, Calendar, MessageSquare, AlertTriangle, Ticket, Clock, CreditCard } from 'lucide-react'
 import { useMediaQuery } from '@/lib/hooks/use-media-query'
 import { cn } from '@/lib/utils'
 
@@ -17,6 +17,7 @@ const menuItems = [
   { href: '/admin/coupons', label: 'Coupons', icon: Ticket },
   { href: '/admin/orders', label: 'Orders', icon: Package },
   { href: '/admin/customers', label: 'Customers', icon: Users },
+  { href: '/admin/users', label: 'User Management', icon: UserCheck },
   { href: '/admin/appointments', label: 'Appointments', icon: Calendar },
   { href: '/admin/walk-ins', label: 'Walk-Ins', icon: Clock },
   { href: '/admin/payment-report', label: 'Payment Report', icon: CreditCard },
@@ -73,7 +74,7 @@ export default function Sidebar({ className }: SidebarProps) {
                 className={cn(
                   'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors',
                   active
-                    ? 'bg-[#E60012] text-white shadow-md'
+                    ? 'bg-[#C70010] text-white shadow-md'
                     : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 )}
               >

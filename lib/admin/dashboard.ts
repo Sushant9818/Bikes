@@ -150,7 +150,7 @@ export async function getCategoryRevenue() {
   })
 
   return [
-    { name: 'Bike Parts', value: Math.round((bikeRevenue._sum.totalAmount || 0) * 100) / 100, color: '#E60012' },
+    { name: 'Bike Parts', value: Math.round((bikeRevenue._sum.totalAmount || 0) * 100) / 100, color: '#C70010' },
     { name: 'Scooter Parts', value: Math.round((scooterRevenue._sum.totalAmount || 0) * 100) / 100, color: '#FF6B6B' },
     { name: 'Services', value: Math.round((appointmentRevenue._sum.finalCost || 0) * 100) / 100, color: '#4ECDC4' },
     { name: 'Others', value: 2500, color: '#95E1D3' },

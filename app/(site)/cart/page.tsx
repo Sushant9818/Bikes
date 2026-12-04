@@ -80,7 +80,7 @@ export default function CartPage() {
             <p className="mt-2 text-zinc-600 dark:text-zinc-400">Start shopping to add items</p>
             <Link
               href="/parts"
-              className="mt-6 inline-block px-6 py-3 bg-[#E60012] text-white rounded-lg hover:bg-[#C5000F] transition-colors"
+              className="mt-6 inline-block px-6 py-3 bg-[#C70010] text-white rounded-lg hover:bg-[#C5000F] transition-colors"
             >
               Continue Shopping
             </Link>
@@ -161,7 +161,7 @@ export default function CartPage() {
               })}
             </div>
 
-            <Link href="/parts" className="mt-6 inline-block text-[#E60012] hover:underline">
+            <Link href="/parts" className="mt-6 inline-block text-[#C70010] hover:underline">
               ← Continue Shopping
             </Link>
           </div>
@@ -184,13 +184,13 @@ export default function CartPage() {
               <div className="border-t border-zinc-200 dark:border-zinc-800 pt-4 mb-6">
                 <div className="flex justify-between text-lg font-semibold text-zinc-900 dark:text-white">
                   <span>Total</span>
-                  <span className="text-[#E60012]">{formatNPR(totalAmount)}</span>
+                  <span className="text-[#C70010]">{formatNPR(totalAmount)}</span>
                 </div>
               </div>
 
               <button
                 onClick={handleCheckout}
-                className="w-full px-6 py-3 bg-[#E60012] text-white font-semibold rounded-lg hover:bg-[#C5000F] transition-colors mb-3"
+                className="w-full px-6 py-3 bg-[#C70010] text-white font-semibold rounded-lg hover:bg-[#C5000F] transition-colors mb-3"
               >
                 Proceed to Checkout
               </button>

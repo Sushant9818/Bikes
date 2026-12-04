@@ -7,11 +7,11 @@ import CatalogFilters, { type SortOption } from '@/components/CatalogFilters'
 import Footer from '@/components/Footer'
 import AddEditModal from '@/components/AddEditModal'
 import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
-import LoadingSpinner from '@/components/LoadingSpinner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Plus, Search } from 'lucide-react'
+import SkeletonGrid from '@/components/SkeletonGrid'
 import type { Vehicle } from '@prisma/client'
 
 interface VehicleFormState {
@@ -101,7 +101,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
               <p className="text-zinc-600 text-sm mt-1 dark:text-zinc-400">{displayList.length} vehicle(s)</p>
             </div>
             {isAdmin && (
-              <Button onClick={openAdd} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl">
+              <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
                 <Plus className="w-4 h-4 mr-2" /> {addLabel}
               </Button>
             )}
@@ -129,7 +129,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
           </div>
 
           {loading ? (
-            <LoadingSpinner className="py-24" label="Loading vehicles..." />
+            <SkeletonGrid cols={4} rows={1} />
           ) : displayList.length === 0 ? (
             <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
               <p className="text-zinc-600 text-lg font-medium dark:text-zinc-400">No vehicles found</p>
@@ -139,10 +139,11 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
               {displayList.map((v, i) => (
                 <ProductCard
                   key={v.id}
+                  item={v}
+                  type="vehicle"
                   serialNumber={i + 1}
-                  vehicle={v}
-                  onEdit={isAdmin ? openEdit : undefined}
-                  onDelete={isAdmin ? (vehicle) => setDeleteTarget(vehicle) : undefined}
+                  onEdit={isAdmin ? (item) => openEdit(item as Vehicle) : undefined}
+                  onDelete={isAdmin ? (item) => setDeleteTarget(item as Vehicle) : undefined}
                 />
               ))}
             </div>

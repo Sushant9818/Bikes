@@ -51,7 +51,7 @@ export default function TestDrivePage() {
               <div><Label htmlFor="email">Email</Label><Input id="email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1" /></div>
               <div><Label htmlFor="preferredDate">Preferred Date</Label><Input id="preferredDate" type="date" value={form.preferredDate} onChange={(e) => setForm({ ...form, preferredDate: e.target.value })} className="mt-1" /></div>
               <div><Label htmlFor="message">Additional Message</Label><Textarea id="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} rows={4} className="mt-1" /></div>
-              <Button type="submit" disabled={submitting} className="w-full bg-[#E60012] hover:bg-[#C5000F]">{submitting ? 'Submitting...' : 'Submit Booking Request'}</Button>
+              <Button type="submit" disabled={submitting} className="w-full bg-[#C70010] hover:bg-[#C5000F]">{submitting ? 'Submitting...' : 'Submit Booking Request'}</Button>
             </form>
           )}
         </div>

@@ -22,7 +22,7 @@ export default function AddEditModal({
           {children}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" disabled={loading} className="bg-[#E60012] hover:bg-[#C5000F]">
+            <Button type="submit" disabled={loading} className="bg-[#C70010] hover:bg-[#C5000F]">
               {loading ? 'Saving...' : submitLabel}
             </Button>
           </DialogFooter>

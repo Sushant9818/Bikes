@@ -69,7 +69,7 @@ export default function AdminDashboard() {
     return (
       <div className="flex items-center justify-center h-screen">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-zinc-200 dark:border-zinc-700 border-t-[#E60012] rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-12 h-12 border-4 border-zinc-200 dark:border-zinc-700 border-t-[#C70010] rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-zinc-600 dark:text-zinc-400">Loading dashboard...</p>
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function AdminDashboard() {
           <p className="text-zinc-600 dark:text-zinc-400 mb-6">{error || 'Failed to load dashboard'}</p>
           <Button
             onClick={fetchDashboardData}
-            className="bg-[#E60012] hover:bg-[#E60012]/90 text-white"
+            className="bg-[#C70010] hover:bg-[#C70010]/90 text-white"
           >
             Retry
           </Button>
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
     <div>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-3">
-          <LayoutDashboard className="w-8 h-8 text-[#E60012]" />
+          <LayoutDashboard className="w-8 h-8 text-[#C70010]" />
           Dashboard
         </h1>
         <p className="text-zinc-600 dark:text-zinc-400 mt-2">

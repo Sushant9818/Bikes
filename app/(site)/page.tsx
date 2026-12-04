@@ -28,7 +28,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">New Arrivals</h2>
-            <Button asChild variant="outline" className="border-[#E60012] text-[#E60012] hover:bg-[#E60012] hover:text-white">
+            <Button asChild variant="outline" className="border-[#C70010] text-[#C70010] hover:bg-[#C70010] hover:text-white">
               <Link href="/bikes">View All →</Link>
             </Button>
           </div>
@@ -36,7 +36,7 @@ export default function HomePage() {
             <SkeletonGrid rows={1} cols={4} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {vehicles.slice(0, 8).map((v) => <ProductCard key={v.id} vehicle={v} />)}
+              {vehicles.slice(0, 8).map((v) => <ProductCard key={v.id} item={v} type="vehicle" />)}
             </div>
           )}
         </div>

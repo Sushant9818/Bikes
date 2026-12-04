@@ -97,7 +97,7 @@ export default function BookServicePage() {
       <div className="py-10 px-4 sm:px-6 lg:px-8 min-h-[70vh]">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-2xl font-bold text-zinc-900 mb-8 dark:text-zinc-100">Book a Service Appointment</h1>
-          {error && <p className="text-[#E60012] text-sm mb-4">{error}</p>}
+          {error && <p className="text-[#C70010] text-sm mb-4">{error}</p>}
 
           <form onSubmit={onSubmit} className="space-y-8">
             <section className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
@@ -121,7 +121,7 @@ export default function BookServicePage() {
                       key={value}
                       type="button"
                       onClick={() => toggleService(value)}
-                      className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium text-left transition-all ${active ? 'border-[#E60012] bg-[#E60012]/5 text-[#E60012]' : 'border-zinc-200 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600'}`}
+                      className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm font-medium text-left transition-all ${active ? 'border-[#C70010] bg-[#C70010]/5 text-[#C70010]' : 'border-zinc-200 text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600'}`}
                     >
                       {active ? <CheckSquare className="w-4 h-4 shrink-0" /> : <Square className="w-4 h-4 shrink-0 text-zinc-400 dark:text-zinc-500" />}
                       {label}
@@ -154,7 +154,7 @@ export default function BookServicePage() {
             </section>
 
             <div className="flex gap-3">
-              <Button type="submit" disabled={submitting} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl px-8">{submitting ? 'Booking...' : 'Book Appointment'}</Button>
+              <Button type="submit" disabled={submitting} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl px-8">{submitting ? 'Booking...' : 'Book Appointment'}</Button>
               <Button type="button" variant="outline" className="rounded-xl" onClick={() => router.back()}>Cancel</Button>
             </div>
           </form>

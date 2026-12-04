@@ -60,7 +60,7 @@ export default function SignInPage() {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl border border-zinc-200 p-8 shadow-lg dark:bg-zinc-900 dark:border-zinc-800">
           <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="w-12 h-12 bg-[#E60012] rounded-xl flex items-center justify-center">
+            <div className="w-12 h-12 bg-[#C70010] rounded-xl flex items-center justify-center">
               <Bike className="w-6 h-6 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Login</h1>
@@ -92,10 +92,10 @@ export default function SignInPage() {
                 required
               />
             </div>
-            {error && <p className="text-[#E60012] text-sm">{error}</p>}
+            {error && <p className="text-[#C70010] text-sm">{error}</p>}
             <Button
               type="submit"
-              className="w-full bg-[#E60012] hover:bg-[#C5000F] text-white"
+              className="w-full bg-[#C70010] hover:bg-[#C5000F] text-white"
               disabled={loading || !isLoaded}
             >
               {loading ? 'Logging in...' : 'Login'}
@@ -103,7 +103,7 @@ export default function SignInPage() {
           </form>
           <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-400">
             Don&apos;t have an account?{' '}
-            <Link href="/sign-up" className="font-semibold text-[#E60012] hover:underline">
+            <Link href="/sign-up" className="font-semibold text-[#C70010] hover:underline">
               Register
             </Link>
           </p>

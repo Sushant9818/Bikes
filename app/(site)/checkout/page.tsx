@@ -59,7 +59,7 @@ function PaymentForm({ totalAmount, onSuccess }: { totalAmount: number; onSucces
     <form onSubmit={handleSubmit} className="space-y-6">
       <PaymentElement />
       {error && <p className="text-red-600 text-sm">{error}</p>}
-      <Button type="submit" disabled={!stripe || loading} size="lg" className="w-full bg-[#E60012] hover:bg-[#C5000F]">
+      <Button type="submit" disabled={!stripe || loading} size="lg" className="w-full bg-[#C70010] hover:bg-[#C5000F]">
         {loading ? 'Processing...' : `Pay ${formatNPR(totalAmount)}`}
       </Button>
     </form>
@@ -268,7 +268,7 @@ export default function CheckoutPage() {
           <div className="max-w-2xl mx-auto">
             <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
               <p className="text-zinc-600 text-lg mb-4 dark:text-zinc-400">Your cart is empty.</p>
-              <Button asChild className="bg-[#E60012] hover:bg-[#C5000F]"><Link href="/parts">Browse Parts</Link></Button>
+              <Button asChild className="bg-[#C70010] hover:bg-[#C5000F]"><Link href="/parts">Browse Parts</Link></Button>
             </div>
           </div>
         </div>
@@ -287,11 +287,11 @@ export default function CheckoutPage() {
               {step === 'form' ? (
                 <form onSubmit={onFormSubmit} className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-6 dark:bg-zinc-900 dark:border-zinc-800">
                   <h2 className="text-xl font-bold text-zinc-900 mb-4 dark:text-zinc-100">Shipping Information</h2>
-                  {error && <p className="text-red-600 text-sm">{error}</p>}
-                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="email">Email</Label><Input id="email" type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-1" /></div>
-                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-1" /></div>
+                  {error && <p id="form-error" className="text-red-600 text-sm">{error}</p>}
+                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" aria-describedby={error ? "form-error" : undefined} value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-1" /></div>
+                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" aria-describedby={error ? "form-error" : undefined} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-1" /></div>
+                  <div><Label htmlFor="email">Email</Label><Input id="email" aria-describedby={error ? "form-error" : undefined} type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-1" /></div>
+                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-1" /></div>
 
                   <div className="mb-6 p-4 border border-zinc-200 rounded-lg dark:border-zinc-700">
                     <h3 className="font-semibold mb-4 text-zinc-900 dark:text-gray-100">Pick-up Details</h3>
@@ -311,7 +311,7 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  <Button type="submit" disabled={loading} size="lg" className="w-full bg-[#E60012] hover:bg-[#C5000F]">
+                  <Button type="submit" disabled={loading} size="lg" className="w-full bg-[#C70010] hover:bg-[#C5000F]">
                     {loading ? 'Loading...' : 'Continue to Payment Method'}
                   </Button>
                 </form>
@@ -323,9 +323,9 @@ export default function CheckoutPage() {
                     <button
                       onClick={() => handlePaymentMethodSelect('card')}
                       disabled={loading}
-                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#E60012] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
+                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#C70010] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
                     >
-                      <CreditCard className="h-5 w-5 text-[#E60012]" />
+                      <CreditCard className="h-5 w-5 text-[#C70010]" />
                       <div className="text-left">
                         <p className="font-semibold text-zinc-900 dark:text-white">Credit/Debit Card</p>
                         <p className="text-sm text-zinc-600 dark:text-zinc-400">Visa, Mastercard</p>
@@ -335,7 +335,7 @@ export default function CheckoutPage() {
                     <button
                       onClick={() => handlePaymentMethodSelect('esewa')}
                       disabled={loading}
-                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#E60012] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
+                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#C70010] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
                     >
                       <Wallet className="h-5 w-5 text-green-600" />
                       <div className="text-left">
@@ -347,7 +347,7 @@ export default function CheckoutPage() {
                     <button
                       onClick={() => handlePaymentMethodSelect('khalti')}
                       disabled={loading}
-                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#E60012] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
+                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#C70010] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
                     >
                       <Wallet className="h-5 w-5 text-purple-600" />
                       <div className="text-left">
@@ -359,7 +359,7 @@ export default function CheckoutPage() {
                     <button
                       onClick={() => handlePaymentMethodSelect('cash')}
                       disabled={loading}
-                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#E60012] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
+                      className="w-full p-4 border-2 border-zinc-200 rounded-lg hover:border-[#C70010] hover:bg-red-50 dark:border-zinc-700 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3"
                     >
                       <Truck className="h-5 w-5 text-blue-600" />
                       <div className="text-left">
@@ -381,7 +381,7 @@ export default function CheckoutPage() {
                 <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
                   <h2 className="text-xl font-bold text-zinc-900 mb-4 dark:text-zinc-100">Pay with Card</h2>
                   {clientSecret && (
-                    <Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: 'stripe', variables: { colorPrimary: '#E60012' } } }}>
+                    <Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: 'stripe', variables: { colorPrimary: '#C70010' } } }}>
                       <PaymentForm totalAmount={finalTotal} onSuccess={onPaymentSuccess} />
                     </Elements>
                   )}
@@ -406,7 +406,7 @@ export default function CheckoutPage() {
                   </div>
                 )}
                 <div className="border-t border-zinc-200 pt-4 flex justify-between font-bold text-lg dark:border-zinc-800">
-                  <span>Total</span><span className="text-[#E60012]">{formatNPR(finalTotal)}</span>
+                  <span>Total</span><span className="text-[#C70010]">{formatNPR(finalTotal)}</span>
                 </div>
               </div>
             </div>
