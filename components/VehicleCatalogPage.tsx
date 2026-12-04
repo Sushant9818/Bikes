@@ -101,7 +101,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
               <p className="text-zinc-600 text-sm mt-1 dark:text-zinc-400">{displayList.length} vehicle(s)</p>
             </div>
             {isAdmin && (
-              <Button onClick={openAdd} className="bg-[#E60012] hover:bg-[#C5000F] rounded-xl">
+              <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
                 <Plus className="w-4 h-4 mr-2" /> {addLabel}
               </Button>
             )}

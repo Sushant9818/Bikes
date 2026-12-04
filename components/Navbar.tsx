@@ -66,7 +66,7 @@ export default function Navbar() {
                 href={href}
                 className={
                   highlight
-                    ? 'px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap bg-[#E60012] text-white hover:bg-[#C5000F]'
+                    ? 'px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap bg-[#C70010] text-white hover:bg-[#C5000F]'
                     : 'px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 }
               >
@@ -82,6 +82,7 @@ export default function Navbar() {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
                 <Input
                   placeholder="Search..."
+                  aria-label="Search products by name, model, or category"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-9 h-9 w-40 lg:w-48 rounded-xl"
@@ -89,10 +90,10 @@ export default function Navbar() {
               </div>
             </form>
 
-            <Link href="/cart" className="relative p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors">
+            <Link href="/cart" aria-label={`Shopping cart${totalItems > 0 ? `, ${totalItems} items` : ''}`} className="relative p-2 rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 transition-colors">
               <ShoppingCart className="w-5 h-5" />
               {totalItems > 0 && (
-                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#E60012] text-white text-xs">
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-[#C70010] text-white text-xs">
                   {totalItems}
                 </Badge>
               )}
@@ -102,7 +103,7 @@ export default function Navbar() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="gap-2 rounded-xl">
-                    <div className="w-8 h-8 rounded-full bg-[#E60012] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-[#C70010] flex items-center justify-center">
                       <UserIcon className="w-4 h-4 text-white" />
                     </div>
                     <span className="hidden sm:inline font-medium">{user?.username ?? user?.primaryEmailAddress?.emailAddress}</span>
@@ -130,10 +131,10 @@ export default function Navbar() {
               </DropdownMenu>
             ) : (
               <div className="flex items-center gap-2">
-                <Button asChild variant="outline" size="sm" className="border-[#E60012] text-[#E60012] hover:bg-[#E60012] hover:text-white rounded-xl">
+                <Button asChild variant="outline" size="sm" className="border-[#C70010] text-[#C70010] hover:bg-[#C70010] hover:text-white rounded-xl">
                   <Link href="/sign-in">Login</Link>
                 </Button>
-                <Button asChild size="sm" className="bg-[#E60012] hover:bg-[#C5000F] text-white rounded-xl">
+                <Button asChild size="sm" className="bg-[#C70010] hover:bg-[#C5000F] text-white rounded-xl">
                   <Link href="/sign-up">Register</Link>
                 </Button>
               </div>
@@ -158,7 +159,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={
                   highlight
-                    ? 'px-4 py-3 rounded-xl font-medium bg-[#E60012] text-white'
+                    ? 'px-4 py-3 rounded-xl font-medium bg-[#C70010] text-white'
                     : 'px-4 py-3 rounded-xl font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 }
               >

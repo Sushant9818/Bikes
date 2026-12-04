@@ -74,7 +74,7 @@ export default function Sidebar({ className }: SidebarProps) {
                 className={cn(
                   'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors',
                   active
-                    ? 'bg-[#E60012] text-white shadow-md'
+                    ? 'bg-[#C70010] text-white shadow-md'
                     : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800'
                 )}
               >

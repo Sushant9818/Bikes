@@ -255,7 +255,7 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
         <Button
           type="submit"
           disabled={submitting}
-          className="bg-[#E60012] hover:bg-[#E60012]/90 text-white"
+          className="bg-[#C70010] hover:bg-[#C70010]/90 text-white"
         >
           {submitting ? 'Saving...' : initialData ? 'Update Part' : 'Create Part'}
         </Button>

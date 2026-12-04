@@ -34,12 +34,12 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
   const getPrice = () => isVehicle ? (item as Vehicle).price : (item as Part).price
   const getDetailLink = () => isVehicle ? `/products/${item.id}` : `/parts/${item.id}`
 
-  const badgeBgColor = isVehicle ? 'bg-[#E60012]/10 text-[#E60012]' : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+  const badgeBgColor = isVehicle ? 'bg-[#C70010]/10 text-[#C70010]' : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
 
   return (
-    <article className="group relative flex flex-col h-full bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-md hover:shadow-xl hover:border-[#E60012]/30 hover:-translate-y-1 transition-all duration-300 dark:bg-zinc-900 dark:border-zinc-800">
+    <article className="group relative flex flex-col h-full bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-md hover:shadow-xl hover:border-[#C70010]/30 hover:-translate-y-1 transition-all duration-300 dark:bg-zinc-900 dark:border-zinc-800">
       {serialNumber != null && (
-        <span className="absolute top-3 right-3 z-20 min-w-[2rem] text-center bg-[#E60012] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg">
+        <span className="absolute top-3 right-3 z-20 min-w-[2rem] text-center bg-[#C70010] text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg">
           #{serialNumber}
         </span>
       )}
@@ -56,11 +56,11 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
       <div className="flex flex-col flex-1 p-5">
         <Badge className={`w-fit mb-2 border-0 ${badgeBgColor}`}>{getTypeLabel()}</Badge>
         <Link href={getDetailLink()}>
-          <h3 className="font-bold text-lg text-zinc-900 leading-tight mb-1 hover:text-[#E60012] transition-colors dark:text-zinc-100">{getName()}</h3>
+          <h3 className="font-bold text-lg text-zinc-900 leading-tight mb-1 hover:text-[#C70010] transition-colors dark:text-zinc-100">{getName()}</h3>
         </Link>
         <p className="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1 dark:text-zinc-400">{getDescription()}</p>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <p className="font-bold text-xl text-[#E60012]">{formatNPR(getPrice())}</p>
+          <p className="font-bold text-xl text-[#C70010]">{formatNPR(getPrice())}</p>
           <Badge variant={isLowStock ? 'destructive' : 'secondary'} className="text-xs">
             {isVehicle ? 'Stock' : 'Qty'}: {quantity}
           </Badge>
@@ -74,20 +74,20 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
           </div>
         ) : showAddToCart ? (
           <div className="flex gap-2 mt-auto pt-3 border-t border-zinc-100 dark:border-zinc-800">
-            <Button asChild size="sm" className="flex-1 bg-[#E60012] hover:bg-[#C5000F] rounded-xl">
+            <Button asChild size="sm" className="flex-1 bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
               <Link href={getDetailLink()}><Eye className="w-4 h-4 mr-1" />View</Link>
             </Button>
             <Button
               size="sm"
               variant="outline"
-              className="border-[#E60012] text-[#E60012] hover:bg-[#E60012] hover:text-white rounded-xl"
+              className="border-[#C70010] text-[#C70010] hover:bg-[#C70010] hover:text-white rounded-xl"
               onClick={() => onAddToCart?.(item)}
             >
               <ShoppingCart className="w-4 h-4 mr-1" /> Add
             </Button>
           </div>
         ) : (
-          <Button asChild size="sm" className="w-full mt-auto bg-[#E60012] hover:bg-[#C5000F] rounded-xl">
+          <Button asChild size="sm" className="w-full mt-auto bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
             <Link href={getDetailLink()}>View Details</Link>
           </Button>
         )}

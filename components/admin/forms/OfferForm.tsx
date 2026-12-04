@@ -119,7 +119,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
     return (
       <div className="flex items-center justify-center py-12">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#E60012]" />
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#C70010]" />
           <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading offer...</p>
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
           <input
             type="text"
             placeholder="Summer Sale"
-            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#E60012]"
+            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#C70010]"
             {...register('title')}
             disabled={submitting}
           />
@@ -169,7 +169,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
               type="number"
               min="0"
               max="100"
-              className="flex-1 px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#E60012]"
+              className="flex-1 px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#C70010]"
               {...register('discountPercent', { valueAsNumber: true })}
               disabled={submitting}
             />
@@ -185,7 +185,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
           <input
             type="text"
             placeholder="https://example.com/image.jpg"
-            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#E60012]"
+            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#C70010]"
             {...register('imageUrl')}
             disabled={submitting}
           />
@@ -198,7 +198,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
           </label>
           <input
             type="date"
-            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#E60012]"
+            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#C70010]"
             {...register('startDate')}
             disabled={submitting}
           />
@@ -211,7 +211,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
           </label>
           <input
             type="date"
-            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#E60012]"
+            className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-[#C70010]"
             {...register('endDate')}
             disabled={submitting}
           />
@@ -226,7 +226,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
         <textarea
           placeholder="Describe the offer..."
           rows={4}
-          className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#E60012] resize-none"
+          className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#C70010] resize-none"
           {...register('description')}
           disabled={submitting}
         />
@@ -237,7 +237,7 @@ export default function OfferForm({ initialData, isLoading = false, onSubmit, is
         <Button
           type="submit"
           disabled={submitting}
-          className="bg-[#E60012] hover:bg-[#C5000F] text-white"
+          className="bg-[#C70010] hover:bg-[#C5000F] text-white"
         >
           {submitting ? 'Saving...' : (isEditing ? 'Update Offer' : 'Create Offer')}
         </Button>

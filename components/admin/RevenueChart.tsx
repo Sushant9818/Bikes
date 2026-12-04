@@ -52,7 +52,7 @@ export default function RevenueChart({ data }: RevenueChartProps) {
             <Legend />
             <Bar
               dataKey="revenue"
-              fill="#E60012"
+              fill="#C70010"
               radius={[8, 8, 0, 0]}
               name="Monthly Revenue"
               isAnimationActive={true}

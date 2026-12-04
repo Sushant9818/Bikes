@@ -42,7 +42,7 @@ function CustomerDetailLoader() {
   return (
     <div className="flex items-center justify-center py-12">
       <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#E60012]" />
+        <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#C70010]" />
         <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading customer...</p>
       </div>
     </div>

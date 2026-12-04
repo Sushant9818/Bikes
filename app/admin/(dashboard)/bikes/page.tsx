@@ -32,7 +32,7 @@ export default async function BikesPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-3">
-              <Bike className="w-8 h-8 text-[#E60012]" />
+              <Bike className="w-8 h-8 text-[#C70010]" />
               Bikes
             </h1>
             <p className="text-zinc-600 dark:text-zinc-400 mt-2">
@@ -58,7 +58,7 @@ export default async function BikesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-3">
-            <Bike className="w-8 h-8 text-[#E60012]" />
+            <Bike className="w-8 h-8 text-[#C70010]" />
             Bikes
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 mt-2">
@@ -67,7 +67,7 @@ export default async function BikesPage() {
         </div>
         <Link
           href="/admin/bikes/new"
-          className="flex items-center gap-2 px-4 py-2 bg-[#E60012] text-white rounded-lg hover:bg-red-700 font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-[#C70010] text-white rounded-lg hover:bg-red-700 font-medium"
         >
           <Plus className="w-5 h-5" />
           Add Bike

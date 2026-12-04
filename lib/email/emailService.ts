@@ -56,7 +56,7 @@ export function generateOrderConfirmationEmail(
 
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #E60012;">Order Confirmation</h2>
+      <h2 style="color: #C70010;">Order Confirmation</h2>
       <p>Hi ${customerName},</p>
       <p>Thank you for your order! We're processing it now.</p>
       
@@ -75,7 +75,7 @@ export function generateOrderConfirmationEmail(
         ${itemsHtml}
         <tr>
           <td colspan="2" style="padding: 8px; text-align: right;"><strong>Total:</strong></td>
-          <td style="padding: 8px; text-align: right; font-size: 18px; color: #E60012;"><strong>₹${total.toFixed(2)}</strong></td>
+          <td style="padding: 8px; text-align: right; font-size: 18px; color: #C70010;"><strong>₹${total.toFixed(2)}</strong></td>
         </tr>
       </table>
 
@@ -104,13 +104,13 @@ export function generateOrderStatusEmail(
 
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #E60012;">Order Status Update</h2>
+      <h2 style="color: #C70010;">Order Status Update</h2>
       <p>Hi ${customerName},</p>
       <p>${statusMessage[status] || 'Your order status has been updated.'}</p>
       
       <div style="background: #f5f5f5; padding: 20px; margin: 20px 0; border-radius: 8px;">
         <p><strong>Order Number:</strong> ${orderNumber}</p>
-        <p><strong>Current Status:</strong> <span style="color: #E60012; font-weight: bold;">${status}</span></p>
+        <p><strong>Current Status:</strong> <span style="color: #C70010; font-weight: bold;">${status}</span></p>
         ${estimatedDelivery ? `<p><strong>Estimated Delivery:</strong> ${estimatedDelivery}</p>` : ''}
       </div>
 
@@ -129,7 +129,7 @@ export function generateAppointmentReminderEmail(
 ): string {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #E60012;">Service Appointment Reminder</h2>
+      <h2 style="color: #C70010;">Service Appointment Reminder</h2>
       <p>Hi ${customerName},</p>
       <p>This is a reminder about your upcoming service appointment.</p>
       
