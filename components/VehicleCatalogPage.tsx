@@ -98,7 +98,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{heading}</h1>
-              <p className="text-zinc-600 text-sm mt-1 dark:text-zinc-400">{displayList.length} vehicle(s)</p>
+              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-300">{displayList.length} vehicle(s)</p>
             </div>
             {isAdmin && (
               <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
@@ -132,7 +132,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
             <SkeletonGrid cols={4} rows={1} />
           ) : displayList.length === 0 ? (
             <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
-              <p className="text-zinc-600 text-lg font-medium dark:text-zinc-400">No vehicles found</p>
+              <p className="text-zinc-600 text-lg font-medium dark:text-zinc-300">No vehicles found</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -152,12 +152,12 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
       </div>
 
       <AddEditModal open={modalOpen} onOpenChange={setModalOpen} title={editing ? 'Edit Vehicle' : addLabel} onSubmit={onSubmit} loading={saving} submitLabel={editing ? 'Update' : 'Add'}>
-        <div><Label>Model Name *</Label><Input value={form.modelName} onChange={(e) => setForm({ ...form, modelName: e.target.value })} className="mt-1" required /></div>
-        <div><Label>Year</Label><Input type="number" value={form.year} onChange={(e) => setForm({ ...form, year: Number(e.target.value) })} className="mt-1" /></div>
-        <div><Label>Price (Rs)</Label><Input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="mt-1" /></div>
-        <div><Label>Stock quantity</Label><Input type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })} className="mt-1" /></div>
-        <div><Label>Image URL</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="/assets/images/bikes/bike-1.jpg" className="mt-1" /></div>
-        <div><Label>Description</Label><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} className="w-full mt-1 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y min-h-[80px] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
+        <div><Label>Model Name *</Label><Input value={form.modelName} onChange={(e) => setForm({ ...form, modelName: e.target.value })} className="mt-2" required /></div>
+        <div><Label>Year</Label><Input type="number" value={form.year} onChange={(e) => setForm({ ...form, year: Number(e.target.value) })} className="mt-2" /></div>
+        <div><Label>Price (Rs)</Label><Input type="number" value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} className="mt-2" /></div>
+        <div><Label>Stock quantity</Label><Input type="number" value={form.quantity} onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })} className="mt-2" /></div>
+        <div><Label>Image URL</Label><Input value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="/assets/images/bikes/bike-1.jpg" className="mt-2" /></div>
+        <div><Label>Description</Label><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} className="w-full mt-2 px-3 py-2 border border-zinc-200 rounded-xl text-sm resize-y min-h-[80px] dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100" /></div>
       </AddEditModal>
 
       <ConfirmDeleteDialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)} title="Delete Vehicle" itemName={deleteTarget?.modelName} onConfirm={handleDelete} loading={deleting} />

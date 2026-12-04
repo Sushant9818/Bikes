@@ -246,7 +246,7 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="coupon-code" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+            <Label htmlFor="coupon-code" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
               Code *
             </Label>
             <Input
@@ -256,11 +256,11 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
               onChange={(e) => updateField('code', e.target.value.toUpperCase())}
               disabled={submitting}
             />
-            {errors.code && <p className="text-red-500 text-sm mt-1">{errors.code}</p>}
+            {errors.code && <p className="text-red-500 text-sm mt-2">{errors.code}</p>}
           </div>
 
           <div>
-            <Label htmlFor="coupon-description" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+            <Label htmlFor="coupon-description" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
               Description
             </Label>
             <Textarea
@@ -274,7 +274,7 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
           </div>
 
           <div>
-            <Label className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">Discount Type *</Label>
+            <Label className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">Discount Type *</Label>
             <div className="flex gap-4">
               <label className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
                 <input
@@ -303,7 +303,7 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
 
           {form.discountType === 'PERCENT' ? (
             <div>
-              <Label htmlFor="coupon-percent" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-percent" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Discount Percentage *
               </Label>
               <Input
@@ -316,11 +316,11 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
                 onChange={(e) => updateField('discountPercent', e.target.value)}
                 disabled={submitting}
               />
-              {errors.discountPercent && <p className="text-red-500 text-sm mt-1">{errors.discountPercent}</p>}
+              {errors.discountPercent && <p className="text-red-500 text-sm mt-2">{errors.discountPercent}</p>}
             </div>
           ) : (
             <div>
-              <Label htmlFor="coupon-fixed" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-fixed" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Fixed Discount Amount (₹) *
               </Label>
               <Input
@@ -332,13 +332,13 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
                 onChange={(e) => updateField('discountFixed', e.target.value)}
                 disabled={submitting}
               />
-              {errors.discountFixed && <p className="text-red-500 text-sm mt-1">{errors.discountFixed}</p>}
+              {errors.discountFixed && <p className="text-red-500 text-sm mt-2">{errors.discountFixed}</p>}
             </div>
           )}
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="coupon-min-amount" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-min-amount" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Min Order Amount (₹)
               </Label>
               <Input
@@ -350,11 +350,11 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
                 onChange={(e) => updateField('minAmount', e.target.value)}
                 disabled={submitting}
               />
-              {errors.minAmount && <p className="text-red-500 text-sm mt-1">{errors.minAmount}</p>}
+              {errors.minAmount && <p className="text-red-500 text-sm mt-2">{errors.minAmount}</p>}
             </div>
 
             <div>
-              <Label htmlFor="coupon-expiry" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-expiry" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Expiry Date
               </Label>
               <Input
@@ -367,7 +367,7 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
             </div>
 
             <div>
-              <Label htmlFor="coupon-max-uses" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-max-uses" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Max Uses (total)
               </Label>
               <Input
@@ -379,11 +379,11 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
                 onChange={(e) => updateField('maxUses', e.target.value)}
                 disabled={submitting}
               />
-              {errors.maxUses && <p className="text-red-500 text-sm mt-1">{errors.maxUses}</p>}
+              {errors.maxUses && <p className="text-red-500 text-sm mt-2">{errors.maxUses}</p>}
             </div>
 
             <div>
-              <Label htmlFor="coupon-max-uses-per-user" className="text-zinc-900 dark:text-zinc-100 mb-1.5 block">
+              <Label htmlFor="coupon-max-uses-per-user" className="text-zinc-900 dark:text-zinc-100 mb-2.5 block">
                 Max Uses Per User
               </Label>
               <Input
@@ -395,7 +395,7 @@ export default function CouponModal({ open, onOpenChange, mode, coupon, onSucces
                 onChange={(e) => updateField('maxUsesPerUser', e.target.value)}
                 disabled={submitting}
               />
-              {errors.maxUsesPerUser && <p className="text-red-500 text-sm mt-1">{errors.maxUsesPerUser}</p>}
+              {errors.maxUsesPerUser && <p className="text-red-500 text-sm mt-2">{errors.maxUsesPerUser}</p>}
             </div>
           </div>
 

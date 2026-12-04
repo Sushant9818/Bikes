@@ -32,11 +32,11 @@ export default function TimeSlotSelector({ value, onChange }: TimeSlotSelectorPr
     fetchTimeslots()
   }, [])
 
-  if (loading) return <div className="text-gray-600 dark:text-gray-400">Loading time slots...</div>
+  if (loading) return <div className="text-zinc-600 dark:text-zinc-300">Loading time slots...</div>
 
   return (
     <div className="space-y-3">
-      <label className="block text-sm font-medium text-gray-900 dark:text-gray-100">
+      <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100">
         Pick-up Time
       </label>
       <Select value={value} onValueChange={onChange}>
@@ -52,8 +52,8 @@ export default function TimeSlotSelector({ value, onChange }: TimeSlotSelectorPr
         </SelectContent>
       </Select>
       {value && (
-        <div className="mt-3 p-3 bg-gray-50 dark:bg-gray-900 rounded text-sm text-gray-600 dark:text-gray-400">
-          <p className="font-medium text-gray-700 dark:text-gray-300">
+        <div className="mt-3 p-3 bg-zinc-50 dark:bg-zinc-900 rounded text-sm text-zinc-600 dark:text-zinc-300">
+          <p className="font-medium text-zinc-700 dark:text-zinc-300">
             Selected: {timeslots.find((slot) => slot.id === value)?.label}
           </p>
         </div>

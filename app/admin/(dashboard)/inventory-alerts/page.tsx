@@ -11,7 +11,7 @@ export default function InventoryAlertsPage() {
           <AlertTriangle className="w-8 h-8 text-[#C70010]" />
           Inventory Alerts
         </h1>
-        <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">
           Monitor and manage low stock items
         </p>
       </div>

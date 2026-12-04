@@ -80,8 +80,8 @@ export default function AnalyticsPage() {
   }));
 
   return (
-    <div className="p-8 bg-white dark:bg-gray-950 min-h-screen">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">Analytics Dashboard</h1>
+    <div className="p-8 bg-white dark:bg-zinc-950 min-h-screen">
+      <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-8">Analytics Dashboard</h1>
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -133,8 +133,8 @@ export default function AnalyticsPage() {
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
         {/* Revenue Trend */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Revenue Trend (30 days)</h2>
+        <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-md border border-zinc-200 dark:border-zinc-700">
+          <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Revenue Trend (30 days)</h2>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={analytics.revenueByDate}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -148,8 +148,8 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Order Status Distribution */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Order Status</h2>
+        <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-md border border-zinc-200 dark:border-zinc-700">
+          <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Order Status</h2>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -174,8 +174,8 @@ export default function AnalyticsPage() {
 
       {/* Top Products */}
       <div className="grid grid-cols-1 gap-8 mb-8">
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Top Selling Parts</h2>
+        <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-md border border-zinc-200 dark:border-zinc-700">
+          <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Top Selling Parts</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={analytics.topParts}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -190,20 +190,20 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Customer Breakdown */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md border border-gray-200 dark:border-gray-700">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Customer Metrics</h2>
+      <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-md border border-zinc-200 dark:border-zinc-700">
+        <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Customer Metrics</h2>
         <div className="grid grid-cols-3 gap-4">
           <div className="text-center">
-            <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.customerMetrics.totalCustomers}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Total Customers</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.totalCustomers}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Customers</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.customerMetrics.repeatCustomers}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Repeat Customers</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.repeatCustomers}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Repeat Customers</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.customerMetrics.newCustomers}</p>
-            <p className="text-sm text-gray-600 dark:text-gray-400">New Customers</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.newCustomers}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">New Customers</p>
           </div>
         </div>
       </div>

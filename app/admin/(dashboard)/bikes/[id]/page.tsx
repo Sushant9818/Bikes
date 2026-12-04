@@ -22,7 +22,7 @@ function BikeFormLoader() {
     <div className="flex items-center justify-center py-12">
       <div className="text-center">
         <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#C70010]" />
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading bike...</p>
+        <p className="mt-4 text-zinc-600 dark:text-zinc-300">Loading bike...</p>
       </div>
     </div>
   )
@@ -47,14 +47,14 @@ export default async function EditBikePage({ params }: Params) {
             href="/admin/bikes"
             className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
+            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-300" />
           </Link>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Edit Bike</h1>
         </div>
 
         <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg p-6 text-red-700 dark:text-red-300">
           <p className="font-medium">Error</p>
-          <p className="mt-1 text-sm">{error}</p>
+          <p className="mt-2 text-sm">{error}</p>
         </div>
       </div>
     )
@@ -69,11 +69,11 @@ export default async function EditBikePage({ params }: Params) {
             href="/admin/bikes"
             className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
+            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-300" />
           </Link>
           <div>
             <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Edit Bike</h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">{bike?.modelName || 'Bike'}</p>
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">{bike?.modelName || 'Bike'}</p>
           </div>
         </div>
       </div>

@@ -267,7 +267,7 @@ export default function CheckoutPage() {
         <div className="py-12 px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto">
             <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
-              <p className="text-zinc-600 text-lg mb-4 dark:text-zinc-400">Your cart is empty.</p>
+              <p className="text-zinc-600 text-lg mb-4 dark:text-zinc-300">Your cart is empty.</p>
               <Button asChild className="bg-[#C70010] hover:bg-[#C5000F]"><Link href="/parts">Browse Parts</Link></Button>
             </div>
           </div>
@@ -288,13 +288,13 @@ export default function CheckoutPage() {
                 <form onSubmit={onFormSubmit} className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm space-y-6 dark:bg-zinc-900 dark:border-zinc-800">
                   <h2 className="text-xl font-bold text-zinc-900 mb-4 dark:text-zinc-100">Shipping Information</h2>
                   {error && <p id="form-error" className="text-red-600 text-sm">{error}</p>}
-                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" aria-describedby={error ? "form-error" : undefined} value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" aria-describedby={error ? "form-error" : undefined} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-1" /></div>
-                  <div><Label htmlFor="email">Email</Label><Input id="email" aria-describedby={error ? "form-error" : undefined} type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-1" /></div>
-                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-1" /></div>
+                  <div><Label htmlFor="customerName">Full Name *</Label><Input id="customerName" aria-describedby={error ? "form-error" : undefined} value={formData.customerName} onChange={(e) => setFormData({ ...formData, customerName: e.target.value })} required className="mt-2" /></div>
+                  <div><Label htmlFor="phone">Phone *</Label><Input id="phone" aria-describedby={error ? "form-error" : undefined} type="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} required className="mt-2" /></div>
+                  <div><Label htmlFor="email">Email</Label><Input id="email" aria-describedby={error ? "form-error" : undefined} type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="mt-2" /></div>
+                  <div><Label htmlFor="address">Address *</Label><Textarea id="address" aria-describedby={error ? "form-error" : undefined} value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} rows={4} required className="mt-2" /></div>
 
                   <div className="mb-6 p-4 border border-zinc-200 rounded-lg dark:border-zinc-700">
-                    <h3 className="font-semibold mb-4 text-zinc-900 dark:text-gray-100">Pick-up Details</h3>
+                    <h3 className="font-semibold mb-4 text-zinc-900 dark:text-zinc-100">Pick-up Details</h3>
                     <StoreSelector value={pickupLocation} onChange={setPickupLocation} />
                     <div className="mt-4">
                       <TimeSlotSelector value={pickupTimeSlot} onChange={setPickupTimeSlot} />
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
                       <CreditCard className="h-5 w-5 text-[#C70010]" />
                       <div className="text-left">
                         <p className="font-semibold text-zinc-900 dark:text-white">Credit/Debit Card</p>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400">Visa, Mastercard</p>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">Visa, Mastercard</p>
                       </div>
                     </button>
 
@@ -340,7 +340,7 @@ export default function CheckoutPage() {
                       <Wallet className="h-5 w-5 text-green-600" />
                       <div className="text-left">
                         <p className="font-semibold text-zinc-900 dark:text-white">Esewa</p>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400">Digital wallet payment</p>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">Digital wallet payment</p>
                       </div>
                     </button>
 
@@ -352,7 +352,7 @@ export default function CheckoutPage() {
                       <Wallet className="h-5 w-5 text-purple-600" />
                       <div className="text-left">
                         <p className="font-semibold text-zinc-900 dark:text-white">Khalti</p>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400">Digital wallet payment</p>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">Digital wallet payment</p>
                       </div>
                     </button>
 
@@ -364,7 +364,7 @@ export default function CheckoutPage() {
                       <Truck className="h-5 w-5 text-blue-600" />
                       <div className="text-left">
                         <p className="font-semibold text-zinc-900 dark:text-white">Cash on Pickup</p>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400">Pay when you pick up your order</p>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">Pay when you pick up your order</p>
                       </div>
                     </button>
                   </div>
@@ -394,7 +394,7 @@ export default function CheckoutPage() {
                 <div className="space-y-3 mb-4">
                   {items.map((item) => (
                     <div key={item.partId} className="flex justify-between text-sm">
-                      <span className="text-zinc-600 dark:text-zinc-400">{item.partName} × {item.quantity}</span>
+                      <span className="text-zinc-600 dark:text-zinc-300">{item.partName} × {item.quantity}</span>
                       <span className="font-semibold">{formatNPR(item.price * item.quantity)}</span>
                     </div>
                   ))}

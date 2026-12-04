@@ -33,7 +33,7 @@ function OfferFormLoader() {
     <div className="flex items-center justify-center py-12">
       <div className="text-center">
         <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#C70010]" />
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading offer...</p>
+        <p className="mt-4 text-zinc-600 dark:text-zinc-300">Loading offer...</p>
       </div>
     </div>
   )
@@ -100,7 +100,7 @@ export default async function EditOfferPage({ params }: Params) {
           </Button>
         </Link>
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Edit Offer</h1>
-        <p className="text-zinc-600 dark:text-zinc-400 mt-2">{offer?.title || 'Offer'}</p>
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">{offer?.title || 'Offer'}</p>
       </div>
 
       <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8">

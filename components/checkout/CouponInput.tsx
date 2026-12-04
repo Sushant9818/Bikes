@@ -149,7 +149,7 @@ export default function CouponInput({ orderTotal, onDiscountChange, onCodeChange
       </div>
 
       {loading && (
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">Validating coupon...</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-300">Validating coupon...</p>
       )}
 
       {!loading && error && (
@@ -167,7 +167,7 @@ export default function CouponInput({ orderTotal, onDiscountChange, onCodeChange
           <button
             type="button"
             onClick={handleRemove}
-            className="text-sm font-medium text-zinc-600 underline underline-offset-2 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="text-sm font-medium text-zinc-600 underline underline-offset-2 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-100"
           >
             Remove code
           </button>

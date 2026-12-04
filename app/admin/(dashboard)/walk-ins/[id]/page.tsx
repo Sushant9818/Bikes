@@ -172,20 +172,20 @@ export default function WalkInDetailPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800 space-y-4">
           <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Customer Info</h2>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Name</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Name</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.clientUsername}</p>
           </div>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Phone</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Phone</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.phoneNumber}</p>
           </div>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Bike Model</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Bike Model</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.bikeModel}</p>
           </div>
           {walkin.description && (
             <div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">Description</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">Description</p>
               <p className="text-sm text-zinc-900 dark:text-zinc-100">{walkin.description}</p>
             </div>
           )}
@@ -195,7 +195,7 @@ export default function WalkInDetailPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800 space-y-4">
           <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Status</h2>
           <div className="flex items-center gap-3 mb-4">
-            <span className={`px-3 py-1 rounded text-sm font-medium flex items-center gap-2 ${statusColors[walkin.status]}`}>
+            <span className={`px-3 py-2 rounded text-sm font-medium flex items-center gap-2 ${statusColors[walkin.status]}`}>
               {statusIcons[walkin.status]}
               {walkin.status}
             </span>
@@ -232,7 +232,7 @@ export default function WalkInDetailPage() {
           <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
             <p className="text-sm font-semibold text-green-700 dark:text-green-400">Amount: Rs {paymentInfo.paidAmount}</p>
             <p className="text-sm text-green-600 dark:text-green-500">Method: {paymentInfo.paymentMethod}</p>
-            <p className="text-xs text-green-600 dark:text-green-500 mt-1">
+            <p className="text-xs text-green-600 dark:text-green-500 mt-2">
               Paid: {new Date(paymentInfo.paidDate).toLocaleString()}
             </p>
           </div>

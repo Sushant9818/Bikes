@@ -96,7 +96,7 @@ export default function ImageUpload({ images, onImagesChange, maxFiles = 10 }: I
       )}
 
       {/* File Count */}
-      <div className="text-sm text-zinc-500 dark:text-zinc-400">
+      <div className="text-sm text-zinc-500 dark:text-zinc-300">
         {images.length} / {maxFiles} images
       </div>
     </div>

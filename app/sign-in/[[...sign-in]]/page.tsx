@@ -74,7 +74,7 @@ export default function SignInPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1"
+                className="mt-2"
                 placeholder="you@example.com"
                 required
               />
@@ -87,7 +87,7 @@ export default function SignInPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1"
+                className="mt-2"
                 placeholder="••••••••"
                 required
               />
@@ -101,7 +101,7 @@ export default function SignInPage() {
               {loading ? 'Logging in...' : 'Login'}
             </Button>
           </form>
-          <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-400">
+          <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-300">
             Don&apos;t have an account?{' '}
             <Link href="/sign-up" className="font-semibold text-[#C70010] hover:underline">
               Register

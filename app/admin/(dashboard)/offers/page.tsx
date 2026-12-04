@@ -9,7 +9,7 @@ export default function OffersPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">Offers</h1>
-          <p className="text-gray-600 dark:text-gray-400">Manage global promotions</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Manage global promotions</p>
         </div>
         <Button asChild>
           <Link href="/admin/offers/new">+ Add Offer</Link>

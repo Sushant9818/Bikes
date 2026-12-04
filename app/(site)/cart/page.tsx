@@ -63,7 +63,7 @@ export default function CartPage() {
         <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="text-center">
             <ShoppingCart className="mx-auto h-16 w-16 text-zinc-400 animate-pulse" />
-            <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading cart...</p>
+            <p className="mt-4 text-zinc-600 dark:text-zinc-300">Loading cart...</p>
           </div>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function CartPage() {
           <div className="text-center">
             <ShoppingCart className="mx-auto h-16 w-16 text-zinc-400" />
             <h1 className="mt-6 text-2xl font-bold text-zinc-900 dark:text-white">Your cart is empty</h1>
-            <p className="mt-2 text-zinc-600 dark:text-zinc-400">Start shopping to add items</p>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-300">Start shopping to add items</p>
             <Link
               href="/parts"
               className="mt-6 inline-block px-6 py-3 bg-[#C70010] text-white rounded-lg hover:bg-[#C5000F] transition-colors"
@@ -110,11 +110,11 @@ export default function CartPage() {
                       <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
                         {item.partName}
                       </h3>
-                      <p className="text-zinc-600 dark:text-zinc-400 mt-1">
+                      <p className="text-zinc-600 dark:text-zinc-300 mt-2">
                         {formatNPR(item.price)} each
                       </p>
                       {isAtMax && (
-                        <div className="flex items-center gap-1 mt-2 text-sm text-orange-600 dark:text-orange-400">
+                        <div className="flex items-center gap-2 mt-2 text-sm text-orange-600 dark:text-orange-400">
                           <AlertCircle className="h-4 w-4" />
                           <span>Max stock reached ({maxQty} available)</span>
                         </div>
@@ -126,7 +126,7 @@ export default function CartPage() {
                         <button
                           onClick={() => handleQuantityChange(item.partId, item.quantity - 1)}
                           disabled={item.quantity <= 1}
-                          className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                           <Minus className="h-4 w-4" />
                         </button>
@@ -136,7 +136,7 @@ export default function CartPage() {
                         <button
                           onClick={() => handleQuantityChange(item.partId, item.quantity + 1)}
                           disabled={isAtMax}
-                          className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                          className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
                           <Plus className="h-4 w-4" />
                         </button>
@@ -171,11 +171,11 @@ export default function CartPage() {
               <h2 className="text-xl font-semibold text-zinc-900 dark:text-white mb-6">Order Summary</h2>
 
               <div className="space-y-4 mb-6">
-                <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
+                <div className="flex justify-between text-zinc-600 dark:text-zinc-300">
                   <span>Subtotal ({items.reduce((sum, item) => sum + item.quantity, 0)} items)</span>
                   <span>{formatNPR(totalAmount)}</span>
                 </div>
-                <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
+                <div className="flex justify-between text-zinc-600 dark:text-zinc-300">
                   <span>Shipping</span>
                   <span>TBD</span>
                 </div>

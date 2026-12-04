@@ -78,7 +78,7 @@ export function AddToWishlist({ partId, partName }: AddToWishlistProps) {
         className={`w-full px-4 py-3 font-semibold rounded-lg transition-all flex items-center justify-center gap-2 ${
           isInWishlist
             ? 'bg-red-100 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-200 dark:hover:bg-red-900/40'
-            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+            : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
         } disabled:opacity-50 disabled:cursor-not-allowed`}
       >
         <Heart className={`h-5 w-5 ${isInWishlist ? 'fill-current' : ''}`} />

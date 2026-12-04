@@ -35,7 +35,7 @@ export default async function BikesPage() {
               <Bike className="w-8 h-8 text-[#C70010]" />
               Bikes
             </h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">
               Manage your Suzuki bike inventory
             </p>
           </div>
@@ -44,7 +44,7 @@ export default async function BikesPage() {
         <div className="p-6 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-4">
           <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
           <div>
-            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-1">Error Loading Bikes</h3>
+            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-2">Error Loading Bikes</h3>
             <p className="text-sm text-red-800 dark:text-red-300">{error}</p>
             <p className="text-xs text-red-700 dark:text-red-400 mt-2">Please refresh the page to try again.</p>
           </div>
@@ -61,7 +61,7 @@ export default async function BikesPage() {
             <Bike className="w-8 h-8 text-[#C70010]" />
             Bikes
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+          <p className="text-zinc-600 dark:text-zinc-300 mt-2">
             Manage your Suzuki bike inventory
           </p>
         </div>

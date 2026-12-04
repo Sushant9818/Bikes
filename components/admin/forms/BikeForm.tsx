@@ -117,7 +117,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
             <Tabs.Trigger
               key={tab}
               value={tab}
-              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#C70010] data-[state=active]:text-[#C70010] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
+              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#C70010] data-[state=active]:text-[#C70010] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
             >
               {tab}
             </Tabs.Trigger>
@@ -139,7 +139,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 <option value="BIKE">Bike</option>
                 <option value="SCOOTER">Scooter</option>
               </select>
-              {errors.type && <p className="mt-1 text-sm text-red-500">{errors.type.message}</p>}
+              {errors.type && <p className="mt-2 text-sm text-red-500">{errors.type.message}</p>}
             </div>
 
             {/* Model Name */}
@@ -152,7 +152,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="e.g., Gixxer SF"
               />
-              {errors.modelName && <p className="mt-1 text-sm text-red-500">{errors.modelName.message}</p>}
+              {errors.modelName && <p className="mt-2 text-sm text-red-500">{errors.modelName.message}</p>}
             </div>
 
             {/* Slug */}
@@ -165,7 +165,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="e.g., gixxer-sf"
               />
-              {errors.slug && <p className="mt-1 text-sm text-red-500">{errors.slug.message}</p>}
+              {errors.slug && <p className="mt-2 text-sm text-red-500">{errors.slug.message}</p>}
             </div>
 
             {/* Category */}
@@ -178,7 +178,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="e.g., Sports"
               />
-              {errors.category && <p className="mt-1 text-sm text-red-500">{errors.category.message}</p>}
+              {errors.category && <p className="mt-2 text-sm text-red-500">{errors.category.message}</p>}
             </div>
 
             {/* Price */}
@@ -193,7 +193,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="0.00"
               />
-              {errors.price && <p className="mt-1 text-sm text-red-500">{errors.price.message}</p>}
+              {errors.price && <p className="mt-2 text-sm text-red-500">{errors.price.message}</p>}
             </div>
 
             {/* Discount Price */}
@@ -208,7 +208,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="0.00"
               />
-              {errors.discountPrice && <p className="mt-1 text-sm text-red-500">{errors.discountPrice.message}</p>}
+              {errors.discountPrice && <p className="mt-2 text-sm text-red-500">{errors.discountPrice.message}</p>}
             </div>
 
             {/* Year */}
@@ -222,7 +222,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="2024"
               />
-              {errors.year && <p className="mt-1 text-sm text-red-500">{errors.year.message}</p>}
+              {errors.year && <p className="mt-2 text-sm text-red-500">{errors.year.message}</p>}
             </div>
 
             {/* Quantity */}
@@ -236,7 +236,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
                 className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
                 placeholder="0"
               />
-              {errors.quantity && <p className="mt-1 text-sm text-red-500">{errors.quantity.message}</p>}
+              {errors.quantity && <p className="mt-2 text-sm text-red-500">{errors.quantity.message}</p>}
             </div>
           </div>
 
@@ -283,7 +283,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
               className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
               placeholder="Bike description..."
             />
-            {errors.description && <p className="mt-1 text-sm text-red-500">{errors.description.message}</p>}
+            {errors.description && <p className="mt-2 text-sm text-red-500">{errors.description.message}</p>}
           </div>
 
           {/* Colors */}
@@ -380,10 +380,10 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
               className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
               placeholder="Page title for search engines"
             />
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-300">
               {watch('seoTitle')?.length || 0} / 60 characters
             </p>
-            {errors.seoTitle && <p className="mt-1 text-sm text-red-500">{errors.seoTitle.message}</p>}
+            {errors.seoTitle && <p className="mt-2 text-sm text-red-500">{errors.seoTitle.message}</p>}
           </div>
 
           <div>
@@ -397,10 +397,10 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
               className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
               placeholder="Meta description for search engines"
             />
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-300">
               {watch('seoDescription')?.length || 0} / 160 characters
             </p>
-            {errors.seoDescription && <p className="mt-1 text-sm text-red-500">{errors.seoDescription.message}</p>}
+            {errors.seoDescription && <p className="mt-2 text-sm text-red-500">{errors.seoDescription.message}</p>}
           </div>
         </Tabs.Content>
       </Tabs.Root>

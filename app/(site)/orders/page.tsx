@@ -71,7 +71,7 @@ export default function OrdersPage() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-zinc-950 flex items-center justify-center">
         <Loader className="h-12 w-12 text-blue-600 animate-spin" />
       </div>
     );
@@ -79,7 +79,7 @@ export default function OrdersPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center h-96">
             <Loader className="h-12 w-12 text-blue-600 animate-spin" />
@@ -91,7 +91,7 @@ export default function OrdersPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-white dark:bg-gray-950">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-400 mb-6">
             <AlertCircle className="h-5 w-5 flex-shrink-0" />
@@ -109,12 +109,12 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Order History</h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">
+            <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Order History</h1>
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">
               {orders.length === 0 ? 'No orders yet' : `${orders.length} order${orders.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -127,9 +127,9 @@ export default function OrdersPage() {
         </div>
 
         {orders.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-12 text-center">
-            <Package className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-            <p className="text-gray-600 dark:text-gray-400 text-lg mb-6">No orders yet</p>
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-12 text-center">
+            <Package className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
+            <p className="text-zinc-600 dark:text-zinc-300 text-lg mb-6">No orders yet</p>
             <Link
               href="/parts"
               className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition-colors"
@@ -147,18 +147,18 @@ export default function OrdersPage() {
                   href={`/checkout/success?order_id=${order.id}`}
                   className="block"
                 >
-                  <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-colors p-6 cursor-pointer">
+                  <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors p-6 cursor-pointer">
                     <div className="flex items-start justify-between gap-4 mb-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
                             Order #{order.id}
                           </h3>
-                          <div className={`px-3 py-1 rounded-full text-sm font-medium ${statusInfo.bg} ${statusInfo.text}`}>
+                          <div className={`px-3 py-2 rounded-full text-sm font-medium ${statusInfo.bg} ${statusInfo.text}`}>
                             {statusInfo.label}
                           </div>
                         </div>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">
                           {new Date(order.createdAt).toLocaleDateString('en-US', {
                             year: 'numeric',
                             month: 'long',
@@ -166,16 +166,16 @@ export default function OrdersPage() {
                           })}
                         </p>
                       </div>
-                      <ChevronRight className="h-5 w-5 text-gray-400 flex-shrink-0" />
+                      <ChevronRight className="h-5 w-5 text-zinc-400 flex-shrink-0" />
                     </div>
 
-                    <div className="space-y-2 mb-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+                    <div className="space-y-2 mb-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
                       {order.items.map((item) => (
                         <div key={item.id} className="flex justify-between text-sm">
-                          <span className="text-gray-600 dark:text-gray-400">
+                          <span className="text-zinc-600 dark:text-zinc-300">
                             {item.partName} × {item.quantity}
                           </span>
-                          <span className="font-medium text-gray-900 dark:text-white">
+                          <span className="font-medium text-zinc-900 dark:text-white">
                             {formatNPR(item.price * item.quantity)}
                           </span>
                         </div>
@@ -183,10 +183,10 @@ export default function OrdersPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <div className="text-sm text-gray-600 dark:text-gray-400">
+                      <div className="text-sm text-zinc-600 dark:text-zinc-300">
                         {order.customerName}
                       </div>
-                      <div className="text-lg font-bold text-gray-900 dark:text-white">
+                      <div className="text-lg font-bold text-zinc-900 dark:text-white">
                         {formatNPR(order.totalAmount)}
                       </div>
                     </div>

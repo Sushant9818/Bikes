@@ -74,7 +74,7 @@ export default function TopNav({ onMenuToggle, isMobileMenuOpen }: TopNavProps) 
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <div className="px-3 py-2">
-                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                    <p className="text-xs font-medium text-zinc-500 dark:text-zinc-300">
                       Signed in as
                     </p>
                     <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">

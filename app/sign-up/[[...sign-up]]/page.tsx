@@ -104,7 +104,7 @@ export default function SignUpPage() {
   if (pendingVerification) {
     return (
       <CardShell title="Verify Email">
-        <p className="text-center text-zinc-600 text-sm mb-6 dark:text-zinc-400">
+        <p className="text-center text-zinc-600 text-sm mb-6 dark:text-zinc-300">
           We sent a verification code to <span className="font-medium">{email}</span>. Enter it below.
         </p>
         <form onSubmit={onVerify} className="space-y-6">
@@ -115,7 +115,7 @@ export default function SignUpPage() {
               autoComplete="one-time-code"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="mt-1"
+              className="mt-2"
               placeholder="123456"
               required
             />
@@ -139,7 +139,7 @@ export default function SignUpPage() {
             autoComplete="name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="John Doe"
             required
           />
@@ -152,7 +152,7 @@ export default function SignUpPage() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="john@example.com"
             required
           />
@@ -165,7 +165,7 @@ export default function SignUpPage() {
             autoComplete="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="+977 98XXXXXXXX"
             required
           />
@@ -178,7 +178,7 @@ export default function SignUpPage() {
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="••••••••"
             minLength={8}
             required
@@ -192,7 +192,7 @@ export default function SignUpPage() {
             autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
-            className="mt-1"
+            className="mt-2"
             placeholder="••••••••"
             required
           />
@@ -207,7 +207,7 @@ export default function SignUpPage() {
           {loading ? 'Registering...' : 'Register'}
         </Button>
       </form>
-      <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-400">
+      <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-300">
         Already have an account?{' '}
         <Link href="/sign-in" className="font-semibold text-[#C70010] hover:underline">
           Login

@@ -34,7 +34,7 @@ export default function PartDetailPage() {
   }, [id])
 
   if (loading) return <LoadingSpinner className="min-h-[60vh]" label="Loading..." />
-  if (!part) return <div className="py-24 text-center text-zinc-500 dark:text-zinc-400">Part not found.</div>
+  if (!part) return <div className="py-24 text-center text-zinc-500 dark:text-zinc-300">Part not found.</div>
 
   const isLowStock = (part.quantity ?? 0) <= 5
 
@@ -51,7 +51,7 @@ export default function PartDetailPage() {
             <div className="md:w-1/2 p-8">
               <Badge variant="secondary" className="mb-3">{part.type.replace('_', ' ')}</Badge>
               <h1 className="text-3xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{part.partName}</h1>
-              <p className="text-zinc-600 mb-4 dark:text-zinc-400">{partDescription(part)}</p>
+              <p className="text-zinc-600 mb-4 dark:text-zinc-300">{partDescription(part)}</p>
               <p className="text-3xl font-bold text-[#C70010] mb-4">{formatNPR(part.price)}</p>
               <Badge variant={isLowStock ? 'destructive' : 'success'} className="mb-6">
                 Stock: {part.quantity ?? 0} {isLowStock && '(Low Stock)'}

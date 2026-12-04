@@ -38,7 +38,7 @@ export default function BikesList({ bikes }: BikesListProps) {
   if (bikes.length === 0) {
     return (
       <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-12 text-center">
-        <p className="text-zinc-600 dark:text-zinc-400">No bikes found. Start by adding a new bike.</p>
+        <p className="text-zinc-600 dark:text-zinc-300">No bikes found. Start by adding a new bike.</p>
       </div>
     )
   }
@@ -76,7 +76,7 @@ export default function BikesList({ bikes }: BikesListProps) {
                   <td className="px-6 py-4 text-sm text-zinc-900 dark:text-zinc-100 font-medium">
                     {bike.modelName}
                   </td>
-                  <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">
+                  <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">
                     {bike.category || '—'}
                   </td>
                   <td className="px-6 py-4 text-sm text-zinc-900 dark:text-zinc-100 font-medium">
@@ -89,7 +89,7 @@ export default function BikesList({ bikes }: BikesListProps) {
                   </td>
                   <td className="px-6 py-4 text-sm text-zinc-900 dark:text-zinc-100">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      className={`px-3 py-2 rounded-full text-xs font-medium ${
                         bike.quantity > 10
                           ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
                           : bike.quantity > 0
@@ -102,10 +102,10 @@ export default function BikesList({ bikes }: BikesListProps) {
                   </td>
                   <td className="px-6 py-4 text-sm">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      className={`px-3 py-2 rounded-full text-xs font-medium ${
                         bike.status === 'ACTIVE'
                           ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
-                          : 'bg-gray-100 dark:bg-gray-900/30 text-gray-700 dark:text-gray-300'
+                          : 'bg-zinc-100 dark:bg-zinc-900/30 text-zinc-700 dark:text-zinc-300'
                       }`}
                     >
                       {bike.status}
@@ -115,7 +115,7 @@ export default function BikesList({ bikes }: BikesListProps) {
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/admin/bikes/${bike.id}`}
-                        className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
                         title="Edit"
                       >
                         <Edit2 className="w-4 h-4" />

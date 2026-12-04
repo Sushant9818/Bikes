@@ -53,13 +53,13 @@ export default function RecommendationsSection() {
   }
 
   return (
-    <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900/50">
+    <section className="py-12 px-4 sm:px-6 lg:px-8 bg-zinc-50 dark:bg-zinc-900/50">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2">
             Recommended For You
           </h2>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-zinc-600 dark:text-zinc-300">
             Popular items from the Suzuki Bike community
           </p>
         </div>
@@ -67,9 +67,9 @@ export default function RecommendationsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {recommendations.map((part) => (
             <Link key={part.id} href={`/parts/${part.id}`}>
-              <div className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
+              <div className="bg-white dark:bg-zinc-800 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow h-full flex flex-col">
                 {/* Image */}
-                <div className="relative bg-gray-100 dark:bg-gray-700 aspect-square overflow-hidden">
+                <div className="relative bg-zinc-100 dark:bg-zinc-700 aspect-square overflow-hidden">
                   {part.imageUrl ? (
                     <Image
                       src={part.imageUrl}
@@ -78,7 +78,7 @@ export default function RecommendationsSection() {
                       className="object-cover hover:scale-110 transition-transform"
                     />
                   ) : (
-                    <div className="flex items-center justify-center h-full text-gray-400 dark:text-gray-500">
+                    <div className="flex items-center justify-center h-full text-zinc-400 dark:text-zinc-500">
                       No image
                     </div>
                   )}
@@ -86,13 +86,13 @@ export default function RecommendationsSection() {
 
                 {/* Content */}
                 <div className="p-4 flex-1 flex flex-col">
-                  <h3 className="font-semibold text-gray-900 dark:text-white text-sm mb-2 line-clamp-2">
+                  <h3 className="font-semibold text-zinc-900 dark:text-white text-sm mb-2 line-clamp-2">
                     {part.partName}
                   </h3>
 
                   {/* Rating */}
                   {part.avgRating > 0 && (
-                    <div className="flex items-center gap-1 mb-3">
+                    <div className="flex items-center gap-2 mb-3">
                       <div className="flex items-center">
                         {[...Array(5)].map((_, i) => (
                           <Star
@@ -100,12 +100,12 @@ export default function RecommendationsSection() {
                             className={`h-3.5 w-3.5 ${
                               i < Math.round(part.avgRating)
                                 ? 'fill-yellow-400 text-yellow-400'
-                                : 'text-gray-300 dark:text-gray-600'
+                                : 'text-zinc-300 dark:text-zinc-600'
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-xs text-gray-600 dark:text-gray-400">
+                      <span className="text-xs text-zinc-600 dark:text-zinc-300">
                         {part.avgRating.toFixed(1)}
                       </span>
                     </div>
@@ -113,7 +113,7 @@ export default function RecommendationsSection() {
 
                   {/* Popularity badge */}
                   {part.purchaseCount > 0 && (
-                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                    <div className="text-xs text-zinc-500 dark:text-zinc-300 mb-3">
                       {part.purchaseCount} purchased
                     </div>
                   )}

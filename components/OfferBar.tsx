@@ -46,13 +46,13 @@ export default function OfferBar() {
           <p className="text-sm md:text-base font-semibold">
             {offer.title}
             {offer.discountPercent && (
-              <span className="ml-2 bg-white/20 px-2 py-1 rounded inline-block">
+              <span className="ml-2 bg-white/20 px-2 py-2 rounded inline-block">
                 {offer.discountPercent}% OFF
               </span>
             )}
           </p>
           {offer.description && (
-            <p className="text-xs md:text-sm opacity-90 mt-1">{offer.description}</p>
+            <p className="text-xs md:text-sm opacity-90 mt-2">{offer.description}</p>
           )}
         </div>
         <Link

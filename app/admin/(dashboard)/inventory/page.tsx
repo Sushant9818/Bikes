@@ -78,8 +78,8 @@ export default function InventoryPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Inventory Management</h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-2">Track and manage part stock levels</p>
+        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Inventory Management</h1>
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">Track and manage part stock levels</p>
       </div>
 
       {error && (
@@ -91,30 +91,30 @@ export default function InventoryPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-600 dark:text-gray-400 text-sm">Total Parts</p>
-              <p className="text-3xl font-bold text-gray-900 dark:text-white mt-2">{parts.length}</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Total Parts</p>
+              <p className="text-3xl font-bold text-zinc-900 dark:text-white mt-2">{parts.length}</p>
             </div>
             <Package className="h-10 w-10 text-blue-600 dark:text-blue-400" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-600 dark:text-gray-400 text-sm">Low Stock</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Low Stock</p>
               <p className="text-3xl font-bold text-yellow-600 dark:text-yellow-400 mt-2">{lowStockParts.length}</p>
             </div>
             <TrendingDown className="h-10 w-10 text-yellow-600 dark:text-yellow-400" />
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-600 dark:text-gray-400 text-sm">Out of Stock</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Out of Stock</p>
               <p className="text-3xl font-bold text-red-600 dark:text-red-400 mt-2">{outOfStockParts.length}</p>
             </div>
             <AlertCircle className="h-10 w-10 text-red-600 dark:text-red-400" />
@@ -123,18 +123,18 @@ export default function InventoryPage() {
       </div>
 
       {/* Inventory Table */}
-      <div className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
+      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <thead className="bg-zinc-50 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700">
               <tr>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Part Name</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">SKU</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Current Stock</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Min Stock</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Price</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Update Quantity</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-white">Action</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Part Name</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">SKU</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Current Stock</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Min Stock</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Price</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Update Quantity</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
@@ -144,10 +144,10 @@ export default function InventoryPage() {
 
                 return (
                   <tr key={part.id} className={isOutOfStock ? 'bg-red-50 dark:bg-red-900/10' : isLow ? 'bg-yellow-50 dark:bg-yellow-900/10' : ''}>
-                    <td className="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium">{part.partName}</td>
-                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{part.sku}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white font-medium">{part.partName}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">{part.sku}</td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${
+                      <span className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-medium ${
                         isOutOfStock
                           ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
                           : isLow
@@ -157,8 +157,8 @@ export default function InventoryPage() {
                         {part.quantity}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">{part.minStock}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900 dark:text-white font-medium">{formatNPR(part.price)}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">{part.minStock}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white font-medium">{formatNPR(part.price)}</td>
                     <td className="px-6 py-4">
                       <div className="flex gap-2">
                         <input
@@ -166,12 +166,12 @@ export default function InventoryPage() {
                           value={newQuantity[part.id] || ''}
                           onChange={(e) => setNewQuantity({ ...newQuantity, [part.id]: e.target.value })}
                           placeholder="New qty"
-                          className="w-24 px-2 py-1 border border-gray-300 dark:border-gray-700 rounded dark:bg-gray-800 dark:text-white text-sm"
+                          className="w-24 px-2 py-2 border border-zinc-300 dark:border-zinc-700 rounded dark:bg-zinc-800 dark:text-white text-sm"
                         />
                         <button
                           onClick={() => handleUpdateQuantity(part.id)}
                           disabled={updatingId === part.id}
-                          className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                          className="px-3 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 disabled:opacity-50 transition-colors"
                         >
                           {updatingId === part.id ? '...' : 'Update'}
                         </button>

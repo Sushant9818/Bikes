@@ -24,7 +24,7 @@ function OrderDetailLoader() {
     <div className="flex items-center justify-center py-12">
       <div className="text-center">
         <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#C70010]" />
-        <p className="mt-4 text-zinc-600 dark:text-zinc-400">Loading order...</p>
+        <p className="mt-4 text-zinc-600 dark:text-zinc-300">Loading order...</p>
       </div>
     </div>
   )
@@ -54,11 +54,11 @@ export default async function OrderDetailPage({ params }: Params) {
             href="/admin/orders"
             className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
+            <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-300" />
           </Link>
           <div>
             <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Order Details</h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">Order #{order?.id}</p>
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">Order #{order?.id}</p>
           </div>
         </div>
       </div>

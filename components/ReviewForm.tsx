@@ -64,8 +64,8 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-900 rounded-lg p-6 border border-gray-200 dark:border-gray-800 mb-6">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Write a Review</h3>
+    <form onSubmit={handleSubmit} className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800 mb-6">
+      <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">Write a Review</h3>
 
       {error && (
         <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
@@ -77,7 +77,7 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
       <div className="space-y-4">
         {/* Rating */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Rating</label>
+          <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">Rating</label>
           <div className="flex gap-2">
             {[1, 2, 3, 4, 5].map((star) => (
               <button
@@ -88,7 +88,7 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
               >
                 <Star
                   size={28}
-                  className={star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300 dark:text-gray-600'}
+                  className={star <= rating ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-300 dark:text-zinc-600'}
                 />
               </button>
             ))}
@@ -97,7 +97,7 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
 
         {/* Title */}
         <div>
-          <label htmlFor="title" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label htmlFor="title" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
             Title
           </label>
           <input
@@ -107,15 +107,15 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Excellent product!"
             maxLength={100}
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
+            className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
             required
           />
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{title.length}/100</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-300 mt-2">{title.length}/100</p>
         </div>
 
         {/* Content */}
         <div>
-          <label htmlFor="content" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label htmlFor="content" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-2">
             Review (Optional)
           </label>
           <textarea
@@ -125,9 +125,9 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
             placeholder="Share your experience with this product..."
             maxLength={1000}
             rows={4}
-            className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+            className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none resize-none"
           />
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{content.length}/1000</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-300 mt-2">{content.length}/1000</p>
         </div>
 
         {/* Submit */}

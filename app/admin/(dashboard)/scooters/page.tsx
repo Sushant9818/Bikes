@@ -131,7 +131,7 @@ export default function ScootersPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Scooters</h1>
-          <p className="text-zinc-600 dark:text-zinc-400 mt-2">Manage your Suzuki scooter inventory</p>
+          <p className="text-zinc-600 dark:text-zinc-300 mt-2">Manage your Suzuki scooter inventory</p>
         </div>
         <Link
           href="/admin/scooters/new"
@@ -146,7 +146,7 @@ export default function ScootersPage() {
         <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3">
           <div className="text-red-600 dark:text-red-400 text-lg mt-0.5">⚠</div>
           <div className="flex-1">
-            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-1">Error Loading Scooters</h3>
+            <h3 className="font-semibold text-red-900 dark:text-red-200 mb-2">Error Loading Scooters</h3>
             <p className="text-sm text-red-800 dark:text-red-300">{error}</p>
           </div>
           <button

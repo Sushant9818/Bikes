@@ -121,7 +121,7 @@ export default function EditPartPage() {
           </Button>
         </Link>
         <div className="text-center py-12">
-          <p className="text-zinc-600 dark:text-zinc-400">Part not found</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Part not found</p>
         </div>
       </div>
     )
@@ -137,7 +137,7 @@ export default function EditPartPage() {
           </Button>
         </Link>
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Edit Part</h1>
-        <p className="text-zinc-600 dark:text-zinc-400 mt-2">Update part inventory details</p>
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">Update part inventory details</p>
       </div>
 
       {error && (

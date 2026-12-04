@@ -130,7 +130,7 @@ export default function WalkInsPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Walk-In Appointments</h1>
-          <p className="text-zinc-600 dark:text-zinc-400">Manage walk-in service appointments</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Manage walk-in service appointments</p>
         </div>
         <Button onClick={() => setShowCreateForm(true)} className="bg-green-600 hover:bg-green-700 text-white">
           <Plus className="w-4 h-4 mr-2" />
@@ -156,7 +156,7 @@ export default function WalkInsPage() {
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="text-zinc-600 dark:text-zinc-400">Loading walk-ins...</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Loading walk-ins...</p>
         </div>
       ) : (
         <div className="border rounded-lg overflow-hidden dark:border-zinc-800 overflow-x-auto">
@@ -174,7 +174,7 @@ export default function WalkInsPage() {
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
               {filteredWalkIns.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                  <td colSpan={6} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                     No walk-in appointments yet
                   </td>
                 </tr>
@@ -187,7 +187,7 @@ export default function WalkInsPage() {
                       <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">{walkin.phoneNumber}</td>
                       <td className="px-6 py-4 text-sm text-zinc-700 dark:text-zinc-300">{walkin.bikeModel}</td>
                       <td className="px-6 py-4 text-sm">
-                        <span className={`px-2 py-1 rounded text-xs font-medium flex items-center gap-1 w-fit ${statusColors[walkin.status]}`}>
+                        <span className={`px-2 py-2 rounded text-xs font-medium flex items-center gap-2 w-fit ${statusColors[walkin.status]}`}>
                           {statusIcons[walkin.status]}
                           {walkin.status}
                         </span>
@@ -200,7 +200,7 @@ export default function WalkInsPage() {
                           href={`/admin/walk-ins/${walkin.id}`}
                           className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg"
                         >
-                          <Eye className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
+                          <Eye className="w-4 h-4 text-zinc-600 dark:text-zinc-300" />
                         </Link>
                         <button
                           onClick={() => handleDeleteWalkin(walkin.id)}

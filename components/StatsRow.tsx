@@ -25,7 +25,7 @@ export default function StatsRow({ stats: statsData = {}, loading = false }: { s
       {stats.map(({ key, label, icon: Icon, color }) => (
         <div key={key} className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm">
           <div className="flex items-center justify-between">
-            <div><p className="text-sm text-zinc-600 mb-1">{label}</p><p className="text-2xl font-bold text-zinc-900">{statsData[key] || 0}</p></div>
+            <div><p className="text-sm text-zinc-600 mb-2">{label}</p><p className="text-2xl font-bold text-zinc-900">{statsData[key] || 0}</p></div>
             <Icon className={`w-8 h-8 ${color}`} />
           </div>
         </div>

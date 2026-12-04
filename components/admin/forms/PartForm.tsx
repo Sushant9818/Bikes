@@ -120,7 +120,7 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
             placeholder="Enter part name"
             className={errors.partName ? 'border-red-500' : ''}
           />
-          {errors.partName && <p className="text-sm text-red-500 mt-1">{errors.partName}</p>}
+          {errors.partName && <p className="text-sm text-red-500 mt-2">{errors.partName}</p>}
         </div>
 
         {/* SKU */}
@@ -135,8 +135,8 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
             disabled={!!initialData}
             className={errors.sku ? 'border-red-500' : ''}
           />
-          {errors.sku && <p className="text-sm text-red-500 mt-1">{errors.sku}</p>}
-          {initialData && <p className="text-xs text-zinc-500 mt-1">SKU cannot be changed</p>}
+          {errors.sku && <p className="text-sm text-red-500 mt-2">{errors.sku}</p>}
+          {initialData && <p className="text-xs text-zinc-500 mt-2">SKU cannot be changed</p>}
         </div>
 
         {/* Category (Type) */}
@@ -171,7 +171,7 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
             placeholder="Enter price"
             className={errors.price ? 'border-red-500' : ''}
           />
-          {errors.price && <p className="text-sm text-red-500 mt-1">{errors.price}</p>}
+          {errors.price && <p className="text-sm text-red-500 mt-2">{errors.price}</p>}
         </div>
 
         {/* Quantity */}
@@ -187,7 +187,7 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
             placeholder="Enter quantity"
             className={errors.quantity ? 'border-red-500' : ''}
           />
-          {errors.quantity && <p className="text-sm text-red-500 mt-1">{errors.quantity}</p>}
+          {errors.quantity && <p className="text-sm text-red-500 mt-2">{errors.quantity}</p>}
         </div>
 
         {/* Min Stock */}
@@ -203,7 +203,7 @@ export default function PartForm({ initialData, isLoading = false, onSubmit, def
             placeholder="Enter minimum stock level"
             className={errors.minStock ? 'border-red-500' : ''}
           />
-          {errors.minStock && <p className="text-sm text-red-500 mt-1">{errors.minStock}</p>}
+          {errors.minStock && <p className="text-sm text-red-500 mt-2">{errors.minStock}</p>}
         </div>
 
         {/* Compatible Model */}

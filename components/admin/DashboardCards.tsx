@@ -59,7 +59,7 @@ export default function DashboardCards({ kpis }: DashboardCardsProps) {
             <div className="text-3xl">{card.icon}</div>
             {card.trend !== null && (
               <div
-                className={`flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold ${
+                className={`flex items-center gap-2 px-2 py-2 rounded-md text-xs font-semibold ${
                   card.trend >= 0
                     ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
                     : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'
@@ -74,7 +74,7 @@ export default function DashboardCards({ kpis }: DashboardCardsProps) {
               </div>
             )}
           </div>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">{card.label}</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">{card.label}</p>
           <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{card.value}</p>
         </div>
       ))}

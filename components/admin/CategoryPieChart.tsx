@@ -58,7 +58,7 @@ export default function CategoryPieChart({ data }: CategoryPieChartProps) {
                 className="w-4 h-4 rounded-full"
                 style={{ backgroundColor: item.color }}
               ></div>
-              <span className="text-xs text-zinc-600 dark:text-zinc-400 ml-2">{item.name}</span>
+              <span className="text-xs text-zinc-600 dark:text-zinc-300 ml-2">{item.name}</span>
             </div>
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               {((item.value / total) * 100).toFixed(1)}%

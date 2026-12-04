@@ -111,15 +111,15 @@ export default function PaymentReportPage() {
 
       <div className="grid grid-cols-3 gap-4">
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Paid</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Paid</p>
           <p className="text-2xl font-bold text-green-600 dark:text-green-400">Rs {totalAmount.toLocaleString()}</p>
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">Transactions</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">Transactions</p>
           <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{filteredPayments.length}</p>
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">Average</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">Average</p>
           <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
             Rs {filteredPayments.length > 0 ? Math.round(totalAmount / filteredPayments.length).toLocaleString() : '0'}
           </p>
@@ -134,7 +134,7 @@ export default function PaymentReportPage() {
 
       {loading ? (
         <div className="text-center py-12">
-          <p className="text-zinc-600 dark:text-zinc-400">Loading payment report...</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Loading payment report...</p>
         </div>
       ) : (
         <div className="border rounded-lg overflow-hidden dark:border-zinc-800 overflow-x-auto">
@@ -152,7 +152,7 @@ export default function PaymentReportPage() {
             <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
               {filteredPayments.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                  <td colSpan={6} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                     No payments recorded yet
                   </td>
                 </tr>
