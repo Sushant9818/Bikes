@@ -195,15 +195,15 @@ export default function AnalyticsPage() {
         <div className="grid grid-cols-3 gap-4">
           <div className="text-center">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.totalCustomers}</p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Customers</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Customers</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.repeatCustomers}</p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Repeat Customers</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Repeat Customers</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-bold text-zinc-900 dark:text-white">{analytics.customerMetrics.newCustomers}</p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">New Customers</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">New Customers</p>
           </div>
         </div>
       </div>

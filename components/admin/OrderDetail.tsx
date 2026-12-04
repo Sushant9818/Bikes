@@ -96,27 +96,27 @@ export default function OrderDetail({ order }: OrderDetailProps) {
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Order Details</h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Order ID</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Order ID</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">#{order.id}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Amount</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Amount</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{formatNPR(order.totalAmount)}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Customer Name</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Customer Name</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{order.customerName}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Email</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Email</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{order.email}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Phone</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Phone</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{order.phone}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Date</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Date</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
                   {new Date(order.createdAt).toLocaleDateString()}
                 </p>

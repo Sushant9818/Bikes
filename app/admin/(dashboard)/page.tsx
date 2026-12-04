@@ -70,7 +70,7 @@ export default function AdminDashboard() {
       <div className="flex items-center justify-center h-screen">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-zinc-200 dark:border-zinc-700 border-t-[#C70010] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-zinc-600 dark:text-zinc-400">Loading dashboard...</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Loading dashboard...</p>
         </div>
       </div>
     )
@@ -81,7 +81,7 @@ export default function AdminDashboard() {
       <div className="flex items-center justify-center h-screen">
         <div className="text-center">
           <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <p className="text-zinc-600 dark:text-zinc-400 mb-6">{error || 'Failed to load dashboard'}</p>
+          <p className="text-zinc-600 dark:text-zinc-300 mb-6">{error || 'Failed to load dashboard'}</p>
           <Button
             onClick={fetchDashboardData}
             className="bg-[#C70010] hover:bg-[#C70010]/90 text-white"
@@ -100,7 +100,7 @@ export default function AdminDashboard() {
           <LayoutDashboard className="w-8 h-8 text-[#C70010]" />
           Dashboard
         </h1>
-        <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">
           Welcome to the Suzuki Admin Panel - Real-time analytics and insights
         </p>
       </div>
@@ -123,11 +123,11 @@ export default function AdminDashboard() {
               <div key={part.id} className="flex justify-between items-center p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded">
                 <div>
                   <p className="font-medium text-zinc-900 dark:text-zinc-100">{part.name}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">SKU: {part.sku}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">SKU: {part.sku}</p>
                 </div>
                 <div className="text-right">
                   <p className="font-semibold text-yellow-700 dark:text-yellow-500">{part.quantity} left</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Min: {part.minStock}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Min: {part.minStock}</p>
                 </div>
               </div>
             ))}
@@ -144,11 +144,11 @@ export default function AdminDashboard() {
               <div key={appt.id} className="flex justify-between items-center p-3 border border-zinc-200 dark:border-zinc-800 rounded">
                 <div>
                   <p className="font-medium text-zinc-900 dark:text-zinc-100">{appt.clientUsername}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">{appt.bikeModel}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">{appt.bikeModel}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{appt.preferredDate}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400 capitalize">{appt.status}</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300 capitalize">{appt.status}</p>
                 </div>
               </div>
             ))}

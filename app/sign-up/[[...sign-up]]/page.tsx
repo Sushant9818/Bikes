@@ -104,7 +104,7 @@ export default function SignUpPage() {
   if (pendingVerification) {
     return (
       <CardShell title="Verify Email">
-        <p className="text-center text-zinc-600 text-sm mb-6 dark:text-zinc-400">
+        <p className="text-center text-zinc-600 text-sm mb-6 dark:text-zinc-300">
           We sent a verification code to <span className="font-medium">{email}</span>. Enter it below.
         </p>
         <form onSubmit={onVerify} className="space-y-6">
@@ -207,7 +207,7 @@ export default function SignUpPage() {
           {loading ? 'Registering...' : 'Register'}
         </Button>
       </form>
-      <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-400">
+      <p className="text-center text-zinc-600 text-sm mt-6 dark:text-zinc-300">
         Already have an account?{' '}
         <Link href="/sign-in" className="font-semibold text-[#C70010] hover:underline">
           Login

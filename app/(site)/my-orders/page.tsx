@@ -37,7 +37,7 @@ export default function MyOrdersPage() {
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold text-zinc-900 mb-8 dark:text-zinc-100">My Orders</h1>
           {orders.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center dark:bg-zinc-900 dark:border-zinc-800"><p className="text-zinc-600 text-lg dark:text-zinc-400">You have no orders yet.</p></div>
+            <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center dark:bg-zinc-900 dark:border-zinc-800"><p className="text-zinc-600 text-lg dark:text-zinc-300">You have no orders yet.</p></div>
           ) : (
             <div className="space-y-4">
               {orders.map((order) => (
@@ -45,12 +45,12 @@ export default function MyOrdersPage() {
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <p className="font-semibold text-zinc-900 dark:text-zinc-100">Order #{order.id}</p>
-                      <p className="text-sm text-zinc-500 dark:text-zinc-400">{new Date(order.createdAt).toLocaleDateString()}</p>
+                      <p className="text-sm text-zinc-500 dark:text-zinc-300">{new Date(order.createdAt).toLocaleDateString()}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge variant={order.status === 'PAID' ? 'default' : order.status === 'PENDING' ? 'secondary' : 'destructive'}>{order.status}</Badge>
                       <p className="font-bold text-[#C70010]">{formatNPR(order.totalAmount)}</p>
-                      <p className="text-sm text-zinc-500 dark:text-zinc-400">{order.items.length} item(s)</p>
+                      <p className="text-sm text-zinc-500 dark:text-zinc-300">{order.items.length} item(s)</p>
                     </div>
                   </div>
                 </div>

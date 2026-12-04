@@ -98,7 +98,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{heading}</h1>
-              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-400">{displayList.length} vehicle(s)</p>
+              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-300">{displayList.length} vehicle(s)</p>
             </div>
             {isAdmin && (
               <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
@@ -132,7 +132,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
             <SkeletonGrid cols={4} rows={1} />
           ) : displayList.length === 0 ? (
             <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
-              <p className="text-zinc-600 text-lg font-medium dark:text-zinc-400">No vehicles found</p>
+              <p className="text-zinc-600 text-lg font-medium dark:text-zinc-300">No vehicles found</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

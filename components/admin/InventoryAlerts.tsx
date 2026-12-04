@@ -73,7 +73,7 @@ export default function InventoryAlerts() {
   }
 
   if (loading) {
-    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-400">Loading inventory alerts...</div>
+    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-300">Loading inventory alerts...</div>
   }
 
   return (
@@ -123,7 +123,7 @@ export default function InventoryAlerts() {
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
               {parts.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-600 dark:text-zinc-400">
+                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-600 dark:text-zinc-300">
                     All parts are well stocked!
                   </td>
                 </tr>
@@ -147,11 +147,11 @@ export default function InventoryAlerts() {
                       <td className="px-6 py-4 text-sm font-medium text-zinc-900 dark:text-white">
                         {part.partName}
                       </td>
-                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">{part.sku}</td>
+                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">{part.sku}</td>
                       <td className="px-6 py-4 text-sm font-semibold text-zinc-900 dark:text-white">
                         {part.quantity}
                       </td>
-                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">
+                      <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">
                         {part.minStock}
                       </td>
                       <td className="px-6 py-4 text-sm">

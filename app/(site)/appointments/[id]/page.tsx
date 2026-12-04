@@ -12,7 +12,7 @@ import LoadingSpinner from '@/components/LoadingSpinner'
 import Footer from '@/components/Footer'
 
 function StatusBadge({ status }: { status: string }) {
-  const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400' }
+  const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300' }
   return <span className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-semibold ${cfg.color}`}>{cfg.label}</span>
 }
 
@@ -71,7 +71,7 @@ export default function AppointmentDetailPage() {
     <>
       <div className="py-10 px-4 sm:px-6 lg:px-8 min-h-[70vh]">
         <div className="max-w-3xl mx-auto">
-          <button onClick={() => router.back()} className="text-zinc-500 text-sm mb-6 dark:text-zinc-400">← Back</button>
+          <button onClick={() => router.back()} className="text-zinc-500 text-sm mb-6 dark:text-zinc-300">← Back</button>
           <div className="flex items-start justify-between gap-4 mb-6">
             <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Appointment #{appt.id}</h1>
             <StatusBadge status={appt.status} />

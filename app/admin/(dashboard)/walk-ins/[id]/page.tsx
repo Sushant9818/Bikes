@@ -172,20 +172,20 @@ export default function WalkInDetailPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800 space-y-4">
           <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Customer Info</h2>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Name</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Name</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.clientUsername}</p>
           </div>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Phone</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Phone</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.phoneNumber}</p>
           </div>
           <div>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">Bike Model</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">Bike Model</p>
             <p className="font-semibold text-zinc-900 dark:text-zinc-100">{walkin.bikeModel}</p>
           </div>
           {walkin.description && (
             <div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">Description</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">Description</p>
               <p className="text-sm text-zinc-900 dark:text-zinc-100">{walkin.description}</p>
             </div>
           )}

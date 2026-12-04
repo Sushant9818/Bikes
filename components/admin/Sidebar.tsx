@@ -88,7 +88,7 @@ export default function Sidebar({ className }: SidebarProps) {
 
       {/* Footer */}
       <div className="px-6 py-6 border-t border-zinc-200 dark:border-zinc-800">
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-zinc-500 dark:text-zinc-300">
           v1.0.0 • Suzuki Admin
         </p>
       </div>

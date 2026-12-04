@@ -74,7 +74,7 @@ export default function DashboardCards({ kpis }: DashboardCardsProps) {
               </div>
             )}
           </div>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">{card.label}</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">{card.label}</p>
           <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{card.value}</p>
         </div>
       ))}

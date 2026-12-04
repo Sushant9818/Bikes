@@ -67,7 +67,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
   }
 
   if (loading) {
-    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-400">Loading reviews...</div>
+    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-300">Loading reviews...</div>
   }
 
   return (
@@ -87,7 +87,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
                   />
                 ))}
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">Based on {reviewCount} review{reviewCount !== 1 ? 's' : ''}</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2">Based on {reviewCount} review{reviewCount !== 1 ? 's' : ''}</p>
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
 
       {reviews.length === 0 ? (
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-8 border border-zinc-200 dark:border-zinc-800 text-center">
-          <p className="text-zinc-600 dark:text-zinc-400">No reviews yet. Be the first to review!</p>
+          <p className="text-zinc-600 dark:text-zinc-300">No reviews yet. Be the first to review!</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -124,7 +124,7 @@ export default function ReviewsList({ partId }: ReviewsListProps) {
                     </div>
                   </div>
                   <h4 className="font-semibold text-zinc-900 dark:text-white">{review.title}</h4>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-300 mt-2">
                     {new Date(review.createdAt).toLocaleDateString()}
                   </p>
                 </div>

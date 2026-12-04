@@ -181,7 +181,7 @@ export default function UsersPage() {
                 <td className="px-6 py-4">
                   <div>
                     <p className="font-medium text-zinc-900 dark:text-white">{user.fullName || user.username}</p>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400">{user.email}</p>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-300">{user.email}</p>
                   </div>
                 </td>
                 <td className="px-6 py-4">
@@ -208,7 +208,7 @@ export default function UsersPage() {
                   </select>
                 </td>
                 <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white">{user._count.orders}</td>
-                <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">
+                <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">
                   {user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never'}
                 </td>
                 <td className="px-6 py-4">
@@ -220,7 +220,7 @@ export default function UsersPage() {
         </table>
 
         {users.length === 0 && (
-          <div className="p-8 text-center text-zinc-600 dark:text-zinc-400">
+          <div className="p-8 text-center text-zinc-600 dark:text-zinc-300">
             No users found
           </div>
         )}
@@ -229,15 +229,15 @@ export default function UsersPage() {
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
         <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm">
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm">Total Users</p>
+          <p className="text-zinc-600 dark:text-zinc-300 text-sm">Total Users</p>
           <p className="text-3xl font-bold text-zinc-900 dark:text-white">{users.length}</p>
         </div>
         <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm">
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm">Admins</p>
+          <p className="text-zinc-600 dark:text-zinc-300 text-sm">Admins</p>
           <p className="text-3xl font-bold text-zinc-900 dark:text-white">{users.filter(u => u.role === 'ADMIN' || u.role === 'SUPER_ADMIN').length}</p>
         </div>
         <div className="bg-white dark:bg-zinc-800 rounded-lg p-6 shadow-sm">
-          <p className="text-zinc-600 dark:text-zinc-400 text-sm">Active Users</p>
+          <p className="text-zinc-600 dark:text-zinc-300 text-sm">Active Users</p>
           <p className="text-3xl font-bold text-zinc-900 dark:text-white">{users.filter(u => u.status === 'ACTIVE').length}</p>
         </div>
       </div>

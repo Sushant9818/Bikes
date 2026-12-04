@@ -172,7 +172,7 @@ export default function PartsPage() {
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === ''
                 ? 'text-[#C70010] border-b-2 border-[#C70010]'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
             All
@@ -185,7 +185,7 @@ export default function PartsPage() {
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === 'BIKE_PART'
                 ? 'text-[#C70010] border-b-2 border-[#C70010]'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
             Bike
@@ -198,7 +198,7 @@ export default function PartsPage() {
             className={`px-4 py-2 font-medium transition-colors ${
               filterType === 'SCOOTER_PART'
                 ? 'text-[#C70010] border-b-2 border-[#C70010]'
-                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-200'
             }`}
           >
             Scooter

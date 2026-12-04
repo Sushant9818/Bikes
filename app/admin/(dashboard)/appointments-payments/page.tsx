@@ -101,7 +101,7 @@ export default function AppointmentsPaymentsDashboard() {
   if (loading) {
     return (
       <div className="py-12 px-4 text-center">
-        <p className="text-zinc-600 dark:text-zinc-400">Loading appointments...</p>
+        <p className="text-zinc-600 dark:text-zinc-300">Loading appointments...</p>
       </div>
     )
   }
@@ -111,22 +111,22 @@ export default function AppointmentsPaymentsDashboard() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Appointment Payments</h1>
-          <p className="text-zinc-600 dark:text-zinc-400">Track payment records</p>
+          <p className="text-zinc-600 dark:text-zinc-300">Track payment records</p>
         </div>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Total Appointments</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Total Appointments</p>
           <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{appointments.length}</p>
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Paid Appointments</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Paid Appointments</p>
           <p className="text-2xl font-bold text-green-600 dark:text-green-400">{getPaidCount()}</p>
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Total Amount Received</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Total Amount Received</p>
           <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(getTotalPaid())}</p>
         </div>
       </div>
@@ -200,7 +200,7 @@ export default function AppointmentsPaymentsDashboard() {
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {filteredAppointments.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                   No appointments found
                 </td>
               </tr>

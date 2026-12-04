@@ -37,7 +37,7 @@ export default function TestDrivePage() {
       <div className="py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-3xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">Book a Test Drive</h1>
-          <p className="text-zinc-600 mb-8 dark:text-zinc-400">Experience the thrill of riding a Suzuki motorcycle or scooter.</p>
+          <p className="text-zinc-600 mb-8 dark:text-zinc-300">Experience the thrill of riding a Suzuki motorcycle or scooter.</p>
 
           {sent ? (
             <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm text-center dark:bg-zinc-900 dark:border-zinc-800">

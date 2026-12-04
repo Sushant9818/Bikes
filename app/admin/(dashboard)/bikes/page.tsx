@@ -35,7 +35,7 @@ export default async function BikesPage() {
               <Bike className="w-8 h-8 text-[#C70010]" />
               Bikes
             </h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">
               Manage your Suzuki bike inventory
             </p>
           </div>
@@ -61,7 +61,7 @@ export default async function BikesPage() {
             <Bike className="w-8 h-8 text-[#C70010]" />
             Bikes
           </h1>
-          <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+          <p className="text-zinc-600 dark:text-zinc-300 mt-2">
             Manage your Suzuki bike inventory
           </p>
         </div>

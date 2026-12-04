@@ -132,7 +132,7 @@ export default function WishlistPage() {
               <Heart className="h-8 w-8" fill="currentColor" />
               My Wishlist
             </h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">
               {items.length === 0 ? 'No items yet' : `${items.length} item${items.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -147,7 +147,7 @@ export default function WishlistPage() {
         {items.length === 0 ? (
           <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-12 text-center">
             <Heart className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
-            <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-6">No items in wishlist</p>
+            <p className="text-zinc-600 dark:text-zinc-300 text-lg mb-6">No items in wishlist</p>
             <Link
               href="/parts"
               className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition-colors"

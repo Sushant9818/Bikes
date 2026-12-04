@@ -16,7 +16,7 @@ export function RecentlyViewedSection() {
     <section className="py-12 bg-zinc-50 dark:bg-zinc-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-8">
-          <Clock className="h-6 w-6 text-zinc-600 dark:text-zinc-400" />
+          <Clock className="h-6 w-6 text-zinc-600 dark:text-zinc-300" />
           <h2 className="text-2xl font-bold text-zinc-900 dark:text-white">Recently Viewed</h2>
         </div>
 

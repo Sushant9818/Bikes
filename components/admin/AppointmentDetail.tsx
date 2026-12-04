@@ -117,31 +117,31 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
             <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Appointment Details</h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Client</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Client</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{appointment.clientUsername}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Bike Model</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Bike Model</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{appointment.bikeModel}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Date</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Date</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
                   {new Date(appointment.preferredDate).toLocaleDateString()}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Time</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Time</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{appointment.preferredTime}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Estimated Cost</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Estimated Cost</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
                   {appointment.estimatedCost ? formatNPR(appointment.estimatedCost) : '—'}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Mechanic</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Mechanic</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{appointment.mechanicName || '—'}</p>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                             <p className={`text-sm font-medium ${
                               isCompleted || isCurrent
                                 ? 'text-zinc-900 dark:text-zinc-100'
-                                : 'text-zinc-500 dark:text-zinc-400'
+                                : 'text-zinc-500 dark:text-zinc-300'
                             }`}>
                               {stepLabels[step]}
                             </p>
@@ -224,7 +224,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                 )}
 
                 {!canMoveNext && currentStepIndex !== -1 && (
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">This appointment is complete.</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">This appointment is complete.</p>
                 )}
               </div>
             </>

@@ -63,7 +63,7 @@ export default function PickupInfo({
               className="w-48 h-48 bg-white dark:bg-zinc-800 p-2 rounded-lg border border-zinc-200 dark:border-zinc-700"
             />
           </div>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 text-center">
+          <p className="text-sm text-zinc-600 dark:text-zinc-300 text-center">
             Show this QR code at pickup
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function PickupInfo({
                 {copied ? (
                   <Check className="h-5 w-5 text-green-600 dark:text-green-400" />
                 ) : (
-                  <Copy className="h-5 w-5 text-zinc-600 dark:text-zinc-400" />
+                  <Copy className="h-5 w-5 text-zinc-600 dark:text-zinc-300" />
                 )}
               </button>
             </div>

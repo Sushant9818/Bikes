@@ -57,7 +57,7 @@ export function OffersTable() {
           <div>
             <p className="font-medium">{info.getValue()}</p>
             {info.row.original.description && (
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-1">
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 line-clamp-1">
                 {info.row.original.description}
               </p>
             )}
@@ -182,7 +182,7 @@ export function OffersTable() {
           <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
             {table.getRowModel().rows.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                <td colSpan={columns.length} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                   No offers found
                 </td>
               </tr>
@@ -202,7 +202,7 @@ export function OffersTable() {
       </div>
 
       <div className="flex justify-between items-center">
-        <div className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="text-sm text-zinc-600 dark:text-zinc-300">
           Page {page} of {Math.ceil((data?.total || 0) / pageSize)}
         </div>
         <div className="flex gap-2">

@@ -79,7 +79,7 @@ export default function InventoryPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Inventory Management</h1>
-        <p className="text-zinc-600 dark:text-zinc-400 mt-2">Track and manage part stock levels</p>
+        <p className="text-zinc-600 dark:text-zinc-300 mt-2">Track and manage part stock levels</p>
       </div>
 
       {error && (
@@ -94,7 +94,7 @@ export default function InventoryPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm">Total Parts</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Total Parts</p>
               <p className="text-3xl font-bold text-zinc-900 dark:text-white mt-2">{parts.length}</p>
             </div>
             <Package className="h-10 w-10 text-blue-600 dark:text-blue-400" />
@@ -104,7 +104,7 @@ export default function InventoryPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm">Low Stock</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Low Stock</p>
               <p className="text-3xl font-bold text-yellow-600 dark:text-yellow-400 mt-2">{lowStockParts.length}</p>
             </div>
             <TrendingDown className="h-10 w-10 text-yellow-600 dark:text-yellow-400" />
@@ -114,7 +114,7 @@ export default function InventoryPage() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-zinc-600 dark:text-zinc-400 text-sm">Out of Stock</p>
+              <p className="text-zinc-600 dark:text-zinc-300 text-sm">Out of Stock</p>
               <p className="text-3xl font-bold text-red-600 dark:text-red-400 mt-2">{outOfStockParts.length}</p>
             </div>
             <AlertCircle className="h-10 w-10 text-red-600 dark:text-red-400" />
@@ -145,7 +145,7 @@ export default function InventoryPage() {
                 return (
                   <tr key={part.id} className={isOutOfStock ? 'bg-red-50 dark:bg-red-900/10' : isLow ? 'bg-yellow-50 dark:bg-yellow-900/10' : ''}>
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white font-medium">{part.partName}</td>
-                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">{part.sku}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">{part.sku}</td>
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center px-3 py-2 rounded-full text-sm font-medium ${
                         isOutOfStock
@@ -157,7 +157,7 @@ export default function InventoryPage() {
                         {part.quantity}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">{part.minStock}</td>
+                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">{part.minStock}</td>
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white font-medium">{formatNPR(part.price)}</td>
                     <td className="px-6 py-4">
                       <div className="flex gap-2">

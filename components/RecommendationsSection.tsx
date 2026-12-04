@@ -59,7 +59,7 @@ export default function RecommendationsSection() {
           <h2 className="text-3xl font-bold text-zinc-900 dark:text-white mb-2">
             Recommended For You
           </h2>
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-zinc-600 dark:text-zinc-300">
             Popular items from the Suzuki Bike community
           </p>
         </div>
@@ -105,7 +105,7 @@ export default function RecommendationsSection() {
                           />
                         ))}
                       </div>
-                      <span className="text-xs text-zinc-600 dark:text-zinc-400">
+                      <span className="text-xs text-zinc-600 dark:text-zinc-300">
                         {part.avgRating.toFixed(1)}
                       </span>
                     </div>
@@ -113,7 +113,7 @@ export default function RecommendationsSection() {
 
                   {/* Popularity badge */}
                   {part.purchaseCount > 0 && (
-                    <div className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
+                    <div className="text-xs text-zinc-500 dark:text-zinc-300 mb-3">
                       {part.purchaseCount} purchased
                     </div>
                   )}

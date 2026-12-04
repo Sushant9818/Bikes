@@ -86,7 +86,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                     className={`font-semibold ${
                       isCompleted || isCurrent
                         ? 'text-zinc-900 dark:text-white'
-                        : 'text-zinc-500 dark:text-zinc-400'
+                        : 'text-zinc-500 dark:text-zinc-300'
                     }`}
                   >
                     {step.label}
@@ -94,7 +94,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   <p
                     className={`text-sm ${
                       isCompleted || isCurrent
-                        ? 'text-zinc-600 dark:text-zinc-400'
+                        ? 'text-zinc-600 dark:text-zinc-300'
                         : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   >

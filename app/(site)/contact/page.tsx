@@ -40,12 +40,12 @@ export default function ContactPage() {
           <h1 className="text-3xl font-bold text-zinc-900 mb-8 dark:text-zinc-100">Contact Us</h1>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-1 space-y-6">
-              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Phone className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-2 dark:text-zinc-100">Phone</h3><p className="text-zinc-600 dark:text-zinc-400">+977-1-XXXXXXX</p></div>
-              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Mail className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-2 dark:text-zinc-100">Email</h3><p className="text-zinc-600 dark:text-zinc-400">info@suzukimotorcycle.com.np</p></div>
+              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Phone className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-2 dark:text-zinc-100">Phone</h3><p className="text-zinc-600 dark:text-zinc-300">+977-1-XXXXXXX</p></div>
+              <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"><Mail className="w-6 h-6 text-[#C70010] mb-3" /><h3 className="font-semibold text-zinc-900 mb-2 dark:text-zinc-100">Email</h3><p className="text-zinc-600 dark:text-zinc-300">info@suzukimotorcycle.com.np</p></div>
               <div className="bg-white rounded-2xl border border-zinc-200 p-6 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
                 <MapPin className="w-6 h-6 text-[#C70010] mb-3" />
                 <h3 className="font-semibold text-zinc-900 mb-2 dark:text-zinc-100">Address</h3>
-                <p className="text-zinc-600 dark:text-zinc-400">Balkumari, Lalitpur, Nepal</p>
+                <p className="text-zinc-600 dark:text-zinc-300">Balkumari, Lalitpur, Nepal</p>
                 <a
                   href="https://www.openstreetmap.org/?mlat=27.6697&mlon=85.3261#map=16/27.6697/85.3261"
                   target="_blank"

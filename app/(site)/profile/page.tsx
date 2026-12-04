@@ -89,7 +89,7 @@ export default function ProfilePage() {
             </div>
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">{user?.username}</h1>
-              <p className="text-zinc-600 dark:text-zinc-400">{user?.primaryEmailAddress?.emailAddress}</p>
+              <p className="text-zinc-600 dark:text-zinc-300">{user?.primaryEmailAddress?.emailAddress}</p>
             </div>
           </div>
           <button
@@ -139,28 +139,28 @@ export default function ProfilePage() {
               className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
             >
               <p className="font-semibold text-zinc-900 dark:text-white">Order History</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">View your past and current orders</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">View your past and current orders</p>
             </Link>
             <Link
               href="/my-appointments"
               className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-green-500 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
             >
               <p className="font-semibold text-zinc-900 dark:text-white">My Appointments</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">View and manage service appointments</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">View and manage service appointments</p>
             </Link>
             <Link
               href="/wishlist"
               className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
             >
               <p className="font-semibold text-zinc-900 dark:text-white">Wishlist</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">View your saved items</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">View your saved items</p>
             </Link>
             <Link
               href="/cart"
               className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
             >
               <p className="font-semibold text-zinc-900 dark:text-white">Shopping Cart</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">Continue shopping</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300">Continue shopping</p>
             </Link>
           </div>
         </div>

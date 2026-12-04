@@ -77,7 +77,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = 'Search...', p
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-24 text-center text-zinc-500 dark:text-zinc-400">
+                <TableCell colSpan={columns.length} className="h-24 text-center text-zinc-500 dark:text-zinc-300">
                   No results.
                 </TableCell>
               </TableRow>
@@ -88,7 +88,7 @@ export function DataTable<T>({ data, columns, searchPlaceholder = 'Search...', p
 
       {/* Pagination */}
       <div className="flex items-center justify-between">
-        <div className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="text-sm text-zinc-600 dark:text-zinc-300">
           Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
         </div>
         <div className="flex gap-2">

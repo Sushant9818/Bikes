@@ -206,7 +206,7 @@ export function AppointmentsTable() {
       </div>
 
       <div className="flex justify-between items-center">
-        <div className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="text-sm text-zinc-600 dark:text-zinc-300">
           Page {page} of {Math.ceil((data?.total || 0) / pageSize)}
         </div>
         <div className="flex gap-2">

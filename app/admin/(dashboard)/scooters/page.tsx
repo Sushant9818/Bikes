@@ -131,7 +131,7 @@ export default function ScootersPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Scooters</h1>
-          <p className="text-zinc-600 dark:text-zinc-400 mt-2">Manage your Suzuki scooter inventory</p>
+          <p className="text-zinc-600 dark:text-zinc-300 mt-2">Manage your Suzuki scooter inventory</p>
         </div>
         <Link
           href="/admin/scooters/new"

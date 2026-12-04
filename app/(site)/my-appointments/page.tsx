@@ -14,7 +14,7 @@ import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
 import { Plus, Wrench, CalendarDays, Clock, Eye, XCircle, RefreshCw, X } from 'lucide-react'
 
 function StatusBadge({ status }: { status: string }) {
-  const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400' }
+  const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300' }
   return <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${cfg.color}`}>{cfg.label}</span>
 }
 
@@ -109,7 +109,7 @@ export default function MyAppointmentsPage() {
           ) : appointments.length === 0 ? (
             <div className="text-center py-24 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
               <Wrench className="w-10 h-10 text-zinc-300 mx-auto mb-3 dark:text-zinc-600" />
-              <p className="text-zinc-600 font-medium dark:text-zinc-400">No appointments yet</p>
+              <p className="text-zinc-600 font-medium dark:text-zinc-300">No appointments yet</p>
             </div>
           ) : (
             <div className="space-y-4">
@@ -122,7 +122,7 @@ export default function MyAppointmentsPage() {
                       <div className="flex flex-wrap gap-2.5 mt-2">
                         {appt.services.slice(0, 3).map((s) => <span key={s} className="text-xs bg-zinc-100 text-zinc-700 px-2 py-0.5 rounded-full dark:bg-zinc-800 dark:text-zinc-300">{getServiceLabel(s)}</span>)}
                       </div>
-                      <div className="flex items-center gap-4 mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+                      <div className="flex items-center gap-4 mt-3 text-sm text-zinc-500 dark:text-zinc-300">
                         <span className="flex items-center gap-2"><CalendarDays className="w-3.5 h-3.5" /> {appt.preferredDate.toString().slice(0, 10)}</span>
                         <span className="flex items-center gap-2"><Clock className="w-3.5 h-3.5" /> {appt.preferredTime}</span>
                       </div>

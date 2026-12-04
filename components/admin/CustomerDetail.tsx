@@ -128,22 +128,22 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
             {!isEditing ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Full Name</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Full Name</p>
                   <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{name || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Email</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Email</p>
                   <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{email}</p>
                 </div>
                 <div>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Phone</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Phone</p>
                   <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{phone || '—'}</p>
                 </div>
               </div>
             ) : (
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-zinc-600 dark:text-zinc-400">Full Name</label>
+                  <label className="text-sm text-zinc-600 dark:text-zinc-300">Full Name</label>
                   <Input
                     value={formData.name}
                     onChange={(e) => handleInputChange('name', e.target.value)}
@@ -152,7 +152,7 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-zinc-600 dark:text-zinc-400">Email</label>
+                  <label className="text-sm text-zinc-600 dark:text-zinc-300">Email</label>
                   <Input
                     type="email"
                     value={formData.email}
@@ -162,7 +162,7 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-zinc-600 dark:text-zinc-400">Phone</label>
+                  <label className="text-sm text-zinc-600 dark:text-zinc-300">Phone</label>
                   <Input
                     value={formData.phone}
                     onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -200,17 +200,17 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
             <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Account Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Customer ID</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Customer ID</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">#{id}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Member Since</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Member Since</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
                   {new Date(createdAt).toLocaleDateString()}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Role</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Role</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">{role}</p>
               </div>
             </div>
@@ -221,19 +221,19 @@ export default function CustomerDetail({ id, name, email, phone, role, createdAt
             <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Statistics</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Orders</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Orders</p>
                 <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{stats.totalOrders}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Total Spent</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Spent</p>
                 <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(stats.totalSpent)}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Avg Order Value</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Avg Order Value</p>
                 <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{formatNPR(stats.avgOrderValue)}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Last Order</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Last Order</p>
                 <p className="text-lg font-medium text-zinc-900 dark:text-zinc-100">
                   {stats.lastOrderDate ? new Date(stats.lastOrderDate).toLocaleDateString() : '—'}
                 </p>

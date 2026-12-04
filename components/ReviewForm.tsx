@@ -110,7 +110,7 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
             className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none"
             required
           />
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">{title.length}/100</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-300 mt-2">{title.length}/100</p>
         </div>
 
         {/* Content */}
@@ -127,7 +127,7 @@ export default function ReviewForm({ partId, onSuccess }: ReviewFormProps) {
             rows={4}
             className="w-full px-4 py-2 border border-zinc-300 dark:border-zinc-700 rounded-lg dark:bg-zinc-800 dark:text-white focus:ring-2 focus:ring-blue-500 outline-none resize-none"
           />
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-2">{content.length}/1000</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-300 mt-2">{content.length}/1000</p>
         </div>
 
         {/* Submit */}

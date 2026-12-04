@@ -65,7 +65,7 @@ export default function AppointmentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Appointments</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">Manage service appointments, payments, and cancellations</p>
+        <p className="text-zinc-600 dark:text-zinc-300">Manage service appointments, payments, and cancellations</p>
       </div>
 
       <div className="flex gap-2 border-b border-zinc-200 dark:border-zinc-700 overflow-x-auto">
@@ -74,7 +74,7 @@ export default function AppointmentsPage() {
           className={`px-4 py-2 font-medium text-sm border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'list'
               ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-500'
-              : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+              : 'border-transparent text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-300'
           }`}
         >
           Appointments List
@@ -84,7 +84,7 @@ export default function AppointmentsPage() {
           className={`px-4 py-2 font-medium text-sm border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'payments'
               ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-500'
-              : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+              : 'border-transparent text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-300'
           }`}
         >
           Payment Records
@@ -94,7 +94,7 @@ export default function AppointmentsPage() {
           className={`px-4 py-2 font-medium text-sm border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'cancelled'
               ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-500'
-              : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-300'
+              : 'border-transparent text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-300'
           }`}
         >
           Cancelled Appointments
@@ -143,7 +143,7 @@ export default function AppointmentsPage() {
 
           {loadingCancelled ? (
             <div className="text-center py-12">
-              <p className="text-zinc-600 dark:text-zinc-400">Loading cancelled appointments...</p>
+              <p className="text-zinc-600 dark:text-zinc-300">Loading cancelled appointments...</p>
             </div>
           ) : (
             <div className="border rounded-lg overflow-hidden dark:border-zinc-800 overflow-x-auto">
@@ -176,7 +176,7 @@ export default function AppointmentsPage() {
                 <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
                   {filteredCancelled.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-400">
+                      <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                         No cancelled appointments
                       </td>
                     </tr>
@@ -230,7 +230,7 @@ export default function AppointmentsPage() {
               </h2>
               <button
                 onClick={() => setSelectedCancel(null)}
-                className="text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-300"
+                className="text-zinc-500 hover:text-zinc-700 dark:text-zinc-300 dark:hover:text-zinc-300"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -238,27 +238,27 @@ export default function AppointmentsPage() {
 
             <div className="space-y-3 py-4 border-y border-zinc-200 dark:border-zinc-700">
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Client</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Client</p>
                 <p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedCancel.clientUsername}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Bike Model</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Bike Model</p>
                 <p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedCancel.bikeModel}</p>
               </div>
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Scheduled Date & Time</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Scheduled Date & Time</p>
                 <p className="font-semibold text-zinc-900 dark:text-zinc-100">
                   {new Date(selectedCancel.preferredDate).toLocaleDateString()} at {selectedCancel.preferredTime}
                 </p>
               </div>
               {selectedCancel.reason && (
                 <div>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">Cancellation Reason</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Cancellation Reason</p>
                   <p className="font-semibold text-zinc-900 dark:text-zinc-100">{selectedCancel.reason}</p>
                 </div>
               )}
               <div>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">Cancelled On</p>
+                <p className="text-sm text-zinc-600 dark:text-zinc-300">Cancelled On</p>
                 <p className="font-semibold text-zinc-900 dark:text-zinc-100">
                   {new Date(selectedCancel.cancelledAt).toLocaleString()}
                 </p>

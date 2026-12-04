@@ -6,7 +6,7 @@ export default function OrdersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Orders</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">Manage customer orders</p>
+        <p className="text-zinc-600 dark:text-zinc-300">Manage customer orders</p>
       </div>
 
       <Suspense fallback={<div>Loading...</div>}>

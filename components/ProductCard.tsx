@@ -59,7 +59,7 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
         <Link href={getDetailLink()}>
           <h3 className="font-bold text-lg text-zinc-900 leading-tight mb-2 hover:text-[#C70010] transition-colors dark:text-zinc-100">{getName()}</h3>
         </Link>
-        <p className="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1 dark:text-zinc-400">{getDescription()}</p>
+        <p className="text-sm text-zinc-500 line-clamp-2 mb-4 flex-1 dark:text-zinc-300">{getDescription()}</p>
         <div className="flex items-center justify-between gap-2 mb-3">
           <p className="font-bold text-xl text-[#C70010]">{formatNPR(getPrice())}</p>
           <Badge variant={isLowStock ? 'destructive' : 'secondary'} className="text-xs">
@@ -69,7 +69,7 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
         {isAdminCard ? (
           <div className="space-y-2 mt-auto">
             <AdminCardActions onEdit={onEdit ? () => onEdit(item) : undefined} onDelete={onDelete ? () => onDelete(item) : undefined} />
-            <Button asChild size="sm" variant="ghost" className="w-full rounded-xl text-zinc-600 dark:text-zinc-400">
+            <Button asChild size="sm" variant="ghost" className="w-full rounded-xl text-zinc-600 dark:text-zinc-300">
               <Link href={getDetailLink()}>View details</Link>
             </Button>
           </div>

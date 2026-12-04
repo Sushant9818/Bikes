@@ -27,7 +27,7 @@ export default function AppointmentErrorUI({ error, appointmentId }: Appointment
           href="/admin/appointments"
           className="p-2 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
         >
-          <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-400" />
+          <ArrowLeft className="w-5 h-5 text-zinc-600 dark:text-zinc-300" />
         </Link>
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Appointment Details</h1>
       </div>

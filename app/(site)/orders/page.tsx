@@ -114,7 +114,7 @@ export default function OrdersPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Order History</h1>
-            <p className="text-zinc-600 dark:text-zinc-400 mt-2">
+            <p className="text-zinc-600 dark:text-zinc-300 mt-2">
               {orders.length === 0 ? 'No orders yet' : `${orders.length} order${orders.length !== 1 ? 's' : ''}`}
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function OrdersPage() {
         {orders.length === 0 ? (
           <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-12 text-center">
             <Package className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
-            <p className="text-zinc-600 dark:text-zinc-400 text-lg mb-6">No orders yet</p>
+            <p className="text-zinc-600 dark:text-zinc-300 text-lg mb-6">No orders yet</p>
             <Link
               href="/parts"
               className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition-colors"
@@ -158,7 +158,7 @@ export default function OrdersPage() {
                             {statusInfo.label}
                           </div>
                         </div>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300">
                           {new Date(order.createdAt).toLocaleDateString('en-US', {
                             year: 'numeric',
                             month: 'long',
@@ -172,7 +172,7 @@ export default function OrdersPage() {
                     <div className="space-y-2 mb-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
                       {order.items.map((item) => (
                         <div key={item.id} className="flex justify-between text-sm">
-                          <span className="text-zinc-600 dark:text-zinc-400">
+                          <span className="text-zinc-600 dark:text-zinc-300">
                             {item.partName} × {item.quantity}
                           </span>
                           <span className="font-medium text-zinc-900 dark:text-white">
@@ -183,7 +183,7 @@ export default function OrdersPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <div className="text-sm text-zinc-600 dark:text-zinc-400">
+                      <div className="text-sm text-zinc-600 dark:text-zinc-300">
                         {order.customerName}
                       </div>
                       <div className="text-lg font-bold text-zinc-900 dark:text-white">

@@ -57,7 +57,7 @@ export function OrdersTable() {
         cell: (info) => (
           <div>
             <p className="font-medium">{info.getValue()}</p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">{info.row.original.email}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300">{info.row.original.email}</p>
           </div>
         ),
       }),
@@ -189,7 +189,7 @@ export function OrdersTable() {
       </div>
 
       <div className="flex justify-between items-center">
-        <div className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="text-sm text-zinc-600 dark:text-zinc-300">
           Page {page} of {Math.ceil((data?.total || 0) / pageSize)}
         </div>
         <div className="flex gap-2">

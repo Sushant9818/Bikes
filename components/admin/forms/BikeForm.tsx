@@ -117,7 +117,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
             <Tabs.Trigger
               key={tab}
               value={tab}
-              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#C70010] data-[state=active]:text-[#C70010] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
+              className="px-4 py-3 text-sm font-medium border-b-2 border-transparent data-[state=active]:border-[#C70010] data-[state=active]:text-[#C70010] text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors capitalize"
             >
               {tab}
             </Tabs.Trigger>
@@ -380,7 +380,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
               className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
               placeholder="Page title for search engines"
             />
-            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-300">
               {watch('seoTitle')?.length || 0} / 60 characters
             </p>
             {errors.seoTitle && <p className="mt-2 text-sm text-red-500">{errors.seoTitle.message}</p>}
@@ -397,7 +397,7 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
               className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
               placeholder="Meta description for search engines"
             />
-            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-300">
               {watch('seoDescription')?.length || 0} / 160 characters
             </p>
             {errors.seoDescription && <p className="mt-2 text-sm text-red-500">{errors.seoDescription.message}</p>}

@@ -72,7 +72,7 @@ export default function ReviewsTable() {
   }
 
   if (loading) {
-    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-400">Loading reviews...</div>
+    return <div className="text-center py-8 text-zinc-600 dark:text-zinc-300">Loading reviews...</div>
   }
 
   return (
@@ -81,11 +81,11 @@ export default function ReviewsTable() {
       {stats && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Total Reviews</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Total Reviews</p>
             <p className="text-3xl font-bold text-zinc-900 dark:text-white">{stats.total}</p>
           </div>
           <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Average Rating</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Average Rating</p>
             <div className="flex items-center gap-3">
               <p className="text-3xl font-bold text-zinc-900 dark:text-white">{stats.averageRating.toFixed(1)}</p>
               <div className="flex gap-2">
@@ -100,18 +100,18 @@ export default function ReviewsTable() {
             </div>
           </div>
           <div className="bg-white dark:bg-zinc-900 rounded-lg p-6 border border-zinc-200 dark:border-zinc-800">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-2">Rating Distribution</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-2">Rating Distribution</p>
             <div className="space-y-1 text-sm">
               {[5, 4, 3, 2, 1].map((r) => (
                 <div key={r} className="flex items-center gap-2">
-                  <span className="w-6 text-zinc-600 dark:text-zinc-400">{r}★</span>
+                  <span className="w-6 text-zinc-600 dark:text-zinc-300">{r}★</span>
                   <div className="w-20 h-2 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-yellow-400"
                       style={{ width: `${stats.ratingDistribution[r] ? (stats.ratingDistribution[r] / stats.total) * 100 : 0}%` }}
                     />
                   </div>
-                  <span className="w-8 text-right text-zinc-600 dark:text-zinc-400">{stats.ratingDistribution[r] || 0}</span>
+                  <span className="w-8 text-right text-zinc-600 dark:text-zinc-300">{stats.ratingDistribution[r] || 0}</span>
                 </div>
               ))}
             </div>
@@ -144,7 +144,7 @@ export default function ReviewsTable() {
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
               {reviews.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-600 dark:text-zinc-400">
+                  <td colSpan={6} className="px-6 py-8 text-center text-zinc-600 dark:text-zinc-300">
                     No reviews found
                   </td>
                 </tr>
@@ -157,13 +157,13 @@ export default function ReviewsTable() {
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white">
                       <div>
                         <p className="font-medium">{review.title}</p>
-                        {review.content && <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2">{review.content}</p>}
+                        {review.content && <p className="text-xs text-zinc-600 dark:text-zinc-300 line-clamp-2 mt-2">{review.content}</p>}
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm text-zinc-900 dark:text-white">
                       <div>
                         <p className="font-medium">{review.user.username}</p>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-400">{review.user.email}</p>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-300">{review.user.email}</p>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-sm">
@@ -177,7 +177,7 @@ export default function ReviewsTable() {
                         ))}
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-400">
+                    <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">
                       {new Date(review.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-sm">

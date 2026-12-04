@@ -111,7 +111,7 @@ export default function OrderDetailPage() {
         <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
@@ -131,14 +131,14 @@ export default function OrderDetailPage() {
         <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white mb-6 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
           </Link>
           <div className="text-center py-12">
             <Package className="mx-auto h-12 w-12 text-zinc-400 mb-4" />
-            <p className="text-zinc-600 dark:text-zinc-400">Order not found</p>
+            <p className="text-zinc-600 dark:text-zinc-300">Order not found</p>
           </div>
         </div>
       </div>
@@ -154,7 +154,7 @@ export default function OrderDetailPage() {
         <div className="mb-8">
           <Link
             href="/orders"
-            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white mb-4 transition-colors"
+            className="inline-flex items-center gap-2 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white mb-4 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Back to Orders
@@ -165,7 +165,7 @@ export default function OrderDetailPage() {
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
                 Order #{order.id}
               </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2">
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 mt-2">
                 {new Date(order.createdAt).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
@@ -247,7 +247,7 @@ export default function OrderDetailPage() {
                       <p className="text-zinc-900 dark:text-white font-medium">
                         {item.partName}
                       </p>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-300">
                         Quantity: {item.quantity} × {formatNPR(item.price)}
                       </p>
                     </div>
