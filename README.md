@@ -1,234 +1,126 @@
-# Suzuki Bike E-Commerce Platform
+# Design System
 
-Enterprise-grade e-commerce platform built with Next.js 14, featuring complete shopping cart, payment processing, admin dashboard, and more.
+## Product Card Component
 
-## Features (25 Total)
+**Purpose:** Unified component for displaying products (bikes, scooters, parts) across customer and admin interfaces.
 
-### Customer Features (12)
-- Shopping cart (guest & auth)
-- eSewa payment integration
-- Order history & tracking
-- Wishlist management
-- Product reviews (1-5★)
-- User profiles
-- Recently viewed products
-- Coupons & discounts
-- Product recommendations
-- Loyalty points system
-- Notification center
-- Support tickets
+**Location:** `/components/ProductCard.tsx`
 
-### Admin Features (13)
-- Inventory management
-- Advanced search & filters
-- Email notifications
-- Analytics dashboard
-- Returns/refund system
-- User management
-- Shipping & tracking
-- 2FA security
-- Referral system
-- Bulk import/export
-- Support management
-- API documentation
-- Webhook integrations
+### Usage
 
-## Tech Stack
+```tsx
+import ProductCard from '@/components/ProductCard'
+import type { Vehicle, Part } from '@prisma/client'
 
-- **Frontend:** Next.js 14, React, TypeScript, Tailwind CSS
-- **Backend:** Next.js API Routes, Prisma ORM
-- **Database:** PostgreSQL (Supabase recommended)
-- **Auth:** Clerk
-- **Payments:** eSewa
-- **Email:** Nodemailer
-- **Charts:** Recharts
-- **Security:** 2FA with Speakeasy
-- **Documentation:** Swagger/OpenAPI
+// Customer view - single button
+<ProductCard 
+  item={vehicle}
+  type="vehicle"
+  serialNumber={1}
+/>
 
-## Quick Start
+// Customer view - add to cart
+<ProductCard 
+  item={part}
+  type="part"
+  serialNumber={1}
+  onAddToCart={(item) => addToCart(item)}
+/>
 
-### Prerequisites
-- Node.js 18+
-- PostgreSQL database
-- Clerk account
-- eSewa merchant account (optional)
-
-### Installation
-
-```bash
-# Clone repository
-git clone https://github.com/your-username/suzuki-bike.git
-cd suzuki-bike
-
-# Install dependencies
-npm install
-
-# Setup environment variables
-cp .env.example .env.local
-# Edit .env.local with your credentials
-
-# Setup database
-npx prisma migrate dev
-npx prisma db seed # optional
-
-# Run development server
-npm run dev
+// Admin view
+<ProductCard
+  item={vehicle}
+  type="vehicle"
+  serialNumber={1}
+  onEdit={(item) => openEdit(item)}
+  onDelete={(item) => setDeleteTarget(item)}
+/>
 ```
 
-Visit `http://localhost:3000`
+### Props
 
-## Project Structure
+| Prop | Type | Required | Description |
+|------|------|----------|-------------|
+| `item` | `Vehicle \| Part` | Yes | Product data |
+| `type` | `'vehicle' \| 'part'` | Yes | Determines styling and behavior |
+| `serialNumber` | `number` | No | Serial badge in top-right (admin only) |
+| `onEdit` | `(item) => void` | No | Opens edit modal (triggers admin view) |
+| `onDelete` | `(item) => void` | No | Opens delete dialog (triggers admin view) |
+| `onAddToCart` | `(item) => void` | No | Adds item to cart (customer view only) |
 
-```
-/app                 # Next.js app router
-  /admin            # Admin dashboard routes
-  /api              # API endpoints (60+)
-  /(site)           # Customer-facing pages
-  /api-docs         # API documentation
+### Styling
 
-/components         # Reusable React components
-  /cart             # Shopping cart components
-  /admin            # Admin UI components
+**Container:**
+- Frame: `flex flex-col h-full bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-md`
+- Hover: `hover:shadow-xl hover:border-[#E60012]/30 hover:-translate-y-1`
+- Dark: `dark:bg-zinc-900 dark:border-zinc-800`
 
-/lib                # Utilities & services
-  /email            # Email service
-  /2fa              # Two-factor auth
-  /webhooks         # Webhook service
-  /notifications    # Notification service
+**Image:**
+- Aspect ratio: `4:3`
+- Gradient bg: `from-zinc-100 to-zinc-200` (light) / `from-zinc-800 to-zinc-700` (dark)
+- Hover zoom: `group-hover:scale-110`
 
-/prisma             # Database schema & migrations
-  schema.prisma     # 22 data models
+**Badge (Type):**
+- Vehicle: `bg-[#E60012]/10 text-[#E60012]`
+- Part: `bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300`
 
-/public             # Static assets
-```
+**Price:**
+- Color: `text-[#E60012]` (Suzuki brand red)
+- Size: `text-xl font-bold`
 
-## API Endpoints (65+)
+**Buttons:**
+- Primary (View/Add): `bg-[#E60012] hover:bg-[#C5000F] rounded-xl`
+- Secondary (Edit/Add to Cart): `border-[#E60012] text-[#E60012] hover:bg-[#E60012] hover:text-white rounded-xl`
+- Ghost (View Details): `text-zinc-600 dark:text-zinc-400`
 
-### Cart & Checkout
-- `GET/POST /api/cart` - Cart management
-- `POST /api/payments/esewa/initiate` - Payment setup
-- `POST /api/payments/esewa/callback` - Payment webhook
+### Variants
 
-### Orders & Shipping
-- `GET /api/orders` - Order history
-- `GET /api/orders/[id]` - Order details
-- `GET /api/shipping/track` - Tracking
+**Admin Card** (when `onEdit` or `onDelete` provided):
+- Hides "Add to Cart" button
+- Shows admin action buttons (Edit, Delete)
+- Shows "View details" ghost button
 
-### Wishlist & Reviews
-- `GET/POST /api/wishlist` - Wishlist operations
-- `GET/POST /api/reviews` - Product reviews
+**Customer Card (Single Button)**:
+- Shows single "View Details" button
+- Used for vehicles or parts without cart
 
-### Admin
-- `GET /api/admin/inventory` - Stock management
-- `GET /api/admin/analytics` - Business metrics
-- `GET /api/admin/returns` - Return requests
-- `GET /api/admin/shipments` - Shipping management
+**Customer Card (Dual Button)**:
+- Shows "View" button with Eye icon
+- Shows "Add" button with ShoppingCart icon
+- Used for parts with `onAddToCart` callback
 
-### Customer Features
-- `GET /api/loyalty` - Loyalty points
-- `GET /api/notifications` - User notifications
-- `GET /api/support/tickets` - Support tickets
-- `GET /api/referrals` - Referral tracking
-- `GET /api/webhooks` - Webhook management
+### Accessibility
 
-Full API docs at `/api-docs`
+- **Image alt text:** Dynamic using `getName()`
+- **Icons:** ShoppingCart, Eye, Pencil, Trash2 from lucide-react
+- **Button labels:** Clear action text ("View", "Add", "Edit", "Delete")
+- **Semantic HTML:** `<article>` wrapper for card structure
+- **Color contrast:** Badge text meets WCAG AA for text on colored backgrounds
+- **Responsive touch targets:** Buttons min 44px height
 
-## Deployment
+### Dark Mode
 
-See `DEPLOYMENT.md` for complete setup instructions.
+All components support light/dark mode via Tailwind `dark:` prefix:
+- Background: `dark:bg-zinc-900`
+- Border: `dark:border-zinc-800`
+- Text: `dark:text-zinc-100 / dark:text-zinc-400`
+- Badge: `dark:bg-zinc-800 dark:text-zinc-300`
 
-Quick deploy to Vercel:
+### Related Components
 
-```bash
-git push origin main
-# Visit vercel.com → Import project → Deploy
-```
+- **PartCard** (`/components/PartCard.tsx`): Lightweight wrapper around ProductCard with type="part" preset. For backward compatibility with existing part catalog pages.
+- **AdminCardActions** (`/components/AdminCardActions.tsx`): Reusable Edit/Delete button pair used by ProductCard admin view.
+- **VehicleCatalogPage** (`/components/VehicleCatalogPage.tsx`): Catalog page using ProductCard with vehicles.
+- **parts/page.tsx** (`/app/(site)/parts/page.tsx`): Catalog page using PartCard (ProductCard wrapper).
 
-## Environment Variables
+### Design Decisions
 
-See `.env.example` for all required variables.
+1. **Unified component:** Single ProductCard handles both vehicles and parts by accepting a `type` prop, eliminating duplicate code and styling inconsistencies.
 
-## Database Models (22)
+2. **Badge styling by type:** Vehicles use Suzuki brand red (#E60012), parts use neutral zinc. Clear visual distinction without extra UI.
 
-- User, Vehicle, Part, Order, OrderItem
-- CartItem, Wishlist, Review
-- Coupon, LoyaltyAccount, PointTransaction
-- ReferralCode, Referral
-- Return, ReturnItem
-- Shipment, SupportTicket, TicketReply
-- Notification, NotificationPreference
-- TwoFactorAuth, Webhook, WebhookDelivery
+3. **Dynamic button layout:** Supports both single-button (view only) and dual-button (view + add to cart) via `onAddToCart` prop presence, keeping component flexible.
 
-## Security Features
+4. **Tailwind-first:** No CSS modules or styled-components. All styling via utility classes for consistency with project design system.
 
-- ✅ 2FA with TOTP (Google Authenticator)
-- ✅ HMAC-SHA256 webhook signatures
-- ✅ SQL injection protection (Prisma)
-- ✅ XSS protection
-- ✅ CSRF tokens
-- ✅ Rate limiting ready
-- ✅ Role-based access control
-- ✅ Encrypted passwords
-
-## Performance
-
-- Optimized images with Next.js
-- Code splitting & lazy loading
-- Dark mode support
-- Responsive design
-- ~100+ Lighthouse score achievable
-
-## Testing
-
-```bash
-# Type checking
-npm run build
-
-# Development
-npm run dev
-
-# Production
-npm start
-```
-
-## Monitoring
-
-- Analytics dashboard at `/admin/analytics`
-- Webhook delivery logs
-- Error tracking ready for Sentry
-
-## Documentation
-
-- `/api-docs` - Interactive Swagger UI
-- `DEPLOYMENT.md` - Deployment guide
-- `CLAUDE.md` - Development notes
-
-## License
-
-MIT
-
-## Support
-
-For issues or questions:
-1. Check `/api-docs` for endpoint details
-2. Review `DEPLOYMENT.md` for setup issues
-3. Check Clerk & eSewa documentation
-4. Create GitHub issue
-
-## Credits
-
-Built with Next.js, Prisma, Clerk, and Tailwind CSS.
-
----
-
-**Status:** ✅ Production Ready
-
-**Features:** 25 complete
-
-**API Endpoints:** 65+
-
-**Database Models:** 22
-
-**Lines of Code:** 30,000+
-
-**Build Status:** ✅ All passing
+5. **Admin vs. Customer separation:** Admin features (edit/delete) auto-hide when callbacks not provided, keeping customer view clean.
