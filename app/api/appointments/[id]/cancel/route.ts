@@ -12,8 +12,8 @@ export async function PUT(_req: NextRequest, { params }: Params) {
     const { id } = await params
     const existing = await prisma.appointment.findUnique({ where: { id: Number(id) } })
     if (!existing) throw new ApiError(404, 'Appointment not found')
-    if (existing.clientUsername !== user.username) throw new ApiError(403, 'Access denied')
-    if (existing.status !== 'PENDING') throw new ApiError(400, 'Only pending appointments can be cancelled')
+    if (existing.userId !== user.id) throw new ApiError(403, 'Access denied')
+    if (!['PENDING', 'APPROVED', 'SCHEDULED'].includes(existing.status)) throw new ApiError(400, 'Only pending, approved, or scheduled appointments can be cancelled')
 
     const updated = await prisma.appointment.update({
       where: { id: Number(id) },
