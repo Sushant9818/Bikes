@@ -1,6 +1,7 @@
 'use client'
 
 import { useParams } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useUser } from '@clerk/nextjs'
@@ -44,9 +45,15 @@ export default function PartDetailPage() {
         <div className="max-w-4xl mx-auto">
           <Button variant="ghost" asChild className="mb-6"><Link href="/parts">← Back to Parts</Link></Button>
           <div className="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-sm flex flex-col md:flex-row dark:bg-zinc-900 dark:border-zinc-800">
-            <div className="md:w-1/2 aspect-[4/3] bg-zinc-100 dark:bg-zinc-800">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={getImageUrl(part)} alt={part.partName} className="w-full h-full object-cover" />
+            <div className="md:w-1/2 aspect-[4/3] bg-zinc-100 dark:bg-zinc-800 relative">
+              <Image
+                src={getImageUrl(part)}
+                alt={part.partName}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
             <div className="md:w-1/2 p-8">
               <Badge variant="secondary" className="mb-3">{part.type.replace('_', ' ')}</Badge>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useParams, useRouter } from 'next/navigation'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import Footer from '@/components/Footer'
@@ -36,9 +37,15 @@ export default function ProductDetailPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Button variant="ghost" onClick={() => router.back()} className="text-zinc-500 -ml-2 mb-4 dark:text-zinc-300">← Back</Button>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div className="bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-800 rounded-2xl overflow-hidden flex items-center justify-center p-6 min-h-[320px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={getImageUrl(vehicle)} alt={vehicle.modelName} className="w-full max-h-[380px] object-contain drop-shadow-xl" />
+          <div className="bg-gradient-to-br from-zinc-50 to-zinc-100 dark:from-zinc-900 dark:to-zinc-800 rounded-2xl overflow-hidden flex items-center justify-center p-6 min-h-[320px] relative">
+            <Image
+              src={getImageUrl(vehicle)}
+              alt={vehicle.modelName}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain drop-shadow-xl"
+              priority
+            />
           </div>
           <div>
             <Badge className="mb-3 bg-[#C70010]/10 text-[#C70010] border-0 text-xs uppercase">Suzuki {typeLabel}</Badge>

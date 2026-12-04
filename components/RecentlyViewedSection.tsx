@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRecentlyViewed } from './RecentlyViewedProvider';
 import { Clock } from 'lucide-react';
@@ -29,11 +30,14 @@ export function RecentlyViewedSection() {
             >
               <div className="bg-white dark:bg-zinc-800 rounded-lg overflow-hidden hover:shadow-lg dark:hover:shadow-lg dark:shadow-gray-900 transition-shadow">
                 {part.imageUrl && (
-                  <div className="aspect-square bg-zinc-200 dark:bg-zinc-700 overflow-hidden">
-                    <img
+                  <div className="aspect-square bg-zinc-200 dark:bg-zinc-700 overflow-hidden relative">
+                    <Image
                       src={part.imageUrl}
                       alt={part.partName}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                      priority={false}
                     />
                   </div>
                 )}

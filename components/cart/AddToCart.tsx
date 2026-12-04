@@ -9,10 +9,11 @@ interface AddToCartProps {
   partName: string;
   price: number;
   inStock: boolean;
+  quantity?: number;
 }
 
-export function AddToCart({ partId, partName, price, inStock }: AddToCartProps) {
-  const { addItem, items } = useCart();
+export function AddToCart({ partId, partName, price, inStock, quantity = 0 }: AddToCartProps) {
+  const { items, updateQuantity } = useCart();
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +31,11 @@ export function AddToCart({ partId, partName, price, inStock }: AddToCartProps) 
     setError(null);
 
     try {
-      await addItem(partId, partName, price, 1);
+      if (cartItem) {
+        updateQuantity(partId, cartItem.quantity + 1, quantity);
+      } else {
+        updateQuantity(partId, 1, quantity);
+      }
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 2000);
     } catch (err) {
