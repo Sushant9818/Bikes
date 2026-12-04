@@ -423,6 +423,12 @@ export default function BikeForm({ bike, isLoading = false }: BikeFormProps) {
           {bike ? 'Update Bike' : 'Create Bike'}
         </button>
       </div>
+
+      {/* Hidden inputs ensure all schema fields submit properly */}
+      <input type="hidden" {...register('brand')} />
+      <input type="hidden" {...register('imageUrl')} />
+      <input type="hidden" {...register('colors')} />
+      <input type="hidden" {...register('specs')} />
     </form>
   )
 }
