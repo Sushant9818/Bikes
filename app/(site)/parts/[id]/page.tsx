@@ -17,6 +17,7 @@ import { ShoppingCart } from 'lucide-react'
 import { formatNPR } from '@/lib/currency'
 import { getImageUrl } from '@/lib/images'
 import { partDescription } from '@/lib/catalogDescriptions'
+import { PRODUCT_BLUR_DATA_URL } from '@/lib/blur-data-url'
 import type { Part } from '@prisma/client'
 
 export default function PartDetailPage() {
@@ -53,6 +54,8 @@ export default function PartDetailPage() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
                 priority
+                placeholder="blur"
+                blurDataURL={PRODUCT_BLUR_DATA_URL}
               />
             </div>
             <div className="md:w-1/2 p-8">

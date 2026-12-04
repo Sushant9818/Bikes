@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRecentlyViewed } from './RecentlyViewedProvider';
 import { Clock } from 'lucide-react';
+import { PRODUCT_BLUR_DATA_URL } from '@/lib/blur-data-url';
 
 export function RecentlyViewedSection() {
   const { viewedParts } = useRecentlyViewed();
@@ -38,6 +39,8 @@ export function RecentlyViewedSection() {
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-300"
                       priority={false}
+                      placeholder="blur"
+                      blurDataURL={PRODUCT_BLUR_DATA_URL}
                     />
                   </div>
                 )}

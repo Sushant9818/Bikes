@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { formatNPR } from '@/lib/currency'
 import { getImageUrl } from '@/lib/images'
 import { vehicleDescription, vehicleTypeLabel } from '@/lib/catalogDescriptions'
+import { PRODUCT_BLUR_DATA_URL } from '@/lib/blur-data-url'
 import type { Vehicle } from '@prisma/client'
 
 export default function ProductDetailPage() {
@@ -45,6 +46,8 @@ export default function ProductDetailPage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-contain drop-shadow-xl"
               priority
+              placeholder="blur"
+              blurDataURL={PRODUCT_BLUR_DATA_URL}
             />
           </div>
           <div>

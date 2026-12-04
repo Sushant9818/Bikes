@@ -7,6 +7,7 @@ import { Eye, ShoppingCart } from 'lucide-react'
 import { formatNPR } from '@/lib/currency'
 import { getImageUrl, PLACEHOLDER_IMAGE } from '@/lib/images'
 import { vehicleDescription, vehicleTypeLabel, partDescription, partCategoryLabel } from '@/lib/catalogDescriptions'
+import { PRODUCT_BLUR_DATA_URL } from '@/lib/blur-data-url'
 import type { Vehicle, Part } from '@prisma/client'
 
 type ProductItem = Vehicle | Part
@@ -15,12 +16,13 @@ interface ProductCardProps {
   item: ProductItem
   type: 'vehicle' | 'part'
   serialNumber?: number
+  priority?: boolean
   onEdit?: (item: ProductItem) => void
   onDelete?: (item: ProductItem) => void
   onAddToCart?: (item: ProductItem) => void
 }
 
-export default function ProductCard({ item, type, serialNumber, onEdit, onDelete, onAddToCart }: ProductCardProps) {
+export default function ProductCard({ item, type, serialNumber, priority = false, onEdit, onDelete, onAddToCart }: ProductCardProps) {
   const isVehicle = type === 'vehicle'
   const quantity = isVehicle ? (item as Vehicle).quantity ?? 0 : (item as Part).quantity ?? 0
   const isLowStock = quantity <= 5
@@ -51,8 +53,9 @@ export default function ProductCard({ item, type, serialNumber, onEdit, onDelete
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover group-hover:scale-110 transition-transform duration-500"
-          priority={false}
-          onError={() => { window.location.href = '' }}
+          priority={priority}
+          placeholder="blur"
+          blurDataURL={PRODUCT_BLUR_DATA_URL}
         />
         {isLowStock && <Badge variant="destructive" className="absolute bottom-3 left-3 z-10 shadow">Low Stock</Badge>}
       </Link>

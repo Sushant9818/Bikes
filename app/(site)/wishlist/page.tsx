@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { formatNPR } from '@/lib/currency';
 import { Heart, AlertCircle, Loader, Trash2, ShoppingCart } from 'lucide-react';
+import { PRODUCT_BLUR_DATA_URL } from '@/lib/blur-data-url';
 
 interface WishlistItem {
   id: string;
@@ -172,6 +173,8 @@ export default function WishlistPage() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover"
                       priority={false}
+                      placeholder="blur"
+                      blurDataURL={PRODUCT_BLUR_DATA_URL}
                     />
                   </div>
                 )}
