@@ -1,0 +1,72 @@
+name: Lighthouse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * 0'
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js
+        run: npm run build
+
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli@latest
+
+      - name: Run Lighthouse CI
+        run: |
+          lhci autorun \
+            --config=lighthouserc.json \
+            --upload.target=temporary-public-storage \
+            --upload.serverBaseUrl=https://storage.googleapis.com \
+            --upload.token=${{ github.token }}
+        continue-on-error: true
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const resultsFile = './.lighthouseci/results.json';
+            if (fs.existsSync(resultsFile)) {
+              const results = JSON.parse(fs.readFileSync(resultsFile, 'utf8'));
+              const scores = results[0].summary;
+              const comment = `
+              ## 🔦 Lighthouse Results
+              | Metric | Score |
+              |--------|-------|
+              | Performance | ${Math.round(scores.performance * 100)} |
+              | Accessibility | ${Math.round(scores.accessibility * 100)} |
+              | Best Practices | ${Math.round(scores['best-practices'] * 100)} |
+              | SEO | ${Math.round(scores.seo * 100)} |
+              `;
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
