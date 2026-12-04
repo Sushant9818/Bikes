@@ -13,7 +13,7 @@ import Footer from '@/components/Footer'
 import { PartCategoryTabs } from '@/components/CategoryTabs'
 import AddEditModal from '@/components/AddEditModal'
 import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
-import LoadingSpinner from '@/components/LoadingSpinner'
+import SkeletonGrid from '@/components/SkeletonGrid'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -141,7 +141,7 @@ export default function PartsPage() {
           </div>
 
           {loading ? (
-            <LoadingSpinner className="py-24" label="Loading parts..." />
+            <SkeletonGrid cols={4} rows={1} />
           ) : displayList.length === 0 ? (
             <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
               <p className="text-zinc-600 text-lg font-medium dark:text-zinc-400">No parts found</p>
