@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -31,6 +31,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const { totalItems } = useCart()
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   const role = (user?.publicMetadata?.role as string | undefined) ?? 'CLIENT'
 
@@ -43,6 +44,22 @@ export default function Navbar() {
       setSearchQuery('')
     }
   }
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    const firstLink = mobileMenuRef.current?.querySelector('a')
+    firstLink?.focus()
+
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [mobileMenuOpen])
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-zinc-200 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
@@ -151,7 +168,7 @@ export default function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-zinc-200 flex flex-col gap-1 dark:border-zinc-800">
+          <div ref={mobileMenuRef} className="lg:hidden py-4 border-t border-zinc-200 flex flex-col gap-1 dark:border-zinc-800">
             {navItems.map(({ href, label, highlight }) => (
               <Link
                 key={href}
