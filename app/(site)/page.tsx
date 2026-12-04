@@ -36,7 +36,7 @@ export default function HomePage() {
             <SkeletonGrid rows={1} cols={4} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {vehicles.slice(0, 8).map((v) => <ProductCard key={v.id} vehicle={v} />)}
+              {vehicles.slice(0, 8).map((v) => <ProductCard key={v.id} item={v} type="vehicle" />)}
             </div>
           )}
         </div>

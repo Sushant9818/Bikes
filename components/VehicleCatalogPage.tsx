@@ -139,10 +139,11 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
               {displayList.map((v, i) => (
                 <ProductCard
                   key={v.id}
+                  item={v}
+                  type="vehicle"
                   serialNumber={i + 1}
-                  vehicle={v}
-                  onEdit={isAdmin ? openEdit : undefined}
-                  onDelete={isAdmin ? (vehicle) => setDeleteTarget(vehicle) : undefined}
+                  onEdit={isAdmin ? (item) => openEdit(item as Vehicle) : undefined}
+                  onDelete={isAdmin ? (item) => setDeleteTarget(item as Vehicle) : undefined}
                 />
               ))}
             </div>
