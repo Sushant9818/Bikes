@@ -2,12 +2,10 @@
 
 import { useState, useEffect } from 'react'
 import { Suspense } from 'react'
-import { AlertCircle, X, Eye, Trash2 } from 'lucide-react'
+import { AlertCircle, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { AppointmentsTable } from '@/components/admin/AppointmentsTable'
-import { AppointmentsPaymentsDashboard } from '@/components/admin/AppointmentsPaymentsDashboard'
-import { formatNPR } from '@/lib/currency'
 
 interface CancelledAppointment {
   id: number
@@ -20,7 +18,7 @@ interface CancelledAppointment {
 }
 
 export default function AppointmentsPage() {
-  const [activeTab, setActiveTab] = useState<'list' | 'payments' | 'cancelled'>('list')
+  const [activeTab, setActiveTab] = useState<'list' | 'cancelled'>('list')
   const [cancelledAppointments, setCancelledAppointments] = useState<CancelledAppointment[]>([])
   const [filteredCancelled, setFilteredCancelled] = useState<CancelledAppointment[]>([])
   const [loadingCancelled, setLoadingCancelled] = useState(false)
@@ -65,7 +63,7 @@ export default function AppointmentsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Appointments</h1>
-        <p className="text-zinc-600 dark:text-zinc-300">Manage service appointments, payments, and cancellations</p>
+        <p className="text-zinc-600 dark:text-zinc-300">Manage service appointments and cancellations</p>
       </div>
 
       <div className="flex gap-2 border-b border-zinc-200 dark:border-zinc-700 overflow-x-auto">
@@ -78,16 +76,6 @@ export default function AppointmentsPage() {
           }`}
         >
           Appointments List
-        </button>
-        <button
-          onClick={() => setActiveTab('payments')}
-          className={`px-4 py-2 font-medium text-sm border-b-2 transition-colors whitespace-nowrap ${
-            activeTab === 'payments'
-              ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-500'
-              : 'border-transparent text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-300'
-          }`}
-        >
-          Payment Records
         </button>
         <button
           onClick={() => setActiveTab('cancelled')}
@@ -104,12 +92,6 @@ export default function AppointmentsPage() {
       {activeTab === 'list' && (
         <Suspense fallback={<div>Loading appointments...</div>}>
           <AppointmentsTable />
-        </Suspense>
-      )}
-
-      {activeTab === 'payments' && (
-        <Suspense fallback={<div>Loading payment records...</div>}>
-          <AppointmentsPaymentsDashboard />
         </Suspense>
       )}
 
