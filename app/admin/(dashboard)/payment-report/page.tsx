@@ -111,10 +111,14 @@ export default function PaymentReportPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
           <p className="text-sm text-zinc-600 dark:text-zinc-300">Total Paid</p>
           <p className="text-2xl font-bold text-green-600 dark:text-green-400">Rs {totalAmount.toLocaleString()}</p>
+        </div>
+        <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">Transactions</p>
+          <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{filteredPayments.length}</p>
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
           <p className="text-sm text-zinc-600 dark:text-zinc-300">Appointment Payment</p>
@@ -122,7 +126,7 @@ export default function PaymentReportPage() {
         </div>
         <div className="bg-white dark:bg-zinc-900 rounded-lg p-4 border border-zinc-200 dark:border-zinc-800">
           <p className="text-sm text-zinc-600 dark:text-zinc-300">Walk-In Payment</p>
-          <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">Rs {walkInTotal.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">Rs {walkInTotal.toLocaleString()}</p>
         </div>
       </div>
 
