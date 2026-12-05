@@ -123,7 +123,7 @@ export default function Navbar() {
                     <div className="w-8 h-8 rounded-full bg-[#C70010] flex items-center justify-center">
                       <UserIcon className="w-4 h-4 text-white" />
                     </div>
-                    <span className="hidden sm:inline font-medium">{user?.username ?? user?.primaryEmailAddress?.emailAddress}</span>
+                    <span className="hidden sm:inline font-medium">{user?.fullName ?? user?.username ?? user?.primaryEmailAddress?.emailAddress}</span>
                     <Badge variant="secondary" className="hidden sm:inline-flex text-xs">{role}</Badge>
                   </Button>
                 </DropdownMenuTrigger>
