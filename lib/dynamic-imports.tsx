@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import React from 'react'
 
 const LoadingSpinner = () => (
   <div className="animate-pulse h-screen bg-zinc-100 dark:bg-zinc-900" />
@@ -11,8 +12,8 @@ export const DynamicAdmin = {
   }),
 }
 
-export function useDynamicImport<T>(
-  importFn: () => Promise<{ default: T }>,
+export function useDynamicImport(
+  importFn: () => Promise<{ default: React.ComponentType<any> }>,
   options?: { ssr?: boolean; loading?: () => React.ReactNode }
 ) {
   return dynamic(() => importFn(), {
