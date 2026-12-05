@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { AlertCircle, Check, X } from 'lucide-react'
+import { AlertCircle, Check, X, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -23,6 +23,12 @@ interface PaymentRecord {
   createdAt: string
 }
 
+interface ConfirmDialog {
+  show: boolean
+  appointmentId: number | null
+  clientName: string
+}
+
 export default function AppointmentsPaymentsDashboard() {
   const [appointments, setAppointments] = useState<PaymentRecord[]>([])
   const [filteredAppointments, setFilteredAppointments] = useState<PaymentRecord[]>([])
@@ -30,6 +36,8 @@ export default function AppointmentsPaymentsDashboard() {
   const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
+  const [deleting, setDeleting] = useState<number | null>(null)
+  const [confirmDialog, setConfirmDialog] = useState<ConfirmDialog>({ show: false, appointmentId: null, clientName: '' })
 
   useEffect(() => {
     fetchAppointments()
@@ -96,6 +104,35 @@ export default function AppointmentsPaymentsDashboard() {
 
   const getPaidCount = () => {
     return filteredAppointments.filter((apt) => !!parsePaymentInfo(apt.serviceNotes)).length
+  }
+
+  const handleRemovePayment = async (appointmentId: number) => {
+    setDeleting(appointmentId)
+    setError('')
+    try {
+      const res = await fetch(`/api/admin/appointments/${appointmentId}/remove-payment`, {
+        method: 'DELETE',
+      })
+      if (!res.ok) throw new Error('Failed to remove payment')
+
+      // Update local state
+      setAppointments(appointments.map(apt =>
+        apt.id === appointmentId ? { ...apt, serviceNotes: null } : apt
+      ))
+      setConfirmDialog({ show: false, appointmentId: null, clientName: '' })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to remove payment')
+    } finally {
+      setDeleting(null)
+    }
+  }
+
+  const openConfirmDialog = (appointmentId: number, clientName: string) => {
+    setConfirmDialog({ show: true, appointmentId, clientName })
+  }
+
+  const closeConfirmDialog = () => {
+    setConfirmDialog({ show: false, appointmentId: null, clientName: '' })
   }
 
   if (loading) {
@@ -195,12 +232,15 @@ export default function AppointmentsPaymentsDashboard() {
               <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Date
               </th>
+              <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Action
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {filteredAppointments.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
+                <td colSpan={8} className="px-6 py-4 text-center text-zinc-600 dark:text-zinc-300">
                   No appointments found
                 </td>
               </tr>
@@ -239,6 +279,20 @@ export default function AppointmentsPaymentsDashboard() {
                         ? new Date(payment.paidDate).toLocaleDateString()
                         : new Date(apt.createdAt).toLocaleDateString()}
                     </td>
+                    <td className="px-6 py-4 text-sm">
+                      {isPaid ? (
+                        <button
+                          onClick={() => openConfirmDialog(apt.id, apt.clientUsername)}
+                          disabled={deleting === apt.id}
+                          className="p-2 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 rounded transition-colors disabled:opacity-50"
+                          aria-label="Remove payment"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      ) : (
+                        <span className="text-zinc-400 dark:text-zinc-600">—</span>
+                      )}
+                    </td>
                   </tr>
                 )
               })
@@ -246,6 +300,42 @@ export default function AppointmentsPaymentsDashboard() {
           </tbody>
         </table>
       </div>
+
+      {/* Confirmation Dialog */}
+      {confirmDialog.show && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-lg max-w-sm mx-4">
+            <div className="p-6">
+              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                Remove Payment Record
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-300 mb-6">
+                Are you sure you want to remove the payment record for <strong>{confirmDialog.clientName}</strong>? This action cannot be undone.
+              </p>
+              <div className="flex gap-3 justify-end">
+                <Button
+                  variant="outline"
+                  onClick={closeConfirmDialog}
+                  disabled={deleting === confirmDialog.appointmentId}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    if (confirmDialog.appointmentId !== null) {
+                      handleRemovePayment(confirmDialog.appointmentId)
+                    }
+                  }}
+                  disabled={deleting === confirmDialog.appointmentId}
+                >
+                  {deleting === confirmDialog.appointmentId ? 'Removing...' : 'Remove'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
