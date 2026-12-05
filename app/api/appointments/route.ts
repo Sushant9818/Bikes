@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     const appointment = await prisma.appointment.create({
       data: {
         userId: user.id,
-        clientUsername: user.username,
+        clientUsername: user.fullName || user.username,
         bikeModel: data.bikeModel,
         bikeYear: data.bikeYear ?? null,
         registrationNumber: data.registrationNumber ?? null,
