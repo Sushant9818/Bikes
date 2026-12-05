@@ -4,7 +4,15 @@ import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { ArrowLeft, AlertCircle, CheckCircle, Clock, PlayCircle } from 'lucide-react'
+import { formatNPR } from '@/lib/currency'
 
 interface WalkIn {
   id: number
@@ -26,8 +34,10 @@ export default function WalkInDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [updating, setUpdating] = useState(false)
+  const [showPaymentDialog, setShowPaymentDialog] = useState(false)
   const [paidAmount, setPaidAmount] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('CASH')
+  const [paymentError, setPaymentError] = useState('')
 
   useEffect(() => {
     fetchWalkin()
@@ -50,6 +60,18 @@ export default function WalkInDetailPage() {
 
   const handleUpdateStatus = async (newStatus: string) => {
     if (!walkin) return
+
+    // Show payment dialog before completing
+    if (newStatus === 'COMPLETED') {
+      setShowPaymentDialog(true)
+      return
+    }
+
+    // For other transitions, proceed normally
+    await updateWalkInStatus(newStatus)
+  }
+
+  const updateWalkInStatus = async (newStatus: string) => {
     setUpdating(true)
     setError('')
     try {
@@ -61,7 +83,7 @@ export default function WalkInDetailPage() {
       if (!res.ok) throw new Error('Failed to update status')
 
       if (newStatus === 'COMPLETED') {
-        await fetch(`/api/admin/walk-ins/${id}/notify`, { method: 'POST' })
+        await fetch(`/api/admin/walk-ins/${id}/notify`, { method: 'POST' }).catch(() => {})
       }
 
       await fetchWalkin()
@@ -72,29 +94,42 @@ export default function WalkInDetailPage() {
     }
   }
 
-  const handleRecordPayment = async () => {
-    if (!walkin || !paidAmount) {
-      setError('Please enter paid amount')
+  const handleCompleteWithPayment = async () => {
+    if (!paidAmount) {
+      setPaymentError('Please enter amount paid')
       return
     }
 
+    const amount = parseFloat(paidAmount)
+    if (isNaN(amount) || amount <= 0) {
+      setPaymentError('Please enter valid amount')
+      return
+    }
+
+    setPaymentError('')
     setUpdating(true)
-    setError('')
+
     try {
       const res = await fetch(`/api/admin/walk-ins/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          paidAmount: parseFloat(paidAmount),
+          status: 'COMPLETED',
+          paidAmount: amount,
           paymentMethod,
           paidDate: new Date().toISOString(),
         }),
       })
-      if (!res.ok) throw new Error('Failed to record payment')
+
+      if (!res.ok) throw new Error('Failed to complete walk-in')
+
+      await fetch(`/api/admin/walk-ins/${id}/notify`, { method: 'POST' }).catch(() => {})
+
+      setShowPaymentDialog(false)
       await fetchWalkin()
-      setPaidAmount('')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to record payment')
+      const errorMsg = err instanceof Error ? err.message : 'Failed to complete walk-in'
+      setPaymentError(errorMsg)
     } finally {
       setUpdating(false)
     }
@@ -217,7 +252,7 @@ export default function WalkInDetailPage() {
                 disabled={updating}
                 className="w-full bg-green-600 hover:bg-green-700 text-white"
               >
-                Mark Completed
+                Mark Completed & Record Payment
               </Button>
             )}
           </div>
@@ -230,43 +265,95 @@ export default function WalkInDetailPage() {
 
         {paymentInfo && (
           <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <p className="text-sm font-semibold text-green-700 dark:text-green-400">Amount: Rs {paymentInfo.paidAmount}</p>
-            <p className="text-sm text-green-600 dark:text-green-500">Method: {paymentInfo.paymentMethod}</p>
-            <p className="text-xs text-green-600 dark:text-green-500 mt-2">
-              Paid: {new Date(paymentInfo.paidDate).toLocaleString()}
-            </p>
+            <p className="text-sm text-green-600 dark:text-green-400">Amount Paid</p>
+            <p className="text-lg font-semibold text-green-700 dark:text-green-300">{formatNPR(paymentInfo.paidAmount)}</p>
+            <div>
+              <p className="text-sm text-green-600 dark:text-green-400">Payment Method</p>
+              <p className="font-medium text-green-700 dark:text-green-300">{paymentInfo.paymentMethod}</p>
+            </div>
+            <div>
+              <p className="text-sm text-green-600 dark:text-green-400">Payment Date</p>
+              <p className="font-medium text-green-700 dark:text-green-300">{new Date(paymentInfo.paidDate).toLocaleString()}</p>
+            </div>
           </div>
         )}
 
-        {!paymentInfo && (
-          <div className="space-y-3">
-            <Input
-              placeholder="Amount (Rs)"
-              type="number"
-              value={paidAmount}
-              onChange={(e) => setPaidAmount(e.target.value)}
-            />
-            <select
-              value={paymentMethod}
-              onChange={(e) => setPaymentMethod(e.target.value)}
-              className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-600 rounded-lg bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100"
-            >
-              <option value="CASH">Cash</option>
-              <option value="CARD">Card</option>
-              <option value="UPI">UPI</option>
-              <option value="ESEWA">Esewa</option>
-              <option value="KHALTI">Khalti</option>
-            </select>
-            <Button
-              onClick={handleRecordPayment}
-              disabled={updating}
-              className="w-full bg-green-600 hover:bg-green-700 text-white"
-            >
-              {updating ? 'Recording...' : 'Record Payment'}
-            </Button>
-          </div>
+        {!paymentInfo && walkin.status === 'COMPLETED' && (
+          <p className="text-sm text-zinc-600 dark:text-zinc-300">No payment recorded for this walk-in.</p>
         )}
       </div>
+
+      {/* Payment Dialog */}
+      {showPaymentDialog && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-lg max-w-sm w-full p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+              Complete Walk-In & Record Payment
+            </h3>
+
+            {paymentError && (
+              <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-red-700 dark:text-red-400">{paymentError}</p>
+              </div>
+            )}
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2">
+                  Payment Method
+                </label>
+                <Select value={paymentMethod} onValueChange={setPaymentMethod}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select payment method" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="CASH">Cash</SelectItem>
+                    <SelectItem value="CARD">Card</SelectItem>
+                    <SelectItem value="ESEWA">eSewa</SelectItem>
+                    <SelectItem value="KHALTI">Khalti</SelectItem>
+                    <SelectItem value="BANK_TRANSFER">Bank Transfer</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2">
+                  Amount Paid (Rs)
+                </label>
+                <Input
+                  type="number"
+                  placeholder="Enter amount"
+                  value={paidAmount}
+                  onChange={(e) => setPaidAmount(e.target.value)}
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setShowPaymentDialog(false)
+                  setPaymentError('')
+                }}
+                disabled={updating}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleCompleteWithPayment}
+                disabled={updating}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+              >
+                {updating ? 'Completing...' : 'Complete & Save'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

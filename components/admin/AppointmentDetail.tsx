@@ -4,6 +4,14 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { AlertCircle, Clock, PlayCircle, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import type { Appointment, AppointmentService } from '@prisma/client'
 import { formatNPR } from '@/lib/currency'
 
@@ -13,7 +21,6 @@ interface AppointmentDetailProps {
   }
 }
 
-// Workflow steps use database status values but display as "Scheduled" not "Approved"
 const workflowSteps = ['APPROVED', 'IN_PROGRESS', 'COMPLETED'] as const
 const stepLabels: Record<string, string> = {
   APPROVED: 'Scheduled',
@@ -42,21 +49,101 @@ const stepColors: Record<string, string> = {
   COMPLETED: 'bg-green-600 dark:bg-green-500',
 }
 
+const parsePaymentInfo = (serviceNotes: string | null) => {
+  if (!serviceNotes || !serviceNotes.startsWith('PAYMENT_RECORD:')) {
+    return null
+  }
+  try {
+    const json = serviceNotes.replace('PAYMENT_RECORD: ', '')
+    return JSON.parse(json)
+  } catch {
+    return null
+  }
+}
+
 export default function AppointmentDetail({ appointment }: AppointmentDetailProps) {
   const router = useRouter()
   const [error, setError] = useState('')
   const [isUpdating, setIsUpdating] = useState(false)
+  const [showPaymentDialog, setShowPaymentDialog] = useState(false)
+  const [paymentMethod, setPaymentMethod] = useState('CASH')
+  const [paidAmount, setPaidAmount] = useState(appointment.estimatedCost?.toString() || '')
+  const [paymentError, setPaymentError] = useState('')
 
-  // Only show workflow UI for appointments in the workflow
   const isInWorkflow = workflowSteps.includes(appointment.status as typeof workflowSteps[number])
   const currentStepIndex = workflowSteps.indexOf(appointment.status as typeof workflowSteps[number])
   const canMoveNext = currentStepIndex !== -1 && currentStepIndex < workflowSteps.length - 1
   const nextStatus = canMoveNext ? workflowSteps[currentStepIndex + 1] : null
   const isCompleted = appointment.status === 'COMPLETED'
+  const paymentInfo = parsePaymentInfo(appointment.serviceNotes)
 
   const handleMoveNext = async () => {
     if (!nextStatus) return
 
+    // Show payment dialog before completing
+    if (nextStatus === 'COMPLETED') {
+      setShowPaymentDialog(true)
+      return
+    }
+
+    // For other transitions, proceed normally
+    await updateAppointmentStatus(nextStatus)
+  }
+
+  const handleCompleteWithPayment = async () => {
+    if (!paidAmount) {
+      setPaymentError('Please enter amount paid')
+      return
+    }
+
+    const amount = parseFloat(paidAmount)
+    if (isNaN(amount) || amount <= 0) {
+      setPaymentError('Please enter valid amount')
+      return
+    }
+
+    setPaymentError('')
+    setIsUpdating(true)
+
+    try {
+      const paymentData = {
+        paidAmount: amount,
+        paidDate: new Date().toISOString(),
+        paymentMethod,
+      }
+
+      const response = await fetch(`/api/admin/appointments/${appointment.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: 'COMPLETED',
+          paidAmount: amount,
+          paidDate: paymentData.paidDate,
+          paymentMethod,
+        }),
+      })
+
+      if (!response.ok) {
+        const data = await response.json()
+        throw new Error(data.message || 'Failed to complete appointment')
+      }
+
+      // Send notification
+      await fetch(`/api/admin/appointments/${appointment.id}/notify`, {
+        method: 'POST',
+      }).catch(() => console.error('Failed to send notification'))
+
+      setShowPaymentDialog(false)
+      router.refresh()
+    } catch (err) {
+      const errorMsg = err instanceof Error ? err.message : 'Failed to complete appointment'
+      setPaymentError(errorMsg)
+    } finally {
+      setIsUpdating(false)
+    }
+  }
+
+  const updateAppointmentStatus = async (newStatus: string) => {
     setIsUpdating(true)
     setError('')
 
@@ -64,18 +151,12 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
       const response = await fetch(`/api/admin/appointments/${appointment.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: nextStatus }),
+        body: JSON.stringify({ status: newStatus }),
       })
 
       if (!response.ok) {
         const data = await response.json()
         throw new Error(data.message || 'Failed to update status')
-      }
-
-      if (nextStatus === 'COMPLETED') {
-        await fetch(`/api/admin/appointments/${appointment.id}/notify`, {
-          method: 'POST',
-        }).catch(() => console.error('Failed to send notification'))
       }
 
       router.refresh()
@@ -147,6 +228,29 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
             </div>
           </div>
 
+          {/* Payment Section */}
+          {paymentInfo && (
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Payment Info</h2>
+              <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg space-y-3">
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Amount Paid</p>
+                  <p className="text-lg font-semibold text-green-700 dark:text-green-300">{formatNPR(paymentInfo.paidAmount)}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Payment Method</p>
+                  <p className="font-medium text-green-700 dark:text-green-300">{paymentInfo.paymentMethod}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Payment Date</p>
+                  <p className="font-medium text-green-700 dark:text-green-300">
+                    {new Date(paymentInfo.paidDate).toLocaleString()}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Status Workflow Section */}
           {isInWorkflow && (
             <>
@@ -171,7 +275,6 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                       const isCurrent = index === currentStepIndex
                       return (
                         <div key={step} className="flex items-center gap-3 flex-1">
-                          {/* Step Circle */}
                           <div
                             className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold flex-shrink-0 ${
                               isCompleted || isCurrent
@@ -186,7 +289,6 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                             {index + 1}
                           </div>
 
-                          {/* Step Label */}
                           <div className="flex-1">
                             <p className={`text-sm font-medium ${
                               isCompleted || isCurrent
@@ -197,7 +299,6 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
                             </p>
                           </div>
 
-                          {/* Connecting Line */}
                           {index < workflowSteps.length - 1 && (
                             <div
                               className={`h-1 flex-shrink-0 ${
@@ -246,6 +347,78 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
           )}
         </div>
       </div>
+
+      {/* Payment Dialog */}
+      {showPaymentDialog && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-lg max-w-sm w-full p-6 space-y-4">
+            <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+              Complete Appointment & Record Payment
+            </h3>
+
+            {paymentError && (
+              <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                <p className="text-sm text-red-700 dark:text-red-400">{paymentError}</p>
+              </div>
+            )}
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2">
+                  Payment Method
+                </label>
+                <Select value={paymentMethod} onValueChange={setPaymentMethod}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select payment method" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="CASH">Cash</SelectItem>
+                    <SelectItem value="CARD">Card</SelectItem>
+                    <SelectItem value="ESEWA">eSewa</SelectItem>
+                    <SelectItem value="KHALTI">Khalti</SelectItem>
+                    <SelectItem value="BANK_TRANSFER">Bank Transfer</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-100 mb-2">
+                  Amount Paid (Rs)
+                </label>
+                <Input
+                  type="number"
+                  placeholder="Enter amount"
+                  value={paidAmount}
+                  onChange={(e) => setPaidAmount(e.target.value)}
+                  min="0"
+                  step="0.01"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-700">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setShowPaymentDialog(false)
+                  setPaymentError('')
+                }}
+                disabled={isUpdating}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleCompleteWithPayment}
+                disabled={isUpdating}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+              >
+                {isUpdating ? 'Completing...' : 'Complete & Save'}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

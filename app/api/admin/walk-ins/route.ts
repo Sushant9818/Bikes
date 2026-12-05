@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
         phoneNumber,
         bikeModel,
         description,
-        preferredDate: scheduledDate || new Date().toISOString(),
+        preferredDate: scheduledDate ? new Date(scheduledDate) : undefined,
         preferredTime: scheduledTime || '09:00 AM',
         status: 'SCHEDULED',
         serviceNotes: `EMAIL: ${email}`,

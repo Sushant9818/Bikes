@@ -78,6 +78,7 @@ export function AppointmentsTable() {
         header: 'Status',
         cell: (info) => {
           const status = info.getValue()
+          const appointment = info.row.original
           const colors: Record<string, string> = {
             PENDING: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300',
             APPROVED: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300',
@@ -85,9 +86,21 @@ export function AppointmentsTable() {
             COMPLETED: 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
             CANCELLED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
           }
+
+          let displayText = status
+          if (status === 'COMPLETED' && appointment.serviceNotes?.includes('PAYMENT_RECORD:')) {
+            try {
+              const json = appointment.serviceNotes.split('PAYMENT_RECORD: ')[1]
+              const payment = JSON.parse(json)
+              displayText = `Paid - Rs ${payment.paidAmount} - ${payment.paymentMethod}`
+            } catch {
+              displayText = status
+            }
+          }
+
           return (
             <span className={`px-2 py-2 rounded text-xs font-medium ${colors[status]}`}>
-              {status}
+              {displayText}
             </span>
           )
         },
