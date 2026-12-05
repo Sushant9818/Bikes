@@ -2,6 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { handleApiError } from '@/lib/api-error'
 
+const parsePaymentInfo = (serviceNotes: string | null) => {
+  if (!serviceNotes || !serviceNotes.startsWith('PAYMENT_RECORD:')) {
+    return null
+  }
+  try {
+    const json = serviceNotes.replace('PAYMENT_RECORD: ', '')
+    return JSON.parse(json)
+  } catch {
+    return null
+  }
+}
+
 export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url)
@@ -13,44 +25,74 @@ export async function GET(req: NextRequest) {
       const walkInPayments = await prisma.walkIn.findMany({
         where: {
           status: 'COMPLETED',
-          paidAmount: { not: null },
-          paidDate: { not: null },
         },
-        orderBy: { paidDate: 'desc' },
+        orderBy: { createdAt: 'desc' },
         select: {
           id: true,
           clientUsername: true,
           phoneNumber: true,
           bikeModel: true,
-          paidAmount: true,
-          paymentMethod: true,
-          paidDate: true,
+          serviceNotes: true,
           createdAt: true,
         },
       })
-      payments = [...payments, ...walkInPayments.map(p => ({ ...p, source: 'walk-in' }))]
+      
+      const walkinWithPayments = walkInPayments
+        .map(p => {
+          const paymentInfo = parsePaymentInfo(p.serviceNotes)
+          if (!paymentInfo) return null
+          return {
+            id: p.id,
+            clientUsername: p.clientUsername,
+            phoneNumber: p.phoneNumber,
+            bikeModel: p.bikeModel,
+            paidAmount: paymentInfo.paidAmount,
+            paymentMethod: paymentInfo.paymentMethod,
+            paidDate: paymentInfo.paidDate,
+            createdAt: p.createdAt,
+            source: 'walk-in',
+          }
+        })
+        .filter(Boolean)
+      
+      payments = [...payments, ...walkinWithPayments]
     }
 
     if (source === 'appointment' || source === 'all') {
       const appointmentPayments = await prisma.appointment.findMany({
         where: {
           status: 'COMPLETED',
-          paidAmount: { not: null },
-          paidDate: { not: null },
         },
-        orderBy: { paidDate: 'desc' },
+        orderBy: { createdAt: 'desc' },
         select: {
           id: true,
           clientUsername: true,
           phoneNumber: true,
           bikeModel: true,
-          paidAmount: true,
-          paymentMethod: true,
-          paidDate: true,
+          serviceNotes: true,
           createdAt: true,
         },
       })
-      payments = [...payments, ...appointmentPayments.map(p => ({ ...p, source: 'appointment' }))]
+      
+      const appointmentsWithPayments = appointmentPayments
+        .map(p => {
+          const paymentInfo = parsePaymentInfo(p.serviceNotes)
+          if (!paymentInfo) return null
+          return {
+            id: p.id,
+            clientUsername: p.clientUsername,
+            phoneNumber: p.phoneNumber || '',
+            bikeModel: p.bikeModel,
+            paidAmount: paymentInfo.paidAmount,
+            paymentMethod: paymentInfo.paymentMethod,
+            paidDate: paymentInfo.paidDate,
+            createdAt: p.createdAt,
+            source: 'appointment',
+          }
+        })
+        .filter(Boolean)
+      
+      payments = [...payments, ...appointmentsWithPayments]
     }
 
     payments.sort((a, b) => new Date(b.paidDate).getTime() - new Date(a.paidDate).getTime())
