@@ -49,7 +49,7 @@ export function RecentlyViewedSection() {
                     {part.partName}
                   </h3>
                   <p className="text-blue-600 dark:text-blue-400 font-bold text-sm mt-2">
-                    ₹{part.price.toFixed(0)}
+                    Rs {part.price.toFixed(0)}
                   </p>
                 </div>
               </div>
