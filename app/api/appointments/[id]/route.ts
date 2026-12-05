@@ -12,7 +12,7 @@ export async function GET(_req: NextRequest, { params }: Params) {
     const { id } = await params
     const appointment = await prisma.appointment.findUnique({ where: { id: Number(id) }, include: { services: true } })
     if (!appointment) throw new ApiError(404, 'Appointment not found')
-    if (user.role !== 'ADMIN' && appointment.clientUsername !== user.username) throw new ApiError(403, 'Access denied')
+    if (user.role !== 'ADMIN' && appointment.userId !== user.id) throw new ApiError(403, 'Access denied')
     return NextResponse.json(toAppointmentDto(appointment))
   } catch (err) {
     return handleApiError(err)
