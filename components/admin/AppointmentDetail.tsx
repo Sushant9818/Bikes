@@ -49,6 +49,18 @@ const stepColors: Record<string, string> = {
   COMPLETED: 'bg-green-600 dark:bg-green-500',
 }
 
+const parsePaymentInfo = (serviceNotes: string | null) => {
+  if (!serviceNotes || !serviceNotes.startsWith('PAYMENT_RECORD:')) {
+    return null
+  }
+  try {
+    const json = serviceNotes.replace('PAYMENT_RECORD: ', '')
+    return JSON.parse(json)
+  } catch {
+    return null
+  }
+}
+
 export default function AppointmentDetail({ appointment }: AppointmentDetailProps) {
   const router = useRouter()
   const [error, setError] = useState('')
@@ -63,6 +75,7 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
   const canMoveNext = currentStepIndex !== -1 && currentStepIndex < workflowSteps.length - 1
   const nextStatus = canMoveNext ? workflowSteps[currentStepIndex + 1] : null
   const isCompleted = appointment.status === 'COMPLETED'
+  const paymentInfo = parsePaymentInfo(appointment.serviceNotes)
 
   const handleMoveNext = async () => {
     if (!nextStatus) return
@@ -214,6 +227,29 @@ export default function AppointmentDetail({ appointment }: AppointmentDetailProp
               </div>
             </div>
           </div>
+
+          {/* Payment Section */}
+          {paymentInfo && (
+            <div className="border-t border-zinc-200 dark:border-zinc-800 pt-6">
+              <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Payment Info</h2>
+              <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg space-y-3">
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Amount Paid</p>
+                  <p className="text-lg font-semibold text-green-700 dark:text-green-300">{formatNPR(paymentInfo.paidAmount)}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Payment Method</p>
+                  <p className="font-medium text-green-700 dark:text-green-300">{paymentInfo.paymentMethod}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-green-600 dark:text-green-400">Payment Date</p>
+                  <p className="font-medium text-green-700 dark:text-green-300">
+                    {new Date(paymentInfo.paidDate).toLocaleString()}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Status Workflow Section */}
           {isInWorkflow && (
