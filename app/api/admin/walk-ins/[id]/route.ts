@@ -33,9 +33,12 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
 
     if (paidAmount !== undefined || paymentMethod !== undefined || paidDate !== undefined) {
-      updateData.paidAmount = paidAmount || null
-      updateData.paymentMethod = paymentMethod || null
-      updateData.paidDate = paidDate || new Date()
+      const paymentRecord = {
+        paidAmount: paidAmount || 0,
+        paymentMethod: paymentMethod || 'CASH',
+        paidDate: paidDate || new Date().toISOString(),
+      }
+      updateData.serviceNotes = `PAYMENT_RECORD: ${JSON.stringify(paymentRecord)}`
     }
 
     const walkIn = await prisma.walkIn.update({
