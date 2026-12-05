@@ -121,7 +121,7 @@ export default function RecommendationsSection() {
                   {/* Price */}
                   <div className="mt-auto">
                     <div className="text-lg font-bold text-blue-600 dark:text-blue-400">
-                      ₹{part.price.toFixed(2)}
+                      Rs {part.price.toFixed(2)}
                     </div>
                   </div>
                 </div>

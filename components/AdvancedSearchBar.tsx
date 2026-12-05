@@ -112,7 +112,7 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
           {/* Min Price */}
           <div>
             <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
-              Min Price (₹)
+              Min Price (Rs)
             </label>
             <Input
               type="number"
@@ -126,7 +126,7 @@ export default function AdvancedSearchBar({ onSearch, partTypes }: AdvancedSearc
           {/* Max Price */}
           <div>
             <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300 block mb-2">
-              Max Price (₹)
+              Max Price (Rs)
             </label>
             <Input
               type="number"

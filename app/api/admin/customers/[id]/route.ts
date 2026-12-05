@@ -68,6 +68,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         ...(validated.name && { fullName: validated.name }),
         ...(validated.email && { email: validated.email }),
         ...(validated.phone !== undefined && { phoneNumber: validated.phone }),
+        ...(validated.username && { username: validated.username }),
       },
     })
 
