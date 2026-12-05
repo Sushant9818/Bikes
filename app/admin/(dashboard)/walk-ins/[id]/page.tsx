@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { ArrowLeft, AlertCircle, CheckCircle, Clock, PlayCircle } from 'lucide-react'
+import { formatNPR } from '@/lib/currency'
 
 interface WalkIn {
   id: number
@@ -264,11 +265,16 @@ export default function WalkInDetailPage() {
 
         {paymentInfo && (
           <div className="p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-            <p className="text-sm font-semibold text-green-700 dark:text-green-400">Amount: Rs {paymentInfo.paidAmount}</p>
-            <p className="text-sm text-green-600 dark:text-green-500">Method: {paymentInfo.paymentMethod}</p>
-            <p className="text-xs text-green-600 dark:text-green-500 mt-2">
-              Paid: {new Date(paymentInfo.paidDate).toLocaleString()}
-            </p>
+            <p className="text-sm text-green-600 dark:text-green-400">Amount Paid</p>
+            <p className="text-lg font-semibold text-green-700 dark:text-green-300">{formatNPR(paymentInfo.paidAmount)}</p>
+            <div>
+              <p className="text-sm text-green-600 dark:text-green-400">Payment Method</p>
+              <p className="font-medium text-green-700 dark:text-green-300">{paymentInfo.paymentMethod}</p>
+            </div>
+            <div>
+              <p className="text-sm text-green-600 dark:text-green-400">Payment Date</p>
+              <p className="font-medium text-green-700 dark:text-green-300">{new Date(paymentInfo.paidDate).toLocaleString()}</p>
+            </div>
           </div>
         )}
 
