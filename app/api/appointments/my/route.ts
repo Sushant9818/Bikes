@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const user = await requireUser()
     const appointments = await prisma.appointment.findMany({
-      where: { clientUsername: user.username },
+      where: { userId: user.id },
       include: { services: true },
       orderBy: { createdAt: 'desc' },
     })
