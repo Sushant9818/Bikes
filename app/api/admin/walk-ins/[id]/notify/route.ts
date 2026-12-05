@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { handleApiError } from '@/lib/api-error'
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       customerEmail = walkIn.serviceNotes.replace('EMAIL: ', '')
     }
 
-    if (customerEmail && customerEmail.includes('@')) {
+    if (customerEmail && customerEmail.includes('@') && resend) {
       await resend.emails.send({
         from: 'Suzuki Bike <noreply@suzukibike.com>',
         to: customerEmail,
