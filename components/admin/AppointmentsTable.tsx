@@ -87,7 +87,7 @@ export function AppointmentsTable() {
             CANCELLED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300',
           }
 
-          let displayText = status
+          let displayText: string = status
           if (status === 'COMPLETED' && appointment.serviceNotes?.includes('PAYMENT_RECORD:')) {
             try {
               const json = appointment.serviceNotes.split('PAYMENT_RECORD: ')[1]
