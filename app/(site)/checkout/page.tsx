@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useUser } from '@clerk/nextjs'
 import { loadStripe } from '@stripe/stripe-js'
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js'
 import { useCart } from '@/cart/CartContext'
@@ -68,6 +69,7 @@ function PaymentForm({ totalAmount, onSuccess }: { totalAmount: number; onSucces
 
 export default function CheckoutPage() {
   const router = useRouter()
+  const { user } = useUser()
   const { items, totalAmount, clearCart } = useCart()
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -84,7 +86,18 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     setMounted(true)
-  }, [])
+    if (user) {
+      const fullName = user.fullName || `${user.firstName || ''} ${user.lastName || ''}`.trim()
+      const phone = (user.publicMetadata?.phone as string) || ''
+      const email = user.primaryEmailAddress?.emailAddress || ''
+      setFormData(prev => ({
+        ...prev,
+        customerName: fullName,
+        phone,
+        email,
+      }))
+    }
+  }, [user])
 
   useEffect(() => {
     let active = true
