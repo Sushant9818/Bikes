@@ -22,7 +22,9 @@ export async function GET(req: NextRequest) {
 
     const skip = (page - 1) * pageSize
 
-    const where: any = {}
+    const where: any = {
+      role: 'USER'
+    }
 
     if (search) {
       where.OR = [
