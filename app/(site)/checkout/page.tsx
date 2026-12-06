@@ -17,7 +17,7 @@ import { formatNPR } from '@/lib/currency'
 import StoreSelector from '@/components/checkout/StoreSelector'
 import TimeSlotSelector from '@/components/checkout/TimeSlotSelector'
 import CouponInput from '@/components/checkout/CouponInput'
-import { CreditCard, Wallet, Truck } from 'lucide-react'
+import { CreditCard, Wallet, Truck, ChevronRight, Check } from 'lucide-react'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? 'pk_test_placeholder')
 
@@ -277,11 +277,50 @@ export default function CheckoutPage() {
     )
   }
 
+  const steps = [
+    { id: 'form', label: 'Shipping', title: 'Shipping Information' },
+    { id: 'payment-method', label: 'Payment', title: 'Select Payment Method' },
+    { id: 'payment', label: 'Confirm', title: 'Pay with Card' },
+  ]
+  const currentStepIndex = steps.findIndex(s => s.id === step)
+  const isStepComplete = (stepId: string) => {
+    const stepIndex = steps.findIndex(s => s.id === stepId)
+    return stepIndex < currentStepIndex
+  }
+
   return (
     <>
-      <div className="py-12 px-4 sm:px-6 lg:px-8">
+      <div className="py-8 px-4 sm:px-6 lg:px-8 bg-white border-b border-zinc-200 dark:bg-zinc-950 dark:border-zinc-800">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-3xl font-bold text-zinc-900 mb-8 dark:text-zinc-100">Checkout</h1>
+
+          <div className="flex items-center gap-2 mb-8">
+            {steps.map((s, idx) => (
+              <div key={s.id} className="flex items-center gap-2 flex-1">
+                <div className={`flex items-center justify-center h-10 w-10 rounded-full font-semibold transition-colors ${
+                  isStepComplete(s.id)
+                    ? 'bg-green-600 text-white'
+                    : s.id === step
+                    ? 'bg-[#C70010] text-white'
+                    : 'bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'
+                }`}>
+                  {isStepComplete(s.id) ? <Check className="h-5 w-5" /> : idx + 1}
+                </div>
+                <div className="hidden sm:block">
+                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{s.label}</p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400">{s.title}</p>
+                </div>
+                {idx < steps.length - 1 && (
+                  <ChevronRight className={`h-4 w-4 ml-auto ${idx < currentStepIndex ? 'text-green-600' : 'text-zinc-300 dark:text-zinc-700'}`} />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
               {step === 'form' ? (
