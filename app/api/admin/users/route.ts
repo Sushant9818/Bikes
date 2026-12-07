@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     });
 
     if (!user || !['SUPER_ADMIN', 'ADMIN'].includes(user.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      return NextResponse.json({ error: 'Forbidden - requires ADMIN or SUPER_ADMIN role' }, { status: 403 });
     }
 
     const searchParams = request.nextUrl.searchParams;

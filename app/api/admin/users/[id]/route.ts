@@ -18,7 +18,7 @@ export async function PATCH(
       where: { clerkUserId: userId },
     });
 
-    if (!user || user.role !== 'SUPER_ADMIN') {
+    if (!user || !['SUPER_ADMIN', 'ADMIN'].includes(user.role)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
