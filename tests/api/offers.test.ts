@@ -16,7 +16,8 @@ describe('GET /api/offers', () => {
 
   it('lists offers ordered by id desc', async () => {
     ;(prisma.offer.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([{ id: 2 }, { id: 1 }])
-    const res = await GET()
+    const req = { nextUrl: new URL('http://localhost/api/offers') } as never
+    const res = await GET(req)
     expect(res.status).toBe(200)
     expect(prisma.offer.findMany).toHaveBeenCalledWith({ orderBy: { id: 'desc' } })
   })
@@ -27,16 +28,20 @@ describe('POST /api/offers', () => {
 
   it('rejects non-admin callers', async () => {
     requireAdminMock.mockRejectedValue(new ApiError(403, 'Admin access required'))
-    const req = new Request('http://localhost/api/offers', { method: 'POST', body: JSON.stringify({ title: 'Sale' }) })
-    const res = await POST(req as never)
+    const req = {
+      json: async () => ({ title: 'Sale', discountPercent: 20, startDate: '2026-12-01', endDate: '2026-12-31' }),
+    } as never
+    const res = await POST(req)
     expect(res.status).toBe(403)
   })
 
   it('creates an offer for an admin caller', async () => {
     requireAdminMock.mockResolvedValue({ id: 1, role: 'ADMIN' })
     ;(prisma.offer.create as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 3, title: 'Sale' })
-    const req = new Request('http://localhost/api/offers', { method: 'POST', body: JSON.stringify({ title: 'Sale' }) })
-    const res = await POST(req as never)
+    const req = {
+      json: async () => ({ title: 'Sale', discountPercent: 20, startDate: '2026-12-01', endDate: '2026-12-31' }),
+    } as never
+    const res = await POST(req)
     expect(res.status).toBe(201)
   })
 })
