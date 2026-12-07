@@ -5,6 +5,7 @@ import { useAuth, useUser, useClerk } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
+import NotificationPreferences from '@/components/NotificationPreferences'
 import { Button } from '@/components/ui/button'
 import { User, LogOut, AlertCircle, Loader, ShoppingBag, Calendar, Heart, MessageSquare, Mail, Phone } from 'lucide-react'
 
@@ -191,7 +192,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Account Information */}
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-8">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-8 mb-8">
             <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">Account Information</h2>
             {profile && (
               <div className="space-y-6">
@@ -220,6 +221,9 @@ export default function ProfilePage() {
               </div>
             )}
           </div>
+
+          {/* Notification Preferences */}
+          <NotificationPreferences />
         </div>
       </div>
       <Footer />
