@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Footer from '@/components/Footer'
 import NotificationPreferences from '@/components/NotificationPreferences'
+import ReferralProgram from '@/components/ReferralProgram'
 import { Button } from '@/components/ui/button'
 import { User, LogOut, AlertCircle, Loader, ShoppingBag, Calendar, Heart, MessageSquare, Mail, Phone } from 'lucide-react'
 
@@ -230,6 +231,11 @@ export default function ProfilePage() {
 
           {/* Notification Preferences */}
           <NotificationPreferences />
+
+          {/* Referral Program */}
+          <div className="mt-8">
+            <ReferralProgram />
+          </div>
         </div>
       </div>
       <Footer />
