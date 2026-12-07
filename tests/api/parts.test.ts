@@ -16,7 +16,9 @@ describe('GET /api/parts', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('lists Suzuki parts filtered by type', async () => {
-    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([{ id: 1, type: 'BIKE_PART' }])
+    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { id: 1, type: 'BIKE_PART', price: 100, partName: 'Filter', brand: 'Suzuki', reviews: [], _count: { orderItems: 0 } }
+    ])
     const req = new Request('http://localhost/api/parts?type=BIKE_PART')
     const res = await GET(req as never)
     expect(res.status).toBe(200)
@@ -26,7 +28,9 @@ describe('GET /api/parts', () => {
   })
 
   it('filters by min and max price', async () => {
-    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([])
+    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { id: 1, type: 'BIKE_PART', price: 500, partName: 'Filter', brand: 'Suzuki', reviews: [], _count: { orderItems: 0 } }
+    ])
     const req = new Request('http://localhost/api/parts?minPrice=100&maxPrice=2000')
     const res = await GET(req as never)
     expect(res.status).toBe(200)
@@ -36,7 +40,9 @@ describe('GET /api/parts', () => {
   })
 
   it('sorts by price descending', async () => {
-    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([])
+    ;(prisma.part.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { id: 1, type: 'BIKE_PART', price: 1000, partName: 'Filter', brand: 'Suzuki', reviews: [], _count: { orderItems: 0 } }
+    ])
     const req = new Request('http://localhost/api/parts?sort=price_desc')
     const res = await GET(req as never)
     expect(res.status).toBe(200)

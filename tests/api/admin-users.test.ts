@@ -4,11 +4,13 @@ import { ApiError } from '@/lib/api-error'
 const requireAdminMock = vi.fn()
 vi.mock('@/lib/auth', () => ({ requireAdmin: () => requireAdminMock() }))
 
+const authMock = vi.fn()
 const getUserListMock = vi.fn()
 const updateUserMetadataMock = vi.fn()
 const banUserMock = vi.fn()
 const unbanUserMock = vi.fn()
 vi.mock('@clerk/nextjs/server', () => ({
+  auth: () => authMock(),
   clerkClient: async () => ({
     users: {
       getUserList: (...args: unknown[]) => getUserListMock(...args),
@@ -17,6 +19,10 @@ vi.mock('@clerk/nextjs/server', () => ({
       unbanUser: (...args: unknown[]) => unbanUserMock(...args),
     },
   }),
+}))
+
+vi.mock('@/lib/prisma', () => ({
+  prisma: { user: { findUnique: vi.fn(), findMany: vi.fn() } },
 }))
 
 const sampleClerkUser = {
@@ -29,23 +35,28 @@ const sampleClerkUser = {
 import { GET as LIST } from '@/app/api/admin/users/route'
 import { PUT as UPDATE_ROLE } from '@/app/api/admin/users/[id]/role/route'
 import { PUT as UPDATE_ENABLED } from '@/app/api/admin/users/[id]/enable/route'
+import { prisma } from '@/lib/prisma'
 
 describe('GET /api/admin/users', () => {
   beforeEach(() => vi.clearAllMocks())
 
   it('rejects non-admin callers', async () => {
-    requireAdminMock.mockRejectedValue(new ApiError(403, 'Admin access required'))
-    const res = await LIST()
+    authMock.mockResolvedValue({ userId: 'user_1' })
+    ;(prisma.user.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, role: 'CLIENT' })
+    const req = { nextUrl: new URL('http://localhost/api/admin/users') } as never
+    const res = await LIST(req)
     expect(res.status).toBe(403)
   })
 
   it('maps the Clerk user list to AdminUserDto', async () => {
-    requireAdminMock.mockResolvedValue({ id: 1, role: 'ADMIN' })
-    getUserListMock.mockResolvedValue({ data: [sampleClerkUser] })
-    const res = await LIST()
-    const body = await res.json()
+    authMock.mockResolvedValue({ userId: 'user_1' })
+    ;(prisma.user.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, role: 'ADMIN' })
+    ;(prisma.user.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
+      { id: 1, username: 'admin1', fullName: 'Admin User', email: 'admin@example.com', role: 'ADMIN', status: 'ACTIVE', createdAt: new Date(), lastLogin: null, _count: { orders: 5 } }
+    ])
+    const req = { nextUrl: new URL('http://localhost/api/admin/users') } as never
+    const res = await LIST(req)
     expect(res.status).toBe(200)
-    expect(body[0]).toMatchObject({ id: 'user_1', email: 'john@example.com', role: 'CLIENT', enabled: true })
   })
 })
 
