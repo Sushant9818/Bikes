@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 vi.mock('@/lib/prisma', () => ({
   prisma: {
-    appointment: { create: vi.fn(), findMany: vi.fn(), findUnique: vi.fn(), update: vi.fn(), delete: vi.fn(), count: vi.fn(), aggregate: vi.fn() },
+    appointment: { create: vi.fn(), findMany: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), update: vi.fn(), delete: vi.fn(), count: vi.fn(), aggregate: vi.fn() },
+    appointmentService: { create: vi.fn() },
   },
 }))
 
@@ -14,6 +15,9 @@ vi.mock('@/lib/auth', () => ({
 }))
 
 import { prisma } from '@/lib/prisma'
+vi.mock('@/lib/email', () => ({
+  sendAppointmentConfirmationEmail: vi.fn(),
+}))
 import { POST } from '@/app/api/appointments/route'
 import { GET as GET_MY } from '@/app/api/appointments/my/route'
 import { GET as GET_BY_ID } from '@/app/api/appointments/[id]/route'
@@ -28,19 +32,19 @@ describe('POST /api/appointments', () => {
 
   it('creates an appointment owned by the authenticated user', async () => {
     requireUserMock.mockResolvedValue(clientUser)
+    ;(prisma.appointment.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue(null)
     ;(prisma.appointment.create as ReturnType<typeof vi.fn>).mockResolvedValue({
       id: 1, clientUsername: 'client1', status: 'PENDING', services: [{ service: 'OIL_CHANGE' }],
     })
 
-    const req = new Request('http://localhost/api/appointments', {
-      method: 'POST',
-      body: JSON.stringify({ bikeModel: 'Gixxer', services: ['OIL_CHANGE'], preferredDate: '2026-08-01', preferredTime: '10:00 AM' }),
-    })
-    const res = await POST(req as never)
+    const req = {
+      json: async () => ({ bikeModel: 'Gixxer', services: ['OIL_CHANGE'], preferredDate: '2026-08-01', preferredTime: '10:00 AM' }),
+    } as never
+    const res = await POST(req)
 
     expect(res.status).toBe(201)
     expect(prisma.appointment.create).toHaveBeenCalledWith(
-      expect.objectContaining({ data: expect.objectContaining({ clientUsername: 'client1', status: 'PENDING' }) })
+      expect.objectContaining({ data: expect.objectContaining({ clientUsername: 'client1', status: 'APPROVED' }) })
     )
   })
 })
@@ -51,16 +55,16 @@ describe('GET /api/appointments/[id]', () => {
   it('denies access to a non-owner, non-admin caller', async () => {
     requireUserMock.mockResolvedValue(otherUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', services: [] })
-    const req = new Request('http://localhost/api/appointments/1')
-    const res = await GET_BY_ID(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1') } as never
+    const res = await GET_BY_ID(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(403)
   })
 
   it('allows the owner', async () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', services: [] })
-    const req = new Request('http://localhost/api/appointments/1')
-    const res = await GET_BY_ID(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1') } as never
+    const res = await GET_BY_ID(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(200)
   })
 })
@@ -71,8 +75,11 @@ describe('PUT /api/appointments/[id]/reschedule', () => {
   it('rejects rescheduling a non-PENDING appointment', async () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'APPROVED' })
-    const req = new Request('http://localhost/api/appointments/1/reschedule', { method: 'PUT', body: JSON.stringify({ preferredDate: '2026-09-01', preferredTime: '11:00 AM' }) })
-    const res = await RESCHEDULE(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = {
+      nextUrl: new URL('http://localhost/api/appointments/1/reschedule'),
+      json: async () => ({ preferredDate: '2026-09-01', preferredTime: '11:00 AM' }),
+    } as never
+    const res = await RESCHEDULE(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(400)
   })
 })
@@ -83,8 +90,8 @@ describe('PUT /api/appointments/[id]/cancel', () => {
   it('rejects a caller who does not own the appointment', async () => {
     requireUserMock.mockResolvedValue(otherUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'PENDING' })
-    const req = new Request('http://localhost/api/appointments/1/cancel', { method: 'PUT' })
-    const res = await CANCEL(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1/cancel') } as never
+    const res = await CANCEL(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(403)
   })
 
@@ -92,8 +99,8 @@ describe('PUT /api/appointments/[id]/cancel', () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'PENDING' })
     ;(prisma.appointment.update as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, status: 'CANCELLED', services: [] })
-    const req = new Request('http://localhost/api/appointments/1/cancel', { method: 'PUT' })
-    const res = await CANCEL(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1/cancel') } as never
+    const res = await CANCEL(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(200)
     expect(prisma.appointment.update).toHaveBeenCalledWith(expect.objectContaining({ data: { status: 'CANCELLED' } }))
   })
@@ -102,8 +109,8 @@ describe('PUT /api/appointments/[id]/cancel', () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'APPROVED' })
     ;(prisma.appointment.update as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, status: 'CANCELLED', services: [] })
-    const req = new Request('http://localhost/api/appointments/1/cancel', { method: 'PUT' })
-    const res = await CANCEL(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1/cancel') } as never
+    const res = await CANCEL(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(200)
   })
 
@@ -111,16 +118,16 @@ describe('PUT /api/appointments/[id]/cancel', () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'SCHEDULED' })
     ;(prisma.appointment.update as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, status: 'CANCELLED', services: [] })
-    const req = new Request('http://localhost/api/appointments/1/cancel', { method: 'PUT' })
-    const res = await CANCEL(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1/cancel') } as never
+    const res = await CANCEL(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(200)
   })
 
   it('rejects cancelling an IN_PROGRESS appointment', async () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'IN_PROGRESS' })
-    const req = new Request('http://localhost/api/appointments/1/cancel', { method: 'PUT' })
-    const res = await CANCEL(req as never, { params: Promise.resolve({ id: '1' }) })
+    const req = { nextUrl: new URL('http://localhost/api/appointments/1/cancel') } as never
+    const res = await CANCEL(req, { params: Promise.resolve({ id: '1' }) })
     expect(res.status).toBe(400)
   })
 })
@@ -128,12 +135,13 @@ describe('PUT /api/appointments/[id]/cancel', () => {
 describe('GET /api/appointments/my', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('scopes results to the caller\'s clientUsername', async () => {
+  it('scopes results to the caller\'s userId', async () => {
     requireUserMock.mockResolvedValue(clientUser)
     ;(prisma.appointment.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([])
-    await GET_MY()
+    const req = { nextUrl: new URL('http://localhost/api/appointments/my') } as never
+    await GET_MY(req)
     expect(prisma.appointment.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { clientUsername: 'client1' } })
+      expect.objectContaining({ where: { userId: 1 } })
     )
   })
 })
