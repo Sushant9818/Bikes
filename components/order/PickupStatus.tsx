@@ -1,16 +1,19 @@
 'use client';
 
-import { Check, Clock } from 'lucide-react';
+import { Check, Clock, Calendar } from 'lucide-react';
 
 interface PickupStatusProps {
   status: string;
+  createdAt?: string;
+  estimatedPickupTime?: string;
+  actualPickupTime?: string;
 }
 
 const STEPS = [
-  { key: 'PENDING', label: 'Pending', description: 'Order placed' },
-  { key: 'CONFIRMED', label: 'Confirmed', description: 'Order confirmed' },
+  { key: 'PENDING', label: 'Order Placed', description: 'Your order has been received' },
+  { key: 'CONFIRMED', label: 'Confirmed', description: 'Payment received and confirmed' },
   { key: 'READY_FOR_PICKUP', label: 'Ready', description: 'Ready for pickup' },
-  { key: 'PICKED_UP', label: 'Picked Up', description: 'Collected' },
+  { key: 'PICKED_UP', label: 'Picked Up', description: 'Order collected' },
 ];
 
 const STATUS_TO_STEP: Record<string, number> = {
@@ -25,9 +28,33 @@ const STATUS_TO_STEP: Record<string, number> = {
   FAILED: -1,
 };
 
-export default function PickupStatus({ status }: PickupStatusProps) {
+function formatDate(dateStr: string | undefined): string {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+export default function PickupStatus({
+  status,
+  createdAt,
+  estimatedPickupTime,
+  actualPickupTime,
+}: PickupStatusProps) {
   const currentStep = STATUS_TO_STEP[status] ?? 0;
   const isCancelled = status === 'CANCELLED' || status === 'FAILED';
+
+  const stepTimestamps: Record<number, string | undefined> = {
+    0: createdAt,
+    1: createdAt,
+    2: estimatedPickupTime,
+    3: actualPickupTime,
+  };
 
   if (isCancelled) {
     return (
@@ -49,7 +76,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
 
   return (
     <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
-      <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-6">Pickup Timeline</h2>
+      <h2 className="text-lg font-semibold text-zinc-900 dark:text-white mb-6">Order Timeline</h2>
 
       <div className="relative">
         {/* Timeline line */}
@@ -60,6 +87,7 @@ export default function PickupStatus({ status }: PickupStatusProps) {
           {STEPS.map((step, index) => {
             const isCompleted = index < currentStep;
             const isCurrent = index === currentStep;
+            const timestamp = stepTimestamps[index];
 
             return (
               <div key={step.key} className="relative pl-20">
@@ -100,6 +128,12 @@ export default function PickupStatus({ status }: PickupStatusProps) {
                   >
                     {step.description}
                   </p>
+                  {timestamp && (
+                    <div className="flex items-center gap-2 mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+                      <Calendar className="h-3 w-3" />
+                      <span>{formatDate(timestamp)}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             );

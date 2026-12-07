@@ -29,6 +29,7 @@ interface Order {
   items: OrderItem[];
   pickupLocation?: string;
   estimatedPickupTime?: string;
+  actualPickupTime?: string;
   pickupCode?: string;
 }
 
@@ -186,7 +187,12 @@ export default function OrderDetailPage() {
         {/* Main content grid */}
         <div className="space-y-6 mb-8">
           {/* Pickup Timeline */}
-          <PickupStatus status={order.status} />
+          <PickupStatus
+            status={order.status}
+            createdAt={order.createdAt}
+            estimatedPickupTime={order.estimatedPickupTime}
+            actualPickupTime={order.actualPickupTime}
+          />
 
           {/* Pickup Information */}
           {(order.pickupCode || order.pickupLocation || order.estimatedPickupTime) && (
