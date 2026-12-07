@@ -3,16 +3,18 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useUser } from '@clerk/nextjs'
 import ProductCard from '@/components/ProductCard'
-import CatalogFilters, { type SortOption } from '@/components/CatalogFilters'
+import FilterSidebar from '@/components/FilterSidebar'
 import Footer from '@/components/Footer'
 import AddEditModal from '@/components/AddEditModal'
 import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Plus, Search } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Plus, Search, Grid3x3, List, X } from 'lucide-react'
 import SkeletonGrid from '@/components/SkeletonGrid'
 import type { Vehicle } from '@prisma/client'
+import type { SortOption } from '@/components/CatalogFilters'
 
 interface VehicleFormState {
   type: 'BIKE' | 'SCOOTER'
@@ -48,6 +50,10 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
   const [form, setForm] = useState<VehicleFormState>(emptyForm)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const activeFilterCount = [searchQuery, minPrice, maxPrice, sort].filter(Boolean).length
 
   const fetchData = async () => {
     setLoading(true)
@@ -91,6 +97,30 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
     if (res.ok) { setDeleteTarget(null); await fetchData() }
   }
 
+  const clearFilters = () => {
+    setSearchQuery('')
+    setMinPrice('')
+    setMaxPrice('')
+    setSort('')
+  }
+
+  const removeFilter = (filterType: 'search' | 'minPrice' | 'maxPrice' | 'sort') => {
+    switch (filterType) {
+      case 'search':
+        setSearchQuery('')
+        break
+      case 'minPrice':
+        setMinPrice('')
+        break
+      case 'maxPrice':
+        setMaxPrice('')
+        break
+      case 'sort':
+        setSort('')
+        break
+    }
+  }
+
   return (
     <>
       <div className="py-8 px-4 sm:px-6 lg:px-8 min-h-[60vh]">
@@ -98,7 +128,7 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{heading}</h1>
-              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-300">{displayList.length} vehicle(s)</p>
+              <p className="text-zinc-600 text-sm mt-2 dark:text-zinc-300">{displayList.length} result{displayList.length !== 1 ? 's' : ''}</p>
             </div>
             {isAdmin && (
               <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
@@ -107,47 +137,140 @@ export default function VehicleCatalogPage({ type, heading, addLabel }: VehicleC
             )}
           </div>
 
-          <div className="mb-8 space-y-4">
+          <div className="mb-6 flex gap-4">
             <form
               onSubmit={(e) => { e.preventDefault(); fetchData() }}
-              className="flex gap-2"
+              className="flex-1 flex gap-2"
             >
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400 dark:text-zinc-500" />
-                <Input placeholder="Search by name..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 rounded-xl" />
+                <Input placeholder="Search..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10 rounded-xl" />
               </div>
               <Button type="submit" variant="outline" className="rounded-xl shrink-0">Search</Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="lg:hidden rounded-xl"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+              >
+                {sidebarOpen ? <X className="w-4 h-4" /> : '⚙️'}
+              </Button>
             </form>
-            <CatalogFilters
-              minPrice={minPrice}
-              maxPrice={maxPrice}
-              sort={sort}
-              onMinPriceChange={setMinPrice}
-              onMaxPriceChange={setMaxPrice}
-              onSortChange={setSort}
-            />
+            <div className="hidden sm:flex gap-1 border border-zinc-200 dark:border-zinc-800 rounded-xl p-1">
+              <Button
+                variant={viewMode === 'grid' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setViewMode('grid')}
+                className="rounded-lg"
+              >
+                <Grid3x3 className="w-4 h-4" />
+              </Button>
+              <Button
+                variant={viewMode === 'list' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setViewMode('list')}
+                className="rounded-lg"
+              >
+                <List className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
 
-          {loading ? (
-            <SkeletonGrid cols={4} rows={1} />
-          ) : displayList.length === 0 ? (
-            <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
-              <p className="text-zinc-600 text-lg font-medium dark:text-zinc-300">No vehicles found</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {displayList.map((v, i) => (
-                <ProductCard
-                  key={v.id}
-                  item={v}
-                  type="vehicle"
-                  serialNumber={i + 1}
-                  onEdit={isAdmin ? (item) => openEdit(item as Vehicle) : undefined}
-                  onDelete={isAdmin ? (item) => setDeleteTarget(item as Vehicle) : undefined}
-                />
-              ))}
+          {activeFilterCount > 0 && (
+            <div className="mb-6 flex flex-wrap gap-2 items-center">
+              {searchQuery && (
+                <Badge variant="secondary" className="gap-2">
+                  Search: "{searchQuery}"
+                  <button onClick={() => removeFilter('search')} className="ml-1 hover:text-red-600">
+                    <X className="w-3 h-3" />
+                  </button>
+                </Badge>
+              )}
+              {minPrice && (
+                <Badge variant="secondary" className="gap-2">
+                  Min: Rs {minPrice}
+                  <button onClick={() => removeFilter('minPrice')} className="ml-1 hover:text-red-600">
+                    <X className="w-3 h-3" />
+                  </button>
+                </Badge>
+              )}
+              {maxPrice && (
+                <Badge variant="secondary" className="gap-2">
+                  Max: Rs {maxPrice}
+                  <button onClick={() => removeFilter('maxPrice')} className="ml-1 hover:text-red-600">
+                    <X className="w-3 h-3" />
+                  </button>
+                </Badge>
+              )}
+              {sort && (
+                <Badge variant="secondary" className="gap-2">
+                  Sort: {sort === 'price_asc' ? 'Low-High' : 'High-Low'}
+                  <button onClick={() => removeFilter('sort')} className="ml-1 hover:text-red-600">
+                    <X className="w-3 h-3" />
+                  </button>
+                </Badge>
+              )}
+              <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs text-[#C70010]">
+                Clear all
+              </Button>
             </div>
           )}
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            {sidebarOpen && (
+              <div className="lg:col-span-1 lg:block">
+                <FilterSidebar
+                  minPrice={minPrice}
+                  maxPrice={maxPrice}
+                  sort={sort}
+                  onMinPriceChange={setMinPrice}
+                  onMaxPriceChange={setMaxPrice}
+                  onSortChange={(val) => setSort(val as SortOption)}
+                  onClearFilters={clearFilters}
+                  activeFilterCount={activeFilterCount}
+                  isMobile={true}
+                  onClose={() => setSidebarOpen(false)}
+                />
+              </div>
+            )}
+            <div className="hidden lg:block lg:col-span-1">
+              <FilterSidebar
+                minPrice={minPrice}
+                maxPrice={maxPrice}
+                sort={sort}
+                onMinPriceChange={setMinPrice}
+                onMaxPriceChange={setMaxPrice}
+                onSortChange={(val) => setSort(val as SortOption)}
+                onClearFilters={clearFilters}
+                activeFilterCount={activeFilterCount}
+                isMobile={false}
+              />
+            </div>
+            <div className="lg:col-span-3">
+              {loading ? (
+                <SkeletonGrid cols={viewMode === 'grid' ? 3 : 1} rows={viewMode === 'grid' ? 1 : 2} />
+              ) : displayList.length === 0 ? (
+                <div className="text-center py-20 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
+                  <p className="text-zinc-600 text-lg font-medium dark:text-zinc-300">No vehicles found</p>
+                  <p className="text-zinc-500 text-sm mt-2 dark:text-zinc-400">Try adjusting your filters</p>
+                </div>
+              ) : (
+                <div className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
+                  {displayList.map((v, i) => (
+                    <ProductCard
+                      key={v.id}
+                      item={v}
+                      type="vehicle"
+                      serialNumber={i + 1}
+                      onEdit={isAdmin ? (item) => openEdit(item as Vehicle) : undefined}
+                      onDelete={isAdmin ? (item) => setDeleteTarget(item as Vehicle) : undefined}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
