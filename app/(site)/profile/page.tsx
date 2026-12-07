@@ -165,7 +165,7 @@ export default function ProfilePage() {
           )}
 
           {/* Quick Actions */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             <Link href="/my-orders" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
               <ShoppingBag className="w-6 h-6 text-blue-600 dark:text-blue-400 mb-3" />
               <p className="font-semibold text-zinc-900 dark:text-zinc-100">Order History</p>
@@ -176,6 +176,12 @@ export default function ProfilePage() {
               <Calendar className="w-6 h-6 text-green-600 dark:text-green-400 mb-3" />
               <p className="font-semibold text-zinc-900 dark:text-zinc-100">My Appointments</p>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">View and manage service appointments</p>
+            </Link>
+
+            <Link href="/support-tickets" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-orange-500 dark:hover:border-orange-500 hover:shadow-lg transition-all">
+              <MessageSquare className="w-6 h-6 text-orange-600 dark:text-orange-400 mb-3" />
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Support Tickets</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Track and manage support requests</p>
             </Link>
 
             <Link href="/wishlist" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-purple-500 dark:hover:border-purple-500 hover:shadow-lg transition-all">
