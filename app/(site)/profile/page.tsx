@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react'
 import { useAuth, useUser, useClerk } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
-import { User, LogOut, AlertCircle, Loader } from 'lucide-react'
 import Link from 'next/link'
+import Footer from '@/components/Footer'
+import { Button } from '@/components/ui/button'
+import { User, LogOut, AlertCircle, Loader, ShoppingBag, Calendar, Heart, MessageSquare, Mail, Phone } from 'lucide-react'
 
 interface UserProfile {
   id: number
@@ -68,8 +70,8 @@ export default function ProfilePage() {
 
   if (!isLoaded || loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-zinc-950 flex items-center justify-center">
-        <Loader className="h-12 w-12 text-blue-600 animate-spin" />
+      <div className="min-h-screen bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-900 dark:to-zinc-950 flex items-center justify-center">
+        <Loader className="h-12 w-12 text-[#C70010] animate-spin" />
       </div>
     )
   }
@@ -78,116 +80,149 @@ export default function ProfilePage() {
     return null
   }
 
+  const userPhone = user?.publicMetadata?.phone as string | undefined
+  const avatarUrl = user?.imageUrl
+
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950">
-      <div className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center">
-              <User className="w-8 h-8 text-white" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">{user?.username}</h1>
-              <p className="text-zinc-600 dark:text-zinc-300">{user?.primaryEmailAddress?.emailAddress}</p>
-            </div>
-          </div>
-          <button
-            onClick={() => signOut({ redirectUrl: '/' })}
-            className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            Sign Out
-          </button>
-        </div>
-
-        {error && (
-          <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3 mb-8">
-            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-            <span className="text-sm text-red-700 dark:text-red-300">{error}</span>
-          </div>
-        )}
-
-        {/* Stats Cards */}
-        {stats && (
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-            <Link href="/orders" className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-              <p className="text-blue-100 text-sm mb-2">Total Orders</p>
-              <p className="text-3xl font-bold">{stats.totalOrders}</p>
-            </Link>
-            <Link href="/my-appointments" className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-              <p className="text-green-100 text-sm mb-2">Service Appointments</p>
-              <p className="text-3xl font-bold">{stats.totalAppointments}</p>
-            </Link>
-            <Link href="/wishlist" className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-lg p-6 shadow-md hover:shadow-lg transition-shadow">
-              <p className="text-purple-100 text-sm mb-2">Wishlist Items</p>
-              <p className="text-3xl font-bold">{stats.totalWishlistItems}</p>
-            </Link>
-            <div className="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-lg p-6 shadow-md">
-              <p className="text-orange-100 text-sm mb-2">Your Reviews</p>
-              <p className="text-3xl font-bold">{stats.totalReviews}</p>
-            </div>
-          </div>
-        )}
-
-        {/* Quick Links */}
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8 mb-8">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">Quick Links</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Link
-              href="/orders"
-              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-            >
-              <p className="font-semibold text-zinc-900 dark:text-white">Order History</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300">View your past and current orders</p>
-            </Link>
-            <Link
-              href="/my-appointments"
-              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-green-500 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
-            >
-              <p className="font-semibold text-zinc-900 dark:text-white">My Appointments</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300">View and manage service appointments</p>
-            </Link>
-            <Link
-              href="/wishlist"
-              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-purple-500 dark:hover:border-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
-            >
-              <p className="font-semibold text-zinc-900 dark:text-white">Wishlist</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300">View your saved items</p>
-            </Link>
-            <Link
-              href="/cart"
-              className="p-4 border border-zinc-200 dark:border-zinc-700 rounded-lg hover:border-orange-500 dark:hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
-            >
-              <p className="font-semibold text-zinc-900 dark:text-white">Shopping Cart</p>
-              <p className="text-sm text-zinc-600 dark:text-zinc-300">Continue shopping</p>
-            </Link>
-          </div>
-        </div>
-
-        {/* Profile Info */}
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8">
-          <h2 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">Account Information</h2>
-          {profile && (
-            <div className="space-y-4">
-              <div>
-                <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Username</label>
-                <p className="text-zinc-900 dark:text-white mt-2">{profile.username}</p>
-              </div>
-              <div>
-                <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Email</label>
-                <p className="text-zinc-900 dark:text-white mt-2">{profile.email}</p>
-              </div>
-              {profile.phoneNumber && (
-                <div>
-                  <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Phone</label>
-                  <p className="text-zinc-900 dark:text-white mt-2">{profile.phoneNumber}</p>
+    <>
+      <div className="bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-900 dark:to-zinc-950">
+        <div className="max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-[60vh]">
+          {/* Header Card */}
+          <div className="bg-white rounded-xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 p-8 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+              <div className="flex items-center gap-6">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#C70010] to-red-700 flex items-center justify-center overflow-hidden flex-shrink-0">
+                  {avatarUrl ? (
+                    <img src={avatarUrl} alt={user?.username || 'User'} className="w-full h-full object-cover" />
+                  ) : (
+                    <User className="w-10 h-10 text-white" />
+                  )}
                 </div>
-              )}
+                <div>
+                  <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{user?.firstName || user?.username}</h1>
+                  <p className="text-zinc-600 dark:text-zinc-400 mt-1">{user?.primaryEmailAddress?.emailAddress}</p>
+                  {userPhone && (
+                    <p className="text-zinc-600 dark:text-zinc-400 text-sm mt-1 flex items-center gap-1">
+                      <Phone className="w-3 h-3" />
+                      {userPhone}
+                    </p>
+                  )}
+                </div>
+              </div>
+              <Button
+                onClick={() => signOut({ redirectUrl: '/' })}
+                className="bg-red-600 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-800 text-white rounded-lg flex items-center gap-2"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </Button>
+            </div>
+          </div>
+
+          {error && (
+            <div className="p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3 mb-8">
+              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+              <span className="text-sm text-red-700 dark:text-red-300">{error}</span>
             </div>
           )}
+
+          {/* Stats Cards */}
+          {stats && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              <Link href="/my-orders" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-lg transition-shadow group">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 mb-3 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/50 transition-colors">
+                  <ShoppingBag className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-1">Total Orders</p>
+                <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{stats.totalOrders}</p>
+              </Link>
+
+              <Link href="/my-appointments" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-lg transition-shadow group">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 mb-3 group-hover:bg-green-200 dark:group-hover:bg-green-900/50 transition-colors">
+                  <Calendar className="w-5 h-5 text-green-600 dark:text-green-400" />
+                </div>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-1">Service Appointments</p>
+                <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{stats.totalAppointments}</p>
+              </Link>
+
+              <Link href="/wishlist" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:shadow-lg transition-shadow group">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 mb-3 group-hover:bg-purple-200 dark:group-hover:bg-purple-900/50 transition-colors">
+                  <Heart className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+                </div>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-1">Wishlist Items</p>
+                <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{stats.totalWishlistItems}</p>
+              </Link>
+
+              <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 mb-3">
+                  <MessageSquare className="w-5 h-5 text-orange-600 dark:text-orange-400" />
+                </div>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-1">Your Reviews</p>
+                <p className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">{stats.totalReviews}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Quick Actions */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <Link href="/my-orders" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all">
+              <ShoppingBag className="w-6 h-6 text-blue-600 dark:text-blue-400 mb-3" />
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Order History</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">View your past and current orders</p>
+            </Link>
+
+            <Link href="/my-appointments" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-green-500 dark:hover:border-green-500 hover:shadow-lg transition-all">
+              <Calendar className="w-6 h-6 text-green-600 dark:text-green-400 mb-3" />
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">My Appointments</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">View and manage service appointments</p>
+            </Link>
+
+            <Link href="/wishlist" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-purple-500 dark:hover:border-purple-500 hover:shadow-lg transition-all">
+              <Heart className="w-6 h-6 text-purple-600 dark:text-purple-400 mb-3" />
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Wishlist</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">View your saved items</p>
+            </Link>
+
+            <Link href="/cart" className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-6 hover:border-[#C70010] dark:hover:border-[#C70010] hover:shadow-lg transition-all">
+              <ShoppingBag className="w-6 h-6 text-[#C70010] mb-3" />
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">Shopping Cart</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Continue shopping</p>
+            </Link>
+          </div>
+
+          {/* Account Information */}
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-8">
+            <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">Account Information</h2>
+            {profile && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-2">Full Name</p>
+                    <p className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{user?.firstName} {user?.lastName}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-2 flex items-center gap-1">
+                      <Mail className="w-4 h-4" />
+                      Email
+                    </p>
+                    <p className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{profile.email}</p>
+                  </div>
+                  {userPhone && (
+                    <div>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400 uppercase font-semibold mb-2 flex items-center gap-1">
+                        <Phone className="w-4 h-4" />
+                        Phone
+                      </p>
+                      <p className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{userPhone}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   )
 }

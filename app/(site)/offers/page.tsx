@@ -10,7 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Plus, Pencil, Trash2, Tag } from 'lucide-react'
+import { Plus, Pencil, Trash2, Tag, Zap, Calendar } from 'lucide-react'
 import type { Offer } from '@prisma/client'
 
 interface OfferFormState {
@@ -96,51 +96,99 @@ export default function OffersPage() {
     if (res.ok) { setDeleteTarget(null); await fetchOffers() }
   }
 
+  const getStatusColor = (offer: Offer) => {
+    const status = offerBadgeLabel(offer)
+    if (status === 'Active') return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
+    if (status === 'Upcoming') return 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+    if (status === 'Expired') return 'bg-zinc-100 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-400'
+    return 'bg-[#C70010]/10 text-[#C70010] dark:bg-[#C70010]/20'
+  }
+
   return (
     <>
-      <div className="py-10 px-4 sm:px-6 lg:px-8 min-h-[60vh]">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
-            <div>
-              <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Special Offers</h1>
-              <p className="text-zinc-500 text-sm mt-2 dark:text-zinc-300">Exclusive deals and discounts from Suzuki Nepal</p>
+      <div className="bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-900 dark:to-zinc-950">
+        <div className="py-16 px-4 sm:px-6 lg:px-8 min-h-[60vh]">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h1 className="text-4xl font-bold text-zinc-900 mb-4 dark:text-zinc-100">Special Offers</h1>
+              <p className="text-lg text-zinc-600 dark:text-zinc-400">Exclusive deals and discounts on Suzuki bikes, scooters, and parts</p>
             </div>
+
             {isAdmin && (
-              <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl shadow-md">
-                <Plus className="w-4 h-4 mr-2" /> Add Offer
-              </Button>
+              <div className="flex justify-end mb-8">
+                <Button onClick={openAdd} className="bg-[#C70010] hover:bg-[#C5000F] rounded-xl">
+                  <Plus className="w-4 h-4 mr-2" /> Add Offer
+                </Button>
+              </div>
+            )}
+
+            {loading ? (
+              <LoadingSpinner className="py-24" label="Loading offers..." />
+            ) : offers.length === 0 ? (
+              <div className="text-center py-20 bg-white rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
+                <Zap className="w-12 h-12 text-zinc-300 mx-auto mb-4 dark:text-zinc-600" />
+                <p className="text-zinc-600 text-lg font-medium dark:text-zinc-300">No offers available right now</p>
+                <p className="text-zinc-500 text-sm mt-2 dark:text-zinc-400">Check back soon for special deals!</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {offers.map((offer) => {
+                  const status = offerBadgeLabel(offer)
+                  const startDate = offer.startDate ? new Date(offer.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : null
+                  const endDate = offer.endDate ? new Date(offer.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : null
+
+                  return (
+                    <div key={offer.id} className="bg-white rounded-xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800 overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                      {offer.imageUrl && (
+                        <div className="h-40 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+                          <img src={offer.imageUrl} alt={offer.title} className="w-full h-full object-cover" />
+                        </div>
+                      )}
+
+                      <div className="p-6 flex-1 flex flex-col">
+                        <div className="flex items-start justify-between gap-3 mb-4">
+                          <Badge className={`${getStatusColor(offer)} text-xs font-semibold`}>
+                            {status}
+                          </Badge>
+                          {offer.discountPercent && (
+                            <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#C70010]/10">
+                              <span className="text-sm font-bold text-[#C70010]">{offer.discountPercent}%</span>
+                            </div>
+                          )}
+                        </div>
+
+                        <h2 className="text-xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{offer.title}</h2>
+
+                        {offer.description && (
+                          <p className="text-zinc-600 text-sm leading-relaxed mb-4 flex-1 dark:text-zinc-300">{offer.description}</p>
+                        )}
+
+                        {(startDate || endDate) && (
+                          <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 mb-4">
+                            <Calendar className="w-4 h-4" />
+                            <span>
+                              {startDate && endDate ? `${startDate} - ${endDate}` : startDate ? `From ${startDate}` : endDate ? `Until ${endDate}` : ''}
+                            </span>
+                          </div>
+                        )}
+
+                        {isAdmin && (
+                          <div className="flex gap-2 mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                            <Button size="sm" variant="outline" className="flex-1 rounded-lg" onClick={() => openEdit(offer)}>
+                              <Pencil className="w-4 h-4 mr-2" /> Edit
+                            </Button>
+                            <Button size="sm" variant="outline" className="flex-1 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 border-red-200 dark:border-red-800" onClick={() => setDeleteTarget(offer)}>
+                              <Trash2 className="w-4 h-4 mr-2" /> Delete
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             )}
           </div>
-
-          {loading ? (
-            <LoadingSpinner className="py-24" label="Loading offers..." />
-          ) : offers.length === 0 ? (
-            <div className="text-center py-24 bg-zinc-50 rounded-2xl border border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800">
-              <Tag className="w-10 h-10 text-zinc-300 mx-auto mb-3 dark:text-zinc-600" />
-              <p className="text-zinc-500 font-medium dark:text-zinc-300">No offers available right now</p>
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {offers.map((offer) => (
-                <div key={offer.id} className="bg-white rounded-2xl border border-zinc-200 shadow-sm overflow-hidden dark:bg-zinc-900 dark:border-zinc-800">
-                  <div className="h-1 bg-[#C70010]" />
-                  <div className="p-6 flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <Badge className="mb-3 bg-[#C70010] text-white">{offerBadgeLabel(offer)}</Badge>
-                      <h2 className="text-xl font-bold text-zinc-900 mb-2 dark:text-zinc-100">{offer.title}</h2>
-                      {offer.description && <p className="text-zinc-600 text-sm leading-relaxed dark:text-zinc-300">{offer.description}</p>}
-                    </div>
-                    {isAdmin && (
-                      <div className="flex gap-2 shrink-0">
-                        <Button size="sm" variant="outline" className="rounded-xl" onClick={() => openEdit(offer)}><Pencil className="w-4 h-4" /></Button>
-                        <Button size="sm" variant="outline" className="rounded-xl text-red-600 hover:bg-red-50 border-red-200" onClick={() => setDeleteTarget(offer)}><Trash2 className="w-4 h-4" /></Button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </div>
 
