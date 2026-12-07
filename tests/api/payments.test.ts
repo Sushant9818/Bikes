@@ -35,8 +35,15 @@ describe('POST /api/payments/create-intent', () => {
 
   it('requires authentication', async () => {
     requireUserMock.mockRejectedValue(new ApiError(401, 'Not authenticated'))
-    const req = new Request('http://localhost/api/payments/create-intent', { method: 'POST', body: JSON.stringify({}) })
-    const res = await createIntent(req as never)
+    const req = {
+      json: async () => ({
+        customerName: 'John',
+        phone: '9800000000',
+        email: 'john@example.com',
+        address: 'Kathmandu',
+      }),
+    } as never
+    const res = await createIntent(req)
     expect(res.status).toBe(401)
   })
 
@@ -45,14 +52,16 @@ describe('POST /api/payments/create-intent', () => {
     createOrderDraftMock.mockResolvedValue({ id: 5, totalAmount: 1700 })
     paymentIntentsCreateMock.mockResolvedValue({ id: 'pi_123', client_secret: 'secret_abc' })
 
-    const req = new Request('http://localhost/api/payments/create-intent', {
-      method: 'POST',
-      body: JSON.stringify({
-        customerName: 'John', phone: '9800000000', address: 'Kathmandu',
+    const req = {
+      json: async () => ({
+        customerName: 'John',
+        phone: '9800000000',
+        email: 'john@example.com',
+        address: 'Kathmandu',
         items: [{ partId: 10, quantity: 2 }],
       }),
-    })
-    const res = await createIntent(req as never)
+    } as never
+    const res = await createIntent(req)
     const body = await res.json()
 
     expect(res.status).toBe(200)
@@ -70,10 +79,11 @@ describe('POST /api/payments/webhook', () => {
 
   it('rejects a request with an invalid signature', async () => {
     constructEventMock.mockImplementation(() => { throw new Error('bad sig') })
-    const req = new Request('http://localhost/api/payments/webhook', {
-      method: 'POST', body: '{}', headers: { 'stripe-signature': 'bad' },
-    })
-    const res = await webhook(req as never)
+    const req = {
+      text: async () => '{}',
+      headers: new Headers({ 'stripe-signature': 'bad' }),
+    } as never
+    const res = await webhook(req)
     expect(res.status).toBe(400)
   })
 
@@ -84,10 +94,11 @@ describe('POST /api/payments/webhook', () => {
     })
     findOrderByStripePaymentIntentIdMock.mockResolvedValue({ id: 5 })
 
-    const req = new Request('http://localhost/api/payments/webhook', {
-      method: 'POST', body: '{}', headers: { 'stripe-signature': 'sig_valid' },
-    })
-    const res = await webhook(req as never)
+    const req = {
+      text: async () => '{}',
+      headers: new Headers({ 'stripe-signature': 'sig_valid' }),
+    } as never
+    const res = await webhook(req)
 
     expect(res.status).toBe(200)
     expect(finalizeOrderMock).toHaveBeenCalledWith(5)

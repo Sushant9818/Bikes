@@ -44,14 +44,16 @@ describe('POST /api/webhooks/clerk', () => {
       },
     })
 
-    const req = new Request('http://localhost/api/webhooks/clerk', { method: 'POST', body: '{}' })
+    const req = {
+      text: async () => '{}',
+    } as never
     const res = await POST(req)
 
     expect(res.status).toBe(200)
     expect(prisma.user.upsert).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { clerkUserId: 'user_123' },
-        create: expect.objectContaining({ email: 'john@example.com', role: 'CLIENT' }),
+        create: expect.objectContaining({ email: 'john@example.com', role: 'USER' }),
       })
     )
   })
@@ -72,7 +74,9 @@ describe('POST /api/webhooks/clerk', () => {
       },
     })
 
-    const req = new Request('http://localhost/api/webhooks/clerk', { method: 'POST', body: '{}' })
+    const req = {
+      text: async () => '{}',
+    } as never
     await POST(req)
 
     expect(prisma.user.upsert).toHaveBeenCalledWith(
@@ -94,7 +98,9 @@ describe('POST /api/webhooks/clerk', () => {
       },
     })
 
-    const req = new Request('http://localhost/api/webhooks/clerk', { method: 'POST', body: '{}' })
+    const req = {
+      text: async () => '{}',
+    } as never
     await POST(req)
 
     expect(prisma.user.upsert).toHaveBeenCalledWith(
@@ -107,7 +113,9 @@ describe('POST /api/webhooks/clerk', () => {
       throw new Error('bad signature')
     })
 
-    const req = new Request('http://localhost/api/webhooks/clerk', { method: 'POST', body: '{}' })
+    const req = {
+      text: async () => '{}',
+    } as never
     const res = await POST(req)
 
     expect(res.status).toBe(400)
