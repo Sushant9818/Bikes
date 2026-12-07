@@ -10,6 +10,8 @@ import { CheckCircle, Clock, AlertCircle, ArrowRight, Loader } from 'lucide-reac
 function CheckoutSuccessContent() {
   const searchParams = useSearchParams()
   const status = searchParams.get('redirect_status')
+  const paymentMethod = searchParams.get('method')
+  const isCashOnPickup = paymentMethod === 'cash'
 
   if (status === 'succeeded') {
     return (
@@ -19,23 +21,51 @@ function CheckoutSuccessContent() {
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 dark:bg-green-900/30 mb-8">
               <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
             </div>
-            <h1 className="text-4xl font-bold text-zinc-900 mb-3 dark:text-zinc-100">Payment Successful!</h1>
-            <p className="text-lg text-zinc-600 mb-8 dark:text-zinc-400">Your order has been placed successfully. We're processing it now.</p>
+            {isCashOnPickup ? (
+              <>
+                <h1 className="text-4xl font-bold text-zinc-900 mb-3 dark:text-zinc-100">Order Complete - Pay Cash on Pickup!</h1>
+                <p className="text-lg text-zinc-600 mb-8 dark:text-zinc-400">Your order has been confirmed. Please pay cash when you pick up your order.</p>
+              </>
+            ) : (
+              <>
+                <h1 className="text-4xl font-bold text-zinc-900 mb-3 dark:text-zinc-100">Payment Successful!</h1>
+                <p className="text-lg text-zinc-600 mb-8 dark:text-zinc-400">Your order has been placed successfully. We're processing it now.</p>
+              </>
+            )}
 
             <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-8 mb-8">
               <div className="space-y-4">
-                <div className="flex items-center gap-3 text-left">
-                  <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
-                  <span className="text-zinc-700 dark:text-zinc-300">Order confirmed and payment received</span>
-                </div>
-                <div className="flex items-center gap-3 text-left">
-                  <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                  <span className="text-zinc-700 dark:text-zinc-300">Email confirmation will be sent within minutes</span>
-                </div>
-                <div className="flex items-center gap-3 text-left">
-                  <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
-                  <span className="text-zinc-700 dark:text-zinc-300">Track your order in My Orders</span>
-                </div>
+                {isCashOnPickup ? (
+                  <>
+                    <div className="flex items-center gap-3 text-left">
+                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Order confirmed - Ready for pickup</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-left">
+                      <Clock className="w-5 h-5 text-orange-600 dark:text-orange-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Pay cash amount in full at pickup</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-left">
+                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Confirmation email with pickup details sent</span>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-3 text-left">
+                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Order confirmed and payment received</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-left">
+                      <Clock className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Email confirmation will be sent within minutes</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-left">
+                      <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
+                      <span className="text-zinc-700 dark:text-zinc-300">Track your order in My Orders</span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
