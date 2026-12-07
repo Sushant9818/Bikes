@@ -202,3 +202,99 @@ export async function sendAppointmentNotification(data: AppointmentNotificationD
     console.error('Failed to send appointment notification email:', error)
   }
 }
+
+interface AdminOrderAlertData {
+  orderId: number
+  customerName: string
+  customerEmail: string
+  items: Array<{ partName: string; quantity: number; price: number }>
+  totalAmount: number
+  paymentMethod: string
+}
+
+export async function sendAdminOrderAlert(data: AdminOrderAlertData) {
+  try {
+    if (!resend) {
+      console.log('Resend API key not configured, skipping email')
+      return
+    }
+
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@suzuki-bike.com'
+    const itemsList = data.items
+      .map((item) => `${item.partName} (qty: ${item.quantity}, Rs ${item.price})`)
+      .join('<br>')
+
+    await resend.emails.send({
+      from: 'Suzuki Bike <noreply@suzuki-bike.com>',
+      to: adminEmail,
+      subject: `🛒 New Order #${data.orderId}`,
+      html: `
+        <h1>New Order Received</h1>
+        <p><strong>Order ID:</strong> #${data.orderId}</p>
+
+        <h2>Customer Information</h2>
+        <p><strong>Name:</strong> ${data.customerName}</p>
+        <p><strong>Email:</strong> ${data.customerEmail}</p>
+
+        <h2>Order Items</h2>
+        <p>${itemsList}</p>
+
+        <h2>Order Summary</h2>
+        <p><strong>Total Amount:</strong> Rs ${data.totalAmount.toLocaleString()}</p>
+        <p><strong>Payment Method:</strong> ${data.paymentMethod}</p>
+
+        <p><a href="https://suzuki-bike.com/admin/orders/${data.orderId}">View Order Details</a></p>
+      `,
+    })
+  } catch (error) {
+    console.error('Failed to send admin order alert email:', error)
+  }
+}
+
+interface AdminAppointmentAlertData {
+  appointmentId: number
+  customerName: string
+  customerEmail: string
+  bikeModel: string
+  appointmentDate: string
+  appointmentTime: string
+  services: string[]
+  phoneNumber?: string
+}
+
+export async function sendAdminAppointmentAlert(data: AdminAppointmentAlertData) {
+  try {
+    if (!resend) {
+      console.log('Resend API key not configured, skipping email')
+      return
+    }
+
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@suzuki-bike.com'
+    const servicesList = data.services.join(', ')
+
+    await resend.emails.send({
+      from: 'Suzuki Bike <noreply@suzuki-bike.com>',
+      to: adminEmail,
+      subject: `📅 New Service Appointment #${data.appointmentId}`,
+      html: `
+        <h1>New Service Appointment</h1>
+        <p><strong>Appointment ID:</strong> #${data.appointmentId}</p>
+
+        <h2>Customer Information</h2>
+        <p><strong>Name:</strong> ${data.customerName}</p>
+        <p><strong>Email:</strong> ${data.customerEmail}</p>
+        ${data.phoneNumber ? `<p><strong>Phone:</strong> ${data.phoneNumber}</p>` : ''}
+
+        <h2>Appointment Details</h2>
+        <p><strong>Bike Model:</strong> ${data.bikeModel}</p>
+        <p><strong>Date:</strong> ${data.appointmentDate}</p>
+        <p><strong>Time:</strong> ${data.appointmentTime}</p>
+        <p><strong>Services:</strong> ${servicesList}</p>
+
+        <p><a href="https://suzuki-bike.com/admin/appointments/${data.appointmentId}">View Appointment Details</a></p>
+      `,
+    })
+  } catch (error) {
+    console.error('Failed to send admin appointment alert email:', error)
+  }
+}

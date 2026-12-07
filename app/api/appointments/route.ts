@@ -5,6 +5,7 @@ import { handleApiError } from '@/lib/api-error'
 import { appointmentCreateSchema, appointmentStatusEnum } from '@/lib/validations/appointment'
 import { toAppointmentDto } from '@/lib/appointments'
 import { sendAppointmentConfirmationEmail } from '@/lib/email'
+import { sendAdminAppointmentAlert } from '@/lib/email-service'
 import { ServiceType } from '@prisma/client'
 
 export async function POST(req: NextRequest) {
@@ -75,6 +76,26 @@ export async function POST(req: NextRequest) {
       await sendAppointmentConfirmationEmail(appointmentWithServices, user.email).catch(
         (err) => console.error('Failed to send appointment confirmation email:', err)
       )
+    }
+
+    // Send admin notification
+    if (appointmentWithServices && user.email) {
+      const appointmentDate = appointmentWithServices.preferredDate.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+      const services = appointmentWithServices.services.map((s) => s.service)
+
+      await sendAdminAppointmentAlert({
+        appointmentId: appointmentWithServices.id,
+        customerName: user.fullName || user.username,
+        customerEmail: user.email,
+        bikeModel: appointmentWithServices.bikeModel,
+        appointmentDate,
+        appointmentTime: appointmentWithServices.preferredTime,
+        services,
+      }).catch((err) => console.error('Failed to send admin appointment alert:', err))
     }
 
     return NextResponse.json(toAppointmentDto(appointment), { status: 201 })
