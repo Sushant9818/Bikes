@@ -11,6 +11,7 @@ import Footer from '@/components/Footer'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import ReviewForm from '@/components/ReviewForm'
 import ReviewsList from '@/components/ReviewsList'
+import ProductRecommendations from '@/components/ProductRecommendations'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ShoppingCart, Heart, Share2 } from 'lucide-react'
@@ -182,6 +183,8 @@ export default function PartDetailPage() {
               )}
             </div>
           </div>
+
+          <ProductRecommendations currentPartId={parseInt(id)} />
 
           {relatedParts.length > 0 && (
             <div className="mt-16">

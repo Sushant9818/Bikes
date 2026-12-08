@@ -1,53 +1,61 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { NextRequest, NextResponse } from 'next/server'
+import { prisma } from '@/lib/prisma'
+import { requireUser } from '@/lib/auth'
+import { handleApiError } from '@/lib/api-error'
 
-export async function GET(request: NextRequest) {
+export async function GET(req: NextRequest) {
   try {
-    const limit = 8;
+    const user = await requireUser()
+    const { searchParams } = new URL(req.url)
+    const partId = searchParams.get('partId')
+    const limit = parseInt(searchParams.get('limit') || '8')
 
-    // Get all parts with stats
-    const parts = await prisma.part.findMany({
-      include: {
-        reviews: { select: { rating: true } },
-        _count: { select: { orderItems: true } },
-      },
-      take: Math.min(limit * 3, 100),
-    });
-
-    if (parts.length === 0) {
-      return NextResponse.json({ recommendations: [] });
+    if (!partId) {
+      return NextResponse.json({ error: 'partId required' }, { status: 400 })
     }
 
-    // Calculate scores
-    const partsWithScores = parts.map(part => {
-      const avgRating = part.reviews.length > 0
-        ? part.reviews.reduce((sum, r) => sum + r.rating, 0) / part.reviews.length
-        : 0;
+    const currentPart = await prisma.part.findUnique({ where: { id: parseInt(partId) } })
+    if (!currentPart) {
+      return NextResponse.json({ error: 'Part not found' }, { status: 404 })
+    }
 
-      const purchaseCount = part._count.orderItems || 0;
-      const score = (purchaseCount * 2) + (avgRating * 10);
+    const userOrders = await prisma.order.findMany({
+      where: { userId: user.id, status: 'PAID' },
+      include: { items: { include: { part: true } } },
+      take: 10,
+      orderBy: { createdAt: 'desc' },
+    })
 
-      return {
-        id: part.id,
-        partName: part.partName,
-        imageUrl: part.imageUrl,
-        price: part.price,
-        avgRating: Math.round(avgRating * 10) / 10,
-        purchaseCount,
-        score,
-      };
-    });
+    const userPurchasedPartIds = new Set<number>()
+    const userPartTypes = new Set<string>()
 
-    // Sort by score and limit
-    const recommendations = partsWithScores
-      .sort((a, b) => b.score - a.score)
+    userOrders.forEach((order) => {
+      order.items.forEach((item) => {
+        userPurchasedPartIds.add(item.partId)
+        userPartTypes.add(item.part.type)
+      })
+    })
+
+    const recommendedParts = await prisma.part.findMany({
+      where: {
+        id: { not: parseInt(partId) },
+        type: currentPart.type,
+        status: 'ACTIVE',
+      },
+      select: { id: true, partName: true, price: true, imageUrl: true, type: true, quantity: true },
+      take: limit,
+    })
+
+    const sortedParts = recommendedParts
+      .sort((a, b) => {
+        const aInHistory = userPurchasedPartIds.has(a.id) ? 1 : 0
+        const bInHistory = userPurchasedPartIds.has(b.id) ? 1 : 0
+        return bInHistory - aInHistory
+      })
       .slice(0, limit)
-      .map(({ score, ...rest }) => rest);
 
-    return NextResponse.json({ recommendations });
-  } catch (error) {
-    console.error('Error fetching recommendations:', error);
-    // Return empty recommendations instead of error
-    return NextResponse.json({ recommendations: [] });
+    return NextResponse.json({ recommendations: sortedParts })
+  } catch (err) {
+    return handleApiError(err)
   }
 }
