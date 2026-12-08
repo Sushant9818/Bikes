@@ -6,52 +6,30 @@ import { handleApiError } from '@/lib/api-error'
 export async function GET(req: NextRequest) {
   try {
     await requireAdmin()
+    const { searchParams } = new URL(req.url)
+    const status = searchParams.get('status') || 'pending'
+    const limit = parseInt(searchParams.get('limit') || '20')
+    const page = parseInt(searchParams.get('page') || '1')
+    const skip = (page - 1) * limit
 
-    const page = req.nextUrl.searchParams.get('page') ? parseInt(req.nextUrl.searchParams.get('page')!) : 1
-    const pageSize = 10
-    const partId = req.nextUrl.searchParams.get('partId')
+    const where = status === 'pending' ? { approved: false } : { approved: true }
 
-    const where: any = {}
-    if (partId) where.partId = parseInt(partId)
-
-    const total = await prisma.review.count({ where })
-    const reviews = await prisma.review.findMany({
-      where,
-      include: {
-        user: { select: { username: true, email: true, avatar: true } },
-        part: { select: { id: true, partName: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    })
-
-    const stats = await prisma.review.groupBy({
-      by: ['rating'],
-      where,
-      _count: true,
-    })
-
-    const ratingStats = stats.reduce((acc, s) => {
-      acc[s.rating] = s._count
-      return acc
-    }, {} as Record<number, number>)
+    const [reviews, total] = await Promise.all([
+      prisma.review.findMany({
+        where,
+        include: { user: true, part: true },
+        orderBy: { createdAt: 'desc' },
+        skip,
+        take: limit,
+      }),
+      prisma.review.count({ where }),
+    ])
 
     return NextResponse.json({
       reviews,
-      pagination: {
-        page,
-        pageSize,
-        total,
-        totalPages: Math.ceil(total / pageSize),
-      },
-      stats: {
-        total,
-        averageRating: total > 0
-          ? reviews.reduce((sum, r) => sum + r.rating, 0) / total
-          : 0,
-        ratingDistribution: ratingStats,
-      },
+      total,
+      page,
+      pages: Math.ceil(total / limit),
     })
   } catch (err) {
     return handleApiError(err)

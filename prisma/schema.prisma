@@ -291,6 +291,7 @@ model Review {
   rating    Int
   title     String
   content   String?
+  approved  Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 

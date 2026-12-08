@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Star, Trash2, AlertCircle } from 'lucide-react'
+import { Star, Trash2, AlertCircle, Check, X } from 'lucide-react'
 import ConfirmDeleteDialog from '@/components/ConfirmDeleteDialog'
 
 interface Review {
@@ -9,6 +9,7 @@ interface Review {
   rating: number
   title: string
   content?: string
+  approved: boolean
   createdAt: string
   user: {
     username: string
@@ -27,27 +28,62 @@ export default function ReviewsTable() {
   const [page, setPage] = useState(1)
   const [totalPages, setTotalPages] = useState(1)
   const [stats, setStats] = useState<any>(null)
+  const [status, setStatus] = useState('pending')
   const [deleteDialog, setDeleteDialog] = useState({ open: false, item: null as Review | null })
   const [deleting, setDeleting] = useState(false)
+  const [approving, setApproving] = useState<string | null>(null)
 
   useEffect(() => {
     fetchReviews()
-  }, [page])
+  }, [page, status])
 
   const fetchReviews = async () => {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch(`/api/admin/reviews?page=${page}`)
+      const response = await fetch(`/api/admin/reviews?status=${status}&page=${page}`)
       if (!response.ok) throw new Error('Failed to fetch reviews')
       const data = await response.json()
       setReviews(data.reviews)
-      setTotalPages(data.pagination.totalPages)
-      setStats(data.stats)
+      setTotalPages(data.pages || 1)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load reviews')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleApprove = async (reviewId: string) => {
+    setApproving(reviewId)
+    try {
+      const response = await fetch(`/api/admin/reviews/${reviewId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved: true }),
+      })
+      if (!response.ok) throw new Error('Failed to approve review')
+      setReviews((prev) => prev.map((r) => r.id === reviewId ? { ...r, approved: true } : r))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to approve review')
+    } finally {
+      setApproving(null)
+    }
+  }
+
+  const handleReject = async (reviewId: string) => {
+    setApproving(reviewId)
+    try {
+      const response = await fetch(`/api/admin/reviews/${reviewId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ approved: false }),
+      })
+      if (!response.ok) throw new Error('Failed to reject review')
+      setReviews((prev) => prev.map((r) => r.id === reviewId ? { ...r, approved: false } : r))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to reject review')
+    } finally {
+      setApproving(null)
     }
   }
 
@@ -127,6 +163,23 @@ export default function ReviewsTable() {
         </div>
       )}
 
+      {/* Filter Tabs */}
+      <div className="flex gap-2 mb-6 border-b border-zinc-200 dark:border-zinc-800">
+        {['pending', 'approved'].map((tab) => (
+          <button
+            key={tab}
+            onClick={() => { setStatus(tab); setPage(1); }}
+            className={`px-4 py-3 font-medium transition-colors ${
+              status === tab
+                ? 'text-[#C70010] border-b-2 border-[#C70010]'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+            }`}
+          >
+            {tab.charAt(0).toUpperCase() + tab.slice(1)}
+          </button>
+        ))}
+      </div>
+
       {/* Table */}
       <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 overflow-hidden">
         <div className="overflow-x-auto">
@@ -137,8 +190,9 @@ export default function ReviewsTable() {
                 <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Title</th>
                 <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">User</th>
                 <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Rating</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Status</th>
                 <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Date</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Action</th>
+                <th className="px-6 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
@@ -177,17 +231,48 @@ export default function ReviewsTable() {
                         ))}
                       </div>
                     </td>
+                    <td className="px-6 py-4 text-sm">
+                      <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
+                        review.approved
+                          ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
+                          : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400'
+                      }`}>
+                        {review.approved ? 'Approved' : 'Pending'}
+                      </span>
+                    </td>
                     <td className="px-6 py-4 text-sm text-zinc-600 dark:text-zinc-300">
                       {new Date(review.createdAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-sm">
-                      <button
-                        onClick={() => setDeleteDialog({ open: true, item: review })}
-                        className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                        title="Delete review"
-                      >
-                        <Trash2 size={18} />
-                      </button>
+                      <div className="flex gap-2">
+                        {!review.approved && (
+                          <button
+                            onClick={() => handleApprove(review.id)}
+                            disabled={approving === review.id}
+                            className="p-2 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-colors disabled:opacity-50"
+                            title="Approve review"
+                          >
+                            <Check size={18} />
+                          </button>
+                        )}
+                        {!review.approved && (
+                          <button
+                            onClick={() => handleReject(review.id)}
+                            disabled={approving === review.id}
+                            className="p-2 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/20 rounded-lg transition-colors disabled:opacity-50"
+                            title="Reject review"
+                          >
+                            <X size={18} />
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setDeleteDialog({ open: true, item: review })}
+                          className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                          title="Delete review"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))

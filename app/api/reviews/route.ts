@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
     }
 
     const reviews = await prisma.review.findMany({
-      where: { partId: parseInt(partId) },
+      where: { partId: parseInt(partId), approved: true },
       include: {
         user: {
           select: { username: true, avatar: true },
