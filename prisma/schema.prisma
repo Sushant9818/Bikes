@@ -100,6 +100,7 @@ model User {
   ticketReplies   TicketReply[]
   webhooks       Webhook[]
   returns         Return[]
+  savedSearches   SavedSearch[]
 
   @@map("users")
 }
@@ -694,4 +695,17 @@ model WebhookDelivery {
   createdAt       DateTime  @default(now()) @map("created_at")
 
   @@map("webhook_deliveries")
+}
+
+model SavedSearch {
+  id              Int       @id @default(autoincrement())
+  userId          Int       @map("user_id")
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String
+  query           String
+  filters         Json?
+  sortBy          String    @default("relevance") @map("sort_by")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@map("saved_searches")
 }
