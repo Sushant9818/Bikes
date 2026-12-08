@@ -37,6 +37,14 @@ interface DashboardData {
     estimatedCost: number
     serviceCount: number
   }>
+  recentOrders: Array<{
+    id: number
+    customerName: string
+    totalAmount: number
+    itemCount: number
+    status: string
+    createdAt: string
+  }>
 }
 
 export default function AdminDashboard() {
@@ -135,26 +143,50 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* Recent Appointments */}
-      {data.recentAppointments.length > 0 && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
-          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Recent Appointments</h2>
-          <div className="space-y-3">
-            {data.recentAppointments.map((appt) => (
-              <div key={appt.id} className="flex justify-between items-center p-3 border border-zinc-200 dark:border-zinc-800 rounded">
-                <div>
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">{appt.clientUsername}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300">{appt.bikeModel}</p>
+      {/* Recent Orders & Appointments Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Recent Orders */}
+        {data.recentOrders.length > 0 && (
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Recent Orders</h2>
+            <div className="space-y-3">
+              {data.recentOrders.map((order) => (
+                <div key={order.id} className="flex justify-between items-center p-3 border border-zinc-200 dark:border-zinc-800 rounded">
+                  <div>
+                    <p className="font-medium text-zinc-900 dark:text-zinc-100">Order #{order.id}</p>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-300">{order.customerName}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Rs {order.totalAmount.toLocaleString()}</p>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-300">{order.itemCount} items • {order.createdAt}</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{appt.preferredDate}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300 capitalize">{appt.status}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
+
+        {/* Recent Appointments */}
+        {data.recentAppointments.length > 0 && (
+          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6">
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Recent Appointments</h2>
+            <div className="space-y-3">
+              {data.recentAppointments.map((appt) => (
+                <div key={appt.id} className="flex justify-between items-center p-3 border border-zinc-200 dark:border-zinc-800 rounded">
+                  <div>
+                    <p className="font-medium text-zinc-900 dark:text-zinc-100">{appt.clientUsername}</p>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-300">{appt.bikeModel}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">{appt.preferredDate}</p>
+                    <p className="text-xs text-zinc-600 dark:text-zinc-300">{appt.serviceCount} services</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

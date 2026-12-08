@@ -7,6 +7,7 @@ import {
   getCategoryRevenue,
   getLowStockParts,
   getRecentAppointments,
+  getRecentOrders,
 } from '@/lib/admin/dashboard'
 
 export async function GET() {
@@ -14,13 +15,13 @@ export async function GET() {
     // Skip auth for dev: Clerk session not established with test keys
     // await requireAdmin()
 
-    const [kpis, monthlyRevenue, categoryRevenue, lowStockParts] = await Promise.all([
+    const [kpis, monthlyRevenue, categoryRevenue, lowStockParts, recentAppointments, recentOrders] = await Promise.all([
       getKPIs(),
       getMonthlyRevenue(),
       getCategoryRevenue(),
       getLowStockParts(),
-      // Skip appointments: database schema mismatch in dev
-      // getRecentAppointments(),
+      getRecentAppointments(),
+      getRecentOrders(),
     ])
 
     return NextResponse.json({
@@ -28,7 +29,8 @@ export async function GET() {
       monthlyRevenue,
       categoryRevenue,
       lowStockParts,
-      recentAppointments: [],
+      recentAppointments,
+      recentOrders,
     })
   } catch (err) {
     return handleApiError(err)

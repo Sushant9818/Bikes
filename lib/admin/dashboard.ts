@@ -182,13 +182,12 @@ export async function getRecentAppointments() {
   const appointments = await prisma.appointment.findMany({
     where: {
       status: {
-        in: ['PENDING', 'APPROVED', 'IN_PROGRESS'],
+        in: ['PENDING', 'APPROVED', 'CONFIRMED'],
       },
     },
     take: 8,
     orderBy: { createdAt: 'desc' },
     include: {
-      user: true,
       services: true,
     },
   })
@@ -197,9 +196,28 @@ export async function getRecentAppointments() {
     id: apt.id,
     clientUsername: apt.clientUsername,
     bikeModel: apt.bikeModel,
-    preferredDate: apt.preferredDate.toISOString(),
+    preferredDate: apt.preferredDate.toISOString().split('T')[0],
     status: apt.status,
-    estimatedCost: apt.estimatedCost,
+    estimatedCost: apt.estimatedCost || 0,
     serviceCount: apt.services.length,
+  }))
+}
+
+export async function getRecentOrders() {
+  const orders = await prisma.order.findMany({
+    take: 8,
+    orderBy: { createdAt: 'desc' },
+    include: {
+      items: true,
+    },
+  })
+
+  return orders.map((order) => ({
+    id: order.id,
+    customerName: order.customerName,
+    totalAmount: order.totalAmount,
+    itemCount: order.items.length,
+    status: order.status,
+    createdAt: order.createdAt.toISOString().split('T')[0],
   }))
 }
