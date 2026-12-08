@@ -6,6 +6,7 @@ import { appointmentCreateSchema, appointmentStatusEnum } from '@/lib/validation
 import { toAppointmentDto } from '@/lib/appointments'
 import { sendAppointmentConfirmationEmail } from '@/lib/email'
 import { sendAdminAppointmentAlert } from '@/lib/email-service'
+import { sendAppointmentConfirmationSMS } from '@/lib/sms-service'
 import { ServiceType } from '@prisma/client'
 
 export async function POST(req: NextRequest) {
@@ -76,6 +77,30 @@ export async function POST(req: NextRequest) {
       await sendAppointmentConfirmationEmail(appointmentWithServices, user.email).catch(
         (err) => console.error('Failed to send appointment confirmation email:', err)
       )
+    }
+
+    // Send SMS if enabled
+    if (appointmentWithServices) {
+      const notifPrefs = await prisma.notificationPreference.findUnique({
+        where: { userId: user.id },
+      })
+      if (notifPrefs?.smsNotifs && appointmentWithServices.phoneNumber) {
+        const appointmentDate = appointmentWithServices.preferredDate.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })
+        const services = appointmentWithServices.services.map((s) => s.service)
+
+        await sendAppointmentConfirmationSMS({
+          phoneNumber: appointmentWithServices.phoneNumber,
+          customerName: user.fullName || user.username,
+          appointmentId: appointmentWithServices.id,
+          bikeModel: appointmentWithServices.bikeModel,
+          appointmentDate,
+          appointmentTime: appointmentWithServices.preferredTime,
+        }).catch((err) => console.error('Failed to send appointment SMS:', err))
+      }
     }
 
     // Send admin notification

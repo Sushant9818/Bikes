@@ -1,6 +1,7 @@
 import { prisma } from '@/lib/prisma'
 import { ApiError } from '@/lib/api-error'
 import { sendOrderConfirmationEmail, sendOrderAlertAdminEmail, sendLowStockAlertEmail } from '@/lib/email'
+import { sendOrderConfirmationSMS } from '@/lib/sms-service'
 import type { User, Order, OrderItem } from '@prisma/client'
 
 export interface OrderItemInput {
@@ -91,6 +92,21 @@ export async function finalizeOrder(orderId: number): Promise<void> {
   if (updatedOrder) {
     await sendOrderConfirmationEmail(updatedOrder)
     await sendOrderAlertAdminEmail(updatedOrder)
+
+    // Send SMS if user has SMS notifications enabled and has a phone number
+    if (updatedOrder.phone && updatedOrder.userId) {
+      const notifPrefs = await prisma.notificationPreference.findUnique({
+        where: { userId: updatedOrder.userId },
+      })
+      if (notifPrefs?.smsNotifs) {
+        await sendOrderConfirmationSMS({
+          phoneNumber: updatedOrder.phone,
+          customerName: updatedOrder.customerName,
+          orderId: updatedOrder.id,
+          totalAmount: updatedOrder.totalAmount,
+        }).catch((err) => console.error('Failed to send order SMS:', err))
+      }
+    }
   }
 
   for (const partId of lowStockPartIds) {
