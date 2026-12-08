@@ -21,7 +21,7 @@ vi.mock('@/lib/email', () => ({
 import { POST } from '@/app/api/appointments/route'
 import { GET as GET_MY } from '@/app/api/appointments/my/route'
 import { GET as GET_BY_ID } from '@/app/api/appointments/[id]/route'
-import { PUT as RESCHEDULE } from '@/app/api/appointments/[id]/reschedule/route'
+import { PATCH as RESCHEDULE } from '@/app/api/appointments/[id]/reschedule/route'
 import { PUT as CANCEL } from '@/app/api/appointments/[id]/cancel/route'
 
 const clientUser = { id: 1, username: 'client1', role: 'CLIENT' }
@@ -69,18 +69,20 @@ describe('GET /api/appointments/[id]', () => {
   })
 })
 
-describe('PUT /api/appointments/[id]/reschedule', () => {
+describe('PATCH /api/appointments/[id]/reschedule', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('rejects rescheduling a non-PENDING appointment', async () => {
+  it('allows rescheduling an appointment if the slot is available', async () => {
     requireUserMock.mockResolvedValue(clientUser)
-    ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', status: 'APPROVED' })
+    ;(prisma.appointment.findUnique as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ id: 1, userId: 1, clientUsername: 'client1', status: 'PENDING' })
+    ;(prisma.appointment.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue(null)
+    ;(prisma.appointment.update as ReturnType<typeof vi.fn>).mockResolvedValue({ id: 1, userId: 1, clientUsername: 'client1', preferredDate: '2026-09-01', preferredTime: '11:00', services: [] })
     const req = {
       nextUrl: new URL('http://localhost/api/appointments/1/reschedule'),
-      json: async () => ({ preferredDate: '2026-09-01', preferredTime: '11:00 AM' }),
+      json: async () => ({ preferredDate: '2026-09-01', preferredTime: '11:00' }),
     } as never
     const res = await RESCHEDULE(req, { params: Promise.resolve({ id: '1' }) })
-    expect(res.status).toBe(400)
+    expect(res.status).toBe(200)
   })
 })
 

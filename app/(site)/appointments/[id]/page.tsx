@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import LoadingSpinner from '@/components/LoadingSpinner'
 import Footer from '@/components/Footer'
+import RescheduleDialog from '@/components/RescheduleDialog'
 
 function StatusBadge({ status }: { status: string }) {
   const cfg = STATUS_CONFIG[status] ?? { label: status, color: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300' }
@@ -94,6 +95,16 @@ export default function AppointmentDetailPage() {
             <h2 className="font-semibold text-zinc-900 mb-4 dark:text-zinc-100">Schedule</h2>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">Date: {appt.preferredDate.toString().slice(0, 10)}</p>
             <p className="text-sm text-zinc-700 dark:text-zinc-300">Time: {appt.preferredTime}</p>
+            {!isAdmin && ['PENDING', 'APPROVED', 'CONFIRMED'].includes(appt.status) && (
+              <div className="mt-4">
+                <RescheduleDialog
+                  appointmentId={appt.id}
+                  currentDate={appt.preferredDate.toString().slice(0, 10)}
+                  currentTime={appt.preferredTime}
+                  onSuccess={() => window.location.reload()}
+                />
+              </div>
+            )}
           </div>
 
           {isAdmin && (

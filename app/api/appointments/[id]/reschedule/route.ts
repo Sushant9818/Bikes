@@ -2,42 +2,55 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireUser } from '@/lib/auth'
 import { handleApiError } from '@/lib/api-error'
-import { appointmentRescheduleSchema } from '@/lib/validations/appointment'
-import { sendAppointmentConfirmationEmail } from '@/lib/email'
 
-export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
   try {
     const user = await requireUser()
-    const { id } = await params
     const body = await req.json()
-    const data = appointmentRescheduleSchema.parse(body)
+    const { preferredDate, preferredTime } = body
 
-    const appointmentId = parseInt(id)
+    if (!preferredDate || !preferredTime) {
+      return NextResponse.json(
+        { error: 'Date and time required' },
+        { status: 400 }
+      )
+    }
+
+    const dateObj = new Date(preferredDate)
+    if (isNaN(dateObj.getTime())) {
+      return NextResponse.json(
+        { error: 'Invalid date format' },
+        { status: 400 }
+      )
+    }
+
     const appointment = await prisma.appointment.findUnique({
-      where: { id: appointmentId },
-      include: { services: true },
+      where: { id: parseInt(params.id) },
     })
 
     if (!appointment) {
-      return NextResponse.json({ message: 'Appointment not found' }, { status: 404 })
+      return NextResponse.json(
+        { error: 'Appointment not found' },
+        { status: 404 }
+      )
     }
 
     if (appointment.userId !== user.id) {
-      return NextResponse.json({ message: 'Unauthorized' }, { status: 403 })
+      return NextResponse.json(
+        { error: 'Unauthorized' },
+        { status: 403 }
+      )
     }
 
-    const dateObj = new Date(data.preferredDate)
-    if (isNaN(dateObj.getTime())) {
-      return NextResponse.json({ message: 'Invalid date format' }, { status: 400 })
-    }
-
-    // Check if new slot is available (exclude current appointment from check)
     const conflict = await prisma.appointment.findFirst({
       where: {
         preferredDate: dateObj,
-        preferredTime: data.preferredTime,
+        preferredTime: preferredTime,
         status: { not: 'CANCELLED' },
-        id: { not: appointmentId },
+        id: { not: appointment.id },
       },
     })
 
@@ -49,20 +62,13 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     }
 
     const updated = await prisma.appointment.update({
-      where: { id: appointmentId },
+      where: { id: parseInt(params.id) },
       data: {
         preferredDate: dateObj,
-        preferredTime: data.preferredTime,
+        preferredTime: preferredTime,
       },
       include: { services: true },
     })
-
-    // Send confirmation email
-    if (user.email) {
-      await sendAppointmentConfirmationEmail(updated, user.email).catch(
-        (err) => console.error('Failed to send reschedule confirmation email:', err)
-      )
-    }
 
     return NextResponse.json(updated)
   } catch (err) {
