@@ -49,9 +49,9 @@ function RescheduleModal({ appt, onClose, onSuccess }: { appt: AppointmentDto; o
     setSaving(true)
     setError(null)
     const res = await fetch(`/api/appointments/${appt.id}/reschedule`, {
-      method: 'PUT',
+      method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bikeModel: appt.bikeModel, preferredDate: date, preferredTime: time }),
+      body: JSON.stringify({ preferredDate: date, preferredTime: time }),
     })
     setSaving(false)
     if (res.ok) { onSuccess() } else { const body = await res.json().catch(() => ({})); setError(body.message ?? 'Failed to reschedule') }
