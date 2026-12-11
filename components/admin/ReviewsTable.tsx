@@ -41,7 +41,7 @@ export default function ReviewsTable() {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch(`/api/admin/reviews?status=${status}&page=${page}`)
+      const response = await fetch(`/api/admin/reviews?status=${status}&page=${page}`, { credentials: 'include' })
       if (!response.ok) throw new Error('Failed to fetch reviews')
       const data = await response.json()
       setReviews(data.reviews)
@@ -58,6 +58,7 @@ export default function ReviewsTable() {
     try {
       const response = await fetch(`/api/admin/reviews/${reviewId}`, {
         method: 'PATCH',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ approved: true }),
       })
@@ -94,6 +95,7 @@ export default function ReviewsTable() {
     try {
       const response = await fetch(`/api/reviews/${deleteDialog.item.id}`, {
         method: 'DELETE',
+        credentials: 'include',
       })
 
       if (!response.ok) throw new Error('Failed to delete review')

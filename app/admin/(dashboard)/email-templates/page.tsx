@@ -28,7 +28,7 @@ export default function EmailTemplatesPage() {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/api/admin/email-templates')
+      const res = await fetch('/api/admin/email-templates', { credentials: 'include' })
       if (!res.ok) throw new Error('Failed to fetch templates')
       const data = await res.json()
       setTemplates(data)
@@ -48,6 +48,7 @@ export default function EmailTemplatesPage() {
 
       const res = await fetch(url, {
         method,
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(template),
       })
@@ -67,6 +68,7 @@ export default function EmailTemplatesPage() {
     try {
       const res = await fetch(`/api/admin/email-templates/${id}`, {
         method: 'DELETE',
+        credentials: 'include',
       })
 
       if (!res.ok) throw new Error('Failed to delete template')
