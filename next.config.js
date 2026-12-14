@@ -4,12 +4,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      config.externals.push('pg', 'pg-native');
-    }
-    return config;
-  },
+  turbopack: {},
   experimental: {
     serverActions: {
       allowedOrigins: ['*.pages.dev', '*.suzuki-bike.dev'],
