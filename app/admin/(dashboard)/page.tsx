@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import DashboardCards from '@/components/admin/DashboardCards'
 import RevenueChart from '@/components/admin/RevenueChart'
 import CategoryPieChart from '@/components/admin/CategoryPieChart'
+import LowStockAlerts from '@/components/admin/LowStockAlerts'
 
 interface DashboardData {
   kpis: {
@@ -123,25 +124,9 @@ export default function AdminDashboard() {
       </div>
 
       {/* Low Stock Alerts */}
-      {data.lowStockParts.length > 0 && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-6 mb-8">
-          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-4">Low Stock Alerts</h2>
-          <div className="space-y-2">
-            {data.lowStockParts.map((part) => (
-              <div key={part.id} className="flex justify-between items-center p-3 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded">
-                <div>
-                  <p className="font-medium text-zinc-900 dark:text-zinc-100">{part.name}</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300">SKU: {part.sku}</p>
-                </div>
-                <div className="text-right">
-                  <p className="font-semibold text-yellow-700 dark:text-yellow-500">{part.quantity} left</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-300">Min: {part.minStock}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="mb-8">
+        <LowStockAlerts />
+      </div>
 
       {/* Recent Orders & Appointments Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
