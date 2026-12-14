@@ -7,29 +7,20 @@
 3. Supabase account (database already set up)
 4. Clerk authentication keys
 
-## Step 1: Cloudflare Setup
-
-```bash
-# Login to Cloudflare
-wrangler login
-
-# This will open browser to authorize
-```
-
-## Step 2: Connect GitHub to Cloudflare Pages
+## Step 1: Connect GitHub to Cloudflare Pages
 
 1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
 2. Pages → Create a project → Connect to Git
-3. Select this repository (Sushant9818/Bikes)
-4. Configure build settings:
-   - **Framework preset**: Next.js
+3. Select repository: Sushant9818/Bikes
+4. Configure build settings (auto-detected as Next.js):
    - **Build command**: `npm run build`
    - **Build output directory**: `.next`
    - **Root directory**: `/`
+   - **Deploy command**: (LEAVE EMPTY - Pages auto-deploys)
 
-## Step 3: Set Environment Variables
+## Step 2: Set Environment Variables
 
-In Cloudflare Pages settings, add under "Settings → Environment variables":
+In Cloudflare Pages project settings, add under "Settings → Environment variables":
 
 ```
 DATABASE_URL = postgresql://user:password@host:port/database
@@ -43,15 +34,15 @@ NEXT_PUBLIC_APP_URL = https://suzuki-bike.pages.dev
 NODE_ENV = production
 ```
 
-## Step 4: Configure Database Access
+## Step 3: Configure Database Access
 
-Since Supabase PostgreSQL is external:
+Supabase PostgreSQL is external:
 
-1. Keep DATABASE_URL pointing to Supabase
-2. Ensure Supabase allows connections from Cloudflare IPs
-3. In Supabase: Database → Settings → Connection pooling (optional for better performance)
+1. DATABASE_URL pointing to Supabase (set in Step 2)
+2. Supabase must allow connections from Cloudflare IPs
+3. Optional: Enable connection pooling in Supabase for better performance
 
-## Step 5: Deploy
+## Step 4: Deploy
 
 Push to main branch - Cloudflare will auto-deploy:
 
@@ -61,7 +52,7 @@ git push origin main
 
 Monitor deployment at: https://dash.cloudflare.com → Pages → suzuki-bike
 
-## Step 6: Custom Domain (Optional)
+## Step 5: Custom Domain (Optional)
 
 1. Cloudflare Pages → suzuki-bike → Custom domains
 2. Add your domain (e.g., bikes.suzuki.com)
