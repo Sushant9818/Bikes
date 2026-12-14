@@ -148,7 +148,7 @@ export default function CostTracking({ partId, sellingPrice }: CostTrackingProps
         </div>
       </div>
 
-      {data?.totalProfit !== null && (
+      {data && data.totalProfit !== null && (
         <div className="grid grid-cols-2 gap-4 mb-6">
           <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
             <p className="text-sm text-blue-600 dark:text-blue-400 mb-1">Total Inventory Value</p>

@@ -18,12 +18,12 @@ const updatePartSchema = z.object({
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: { id: string } }
 ) {
   try {
     await requireAdmin()
 
-    const { id } = await params
+    const { id } = params
     const partId = parseInt(id)
 
     if (isNaN(partId)) {
@@ -46,12 +46,12 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: { id: string } }
 ) {
   try {
     const adminUser = await requireAdmin()
 
-    const { id } = await params
+    const { id } = params
     const partId = parseInt(id)
 
     if (isNaN(partId)) {
@@ -105,12 +105,12 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: { id: string } }
 ) {
   try {
     const adminUser = await requireSuperAdmin()
 
-    const { id } = await params
+    const { id } = params
     const partId = parseInt(id)
 
     if (isNaN(partId)) {

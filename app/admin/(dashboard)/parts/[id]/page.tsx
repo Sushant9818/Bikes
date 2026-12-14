@@ -45,7 +45,7 @@ export default function EditPartPage() {
     setError(null)
 
     try {
-      const response = await fetch(`/api/admin/parts/${partId}`)
+      const response = await fetch(`/api/admin/parts/${partId}`, { credentials: 'include' })
 
       if (!response.ok) {
         throw new Error('Failed to fetch part')
