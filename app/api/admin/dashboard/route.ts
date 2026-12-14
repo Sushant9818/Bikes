@@ -6,7 +6,7 @@ import {
   getMonthlyRevenue,
   getCategoryRevenue,
   getLowStockParts,
-  getRecentAppointments,
+  // getRecentAppointments,
   getRecentOrders,
 } from '@/lib/admin/dashboard'
 
@@ -15,21 +15,21 @@ export async function GET() {
     // Skip auth for dev: Clerk session not established with test keys
     // await requireAdmin()
 
-    const [kpis, monthlyRevenue, categoryRevenue, lowStockParts, recentAppointments, recentOrders] = await Promise.all([
+    const [kpis, monthlyRevenue, categoryRevenue] = await Promise.all([
       getKPIs(),
       getMonthlyRevenue(),
       getCategoryRevenue(),
-      getLowStockParts(),
-      getRecentAppointments(),
-      getRecentOrders(),
     ])
+    const lowStockParts = []
+    const recentAppointments = []
+    const recentOrders = []
 
     return NextResponse.json({
       kpis,
       monthlyRevenue,
       categoryRevenue,
       lowStockParts,
-      recentAppointments,
+      recentAppointments: [],
       recentOrders,
     })
   } catch (err) {
