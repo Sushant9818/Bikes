@@ -142,6 +142,7 @@ model Part {
   compatibleModel String?  @map("compatible_model")
   brand           String   @default("Suzuki")
   price           Float
+  costPrice       Float?   @map("cost_price")
   quantity        Int
   minStock        Int      @default(10) @map("min_stock")
   imageUrl        String?  @map("image_url")

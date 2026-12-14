@@ -6,6 +6,9 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PartForm from '@/components/admin/forms/PartForm'
+import InventoryAdjustment from '@/components/admin/InventoryAdjustment'
+import CostTracking from '@/components/admin/CostTracking'
+import StockHistory from '@/components/admin/StockHistory'
 import LoadingSpinner from '@/components/LoadingSpinner'
 
 interface Part {
@@ -148,6 +151,24 @@ export default function EditPartPage() {
 
       <div className="bg-white dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800 p-8">
         <PartForm initialData={part} isLoading={isSubmitting} onSubmit={handleSubmit} />
+      </div>
+
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <div>
+          <InventoryAdjustment
+            partId={part.id}
+            currentStock={part.quantity}
+            minStock={part.minStock}
+            partName={part.partName}
+          />
+        </div>
+        <div>
+          <CostTracking partId={part.id} sellingPrice={part.price} />
+        </div>
+      </div>
+
+      <div className="mt-8">
+        <StockHistory partId={part.id} />
       </div>
     </div>
   )
