@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import PartForm from '@/components/admin/forms/PartForm'
 import InventoryAdjustment from '@/components/admin/InventoryAdjustment'
 import CostTracking from '@/components/admin/CostTracking'
+import StockHistory from '@/components/admin/StockHistory'
 import LoadingSpinner from '@/components/LoadingSpinner'
 
 interface Part {
@@ -164,6 +165,10 @@ export default function EditPartPage() {
         <div>
           <CostTracking partId={part.id} sellingPrice={part.price} />
         </div>
+      </div>
+
+      <div className="mt-8">
+        <StockHistory partId={part.id} />
       </div>
     </div>
   )
