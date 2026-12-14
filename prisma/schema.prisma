@@ -154,6 +154,7 @@ model Part {
   orderItems      OrderItem[]
   cartItems       CartItem[]
   wishlists      Wishlist[]
+  partSuppliers   PartSupplier[]
 
   reviews         Review[]
   @@map("parts")
@@ -724,4 +725,38 @@ model EmailTemplate {
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
   @@map("email_templates")
+}
+
+model Supplier {
+  id              Int       @id @default(autoincrement())
+  name            String    @unique
+  email           String?
+  phone           String?
+  address         String?
+  city            String?
+  country         String?
+  contactPerson   String?   @map("contact_person")
+  status          String    @default("ACTIVE")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  partSuppliers   PartSupplier[]
+
+  @@map("suppliers")
+}
+
+model PartSupplier {
+  id              Int       @id @default(autoincrement())
+  partId          Int       @map("part_id")
+  part            Part      @relation(fields: [partId], references: [id], onDelete: Cascade)
+  supplierId      Int       @map("supplier_id")
+  supplier        Supplier  @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  costPrice       Float?    @map("cost_price")
+  leadTime        Int?      @map("lead_time")
+  minOrderQty     Int?      @map("min_order_qty")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@unique([partId, supplierId])
+  @@map("part_suppliers")
 }
