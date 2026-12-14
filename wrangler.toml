@@ -1,0 +1,33 @@
+name = "suzuki-bike"
+main = "server.ts"
+compatibility_date = "2024-12-14"
+pages_build_output_dir = ".next/static"
+
+[env.production]
+name = "suzuki-bike-prod"
+routes = [
+  { pattern = "suzuki-bike.pages.dev", zone_name = "suzuki-bike.pages.dev" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "suzuki-bike"
+database_id = "placeholder"
+
+[build]
+command = "npm run build"
+cwd = "."
+root = "."
+
+[build.upload]
+format = "modules"
+main = ".next/server/app.js"
+
+[env.production.build]
+command = "npm run build"
+
+[triggers.crons]
+crons = ["0 */6 * * *"]
+
+[limits]
+cpu_ms = 50000
